@@ -1,21 +1,14 @@
 {
-"name": "dji-riddler",
-"version": "1.0.0",
-"description": "Lokal udviklingsserver til Den Jyske Idrætsskole Escape Room Dekoder",
-"main": "index.html",
-"scripts": {
-"start": "vite",
-"build": "vite build",
-"preview": "vite preview"
-},
-"keywords": [
-"escape-room",
-"decoder",
-"spil"
-],
-"author": "Escape Room Ekspert",
-"license": "ISC",
-"devDependencies": {
-"vite": "^5.2.0"
-}
+  "name": "hvem-er-med-dji-1944",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
 }
