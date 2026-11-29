@@ -63,7 +63,7 @@ export const UI_TEXT = {
     donePassBtn: '🔒 LÅS MAPPEN & TILBAGE TIL RUNDEFORKLARINGER',
     scanYourRoleTitle: 'Scan med din egen telefon',
     scanYourRoleDesc: 'Kun spilleren med denne mappe må scanne koden.',
-    copyLinkBtn: '🔗 KOPIÉR DIREKTE LINK (TEAMS / BESKED)',
+    copyLinkBtn: '🔗 KOPIÉR LINK',
     doneScannedBtn: '✓ MARKÉR SOM UDLEVERET & LUK',
     copiedToast: 'Link kopieret!',
     newGameConfirm: 'Vil du starte et nyt spil og nulstille den nuværende fremgang?'
@@ -78,7 +78,7 @@ export const UI_TEXT = {
     tipsAccordionSummary: '💬 Conversation tips & suggested line',
     scanShort: 'Scan on phone',
     playHereBtn: '📱 Play here',
-    zoomLinkBtn: '🔍 Zoom / Link',
+    zoomLinkBtn: '🔍 Link',
     stampClassified: 'UNKNOWN',
     posterKicker: 'VEJLE · NØRRESKOVEN · JUTLAND SCHOOL OF SPORTS · WINTER TERM 1944–1945',
     posterLead:

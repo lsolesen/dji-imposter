@@ -424,8 +424,8 @@ function openPlayerAssignModal(seat) {
   const playHereBtn = $('playOnThisDeviceBtn');
   playHereBtn.textContent =
     state.lang === 'da'
-      ? `📱 SPIL SOM ${title.toUpperCase()} PÅ DENNE ENHED`
-      : `📱 PLAY AS ${title.toUpperCase()} ON THIS DEVICE`;
+      ? `📱 SPIL PÅ DENNE ENHED`
+      : `📱 PLAY ON THIS DEVICE`;
 
   $('qrModal').classList.remove('hidden');
 }
