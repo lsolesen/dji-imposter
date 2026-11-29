@@ -1463,3 +1463,11 @@ textarea {
   background: var(--bg-card);
   margin-bottom: 9px;
 }
+
+.guide-block h3 {
+  letter-spacing: 0.03em;
+}
+.italic-quote {
+  font-size: 0.96rem !important;
+  line-height: 1.5 !important;
+}

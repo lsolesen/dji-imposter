@@ -783,7 +783,7 @@ function renderPlayerCard(params, modeType = 'hash') {
       histAcc.dataset.round = String(rNum);
     }
     if (tipsAcc && tipsAcc.dataset.round !== String(rNum)) {
-      tipsAcc.open = false;
+      tipsAcc.open = true;
       tipsAcc.dataset.round = String(rNum);
     }
 

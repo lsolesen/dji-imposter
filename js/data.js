@@ -6,7 +6,7 @@ export const UI_TEXT = {
     orOnThisDevice: 'ELLER PÅ DENNE SKÆRM',
     playOnThisDeviceBtn: '📱 SPIL PÅ DENNE ENHED',
     readFullSceneSummary: '📖 Historisk baggrund for runden',
-    tipsAccordionSummary: '💬 Vis samtaletips & forslag til replik',
+    tipsAccordionSummary: '💬 Samtaletips & forslag til replik',
     scanShort: 'Scan med mobil',
     playHereBtn: '📱 Spil her',
     zoomLinkBtn: '🔍 Stor / Link',
@@ -57,8 +57,8 @@ export const UI_TEXT = {
     hideScreenBtn: '🔒 Skjul rolle',
     stampResistance: 'MODSTANDSMAND',
     stampCivilian: 'HØJSKOLEFOLK',
-    howToPlayRoundTitle: 'Sådan griber du runden an',
-    sampleLineTitle: 'Forslag til hvad du kan sige eller spørge om',
+    howToPlayRoundTitle: 'Sådan griber du samtalen an',
+    sampleLineTitle: 'Mundret forslag til bordet',
     notesLabel: 'Egne mistanker & noter (gemmes automatisk på din telefon)',
     donePassBtn: '🔒 LÅS MAPPEN & TILBAGE TIL RUNDEFORKLARINGER',
     scanYourRoleTitle: 'Scan med din egen telefon',
@@ -75,7 +75,7 @@ export const UI_TEXT = {
     orOnThisDevice: 'OR ON THIS SCREEN',
     playOnThisDeviceBtn: '📱 PLAY ON THIS DEVICE',
     readFullSceneSummary: '📖 Historical background for this round',
-    tipsAccordionSummary: '💬 Show conversation tips & suggested line',
+    tipsAccordionSummary: '💬 Conversation tips & suggested line',
     scanShort: 'Scan on phone',
     playHereBtn: '📱 Play here',
     zoomLinkBtn: '🔍 Zoom / Link',
@@ -126,8 +126,8 @@ export const UI_TEXT = {
     hideScreenBtn: '🔒 Hide role',
     stampResistance: 'RESISTANCE',
     stampCivilian: 'SCHOOL FOLK',
-    howToPlayRoundTitle: 'How to approach this round',
-    sampleLineTitle: 'Suggested line or question to ask',
+    howToPlayRoundTitle: 'How to guide the conversation',
+    sampleLineTitle: 'Natural line for the table',
     notesLabel: 'Personal suspicions & notes (auto-saved on your phone)',
     donePassBtn: '🔒 LOCK DOSSIER & BACK TO ROUND GUIDE',
     scanYourRoleTitle: 'Scan with your own phone',
@@ -139,61 +139,60 @@ export const UI_TEXT = {
   }
 };
 
-// Varierede, historisk tidstypiske højskolemotiver fra 1940'erne til Runde 1 — så spillerne har personlige, forskellige svar!
 export const MOTIVES_1944 = {
   delingsfoerer: {
-    da: 'Du er taget på Den Jyske Idrætsskole for at uddanne dig til delingsfører og gymnastikleder, så du kan lede ungdomsarbejdet hjemme i din lokale skytte- og gymnastikforening til foråret.',
-    en: 'You came to Den Jyske Idrætsskole to train as a gymnastics leader so you can lead youth athletics back in your local parish association this spring.',
-    quoteDa: '»Hjemme i sognet mangler vi uddannede delingsførere til gymnastikken, så jeg er taget herop for at lære ledelse og tage noget gejst med hjem til de unge.«',
-    quoteEn: '“Back home our parish club needs trained gymnastics leaders, so I came here to learn instruction and bring fresh spirit home to the youth.”'
+    da: 'Du er taget på Den Jyske Idrætsskole for at blive delingsfører og gymnastikleder, så du kan stå for ungdomsgymnastikken hjemme i foreningen til foråret.',
+    en: 'You came to Den Jyske Idrætsskole to train as a gymnastics leader so you can run youth classes back home in your local association this spring.',
+    quoteDa: '»Hjemme mangler vi én, der kan tage en gymnastiktime med de unge – jeg vil gerne lære at lede en deling ordentligt, før foråret kommer.«',
+    quoteEn: '“Back home we need someone to lead youth gymnastics — I want to learn proper leadership before spring arrives.”'
   },
   boglig: {
-    da: 'Efter syv års landsbyskole og hårdt praktisk arbejde siden konfirmationen har du sparet sammen til en vinterskole for at dygtiggøre dig i dansk, regning, historie og samfundslære.',
-    en: 'After leaving village school at fourteen for practical farm and craft work, you saved up for a winter term to sharpen your Danish, arithmetic, history, and civics.',
-    quoteDa: '»Jeg har stået i praktisk arbejde lige siden konfirmationen, så jeg længtes efter en vinter med bøger, dansk og historie ved siden af idrætten.«',
-    quoteEn: '“I have worked with my hands since age fourteen, so I wanted a winter to strengthen my reading, writing, and history alongside sports.”'
+    da: 'Efter landsbyskolen og hårdt praktisk arbejde derhjemme har du sparet sammen til en vinterskole for at få bedre styr på dansk, regning og historie.',
+    en: 'After village school and practical farm or workshop work, you saved up for a winter term to strengthen your Danish, arithmetic, and history.',
+    quoteDa: '»Jeg har arbejdet med hænderne, siden jeg gik ud af skolen, så det trækker for mig at få frisket dansk, regning og historie op i vinter.«',
+    quoteEn: '“I’ve worked with my hands since leaving school, so brushing up on Danish, arithmetic, and history this winter really appeals to me.”'
   },
   foredrag: {
-    da: 'Du er søgt til højskolen på grund af de levende foredragsaftener, litteraturen og drøftelserne om dansk kultur og tidens store spørgsmål midt i en mørk besættelsestid.',
-    en: 'You were drawn by the folk high school’s evening lectures, literature, and open discussions on Danish culture and outlook during dark times.',
-    quoteDa: '»I en tid med mørklægning og censur trængte jeg til et sted, hvor man frit kan synge sammen, høre ordentlige foredrag og drøfte tidens spørgsmål.«',
-    quoteEn: '“In times of blackout and censorship, I wanted a place where young people can sing freely, hear inspiring lectures, and discuss what matters.”'
+    da: 'Du er taget herop for de levende foredrag, sangen og snakken om dansk kultur og det, der rører sig i tiden.',
+    en: 'You came here for the evening lectures, communal songs, and conversations about Danish culture and what is happening in the times.',
+    quoteDa: '»Når man går derhjemme og mærker mørklægningen, gør det godt at komme et sted hen med højt til loftet, sang og gode foredrag.«',
+    quoteEn: '“With blackout curtains at home, it’s good to be somewhere with open conversation, songs, and real lectures.”'
   },
   atletik: {
-    da: 'Du brænder for fri idræt, terrænløb og personlig dygtiggørelse og ville opleve den nybyggede idrætsskole i Nørreskoven med eget stadion, skihopbakke og kyndige lærere som Viggo Søndergaard og svenske Sven Lundgren.',
-    en: 'You are passionate about track athletics and personal fitness, eager to train at the new forest stadium and ski jump under instructors like Viggo Søndergaard and Sven Lundgren.',
-    quoteDa: '»Jeg ville prøve kræfter med fri idræt og terrænløb på en rigtig idrætsskole i skoven – og lære ny træningsteknik af både Søndergaard og Lundgren.«',
-    quoteEn: '“I wanted to push myself in track and cross-country running here in the forest and learn modern training under Søndergaard and Lundgren.”'
+    da: 'Du vil gerne have fart i benene med fri idræt og terrænløb ved et rigtigt stadion og lære af både Viggo Søndergaard og svenske Sven Lundgren.',
+    en: 'You want serious track and cross-country running at a proper stadium and want to learn from both Viggo Søndergaard and Swedish instructor Sven Lundgren.',
+    quoteDa: '»Jeg glæder mig mest til at få løbet nogle gode ture i skoven og på banen – og til at se, hvad vi kan lære af Søndergaard og Lundgren.«',
+    quoteEn: '“I’m looking forward most to good runs in the woods and on the track — and seeing what we pick up from Søndergaard and Lundgren.”'
   },
   faellesskab: {
-    da: 'Med udgangsforbud, aflyste stævner og knugende stemning ude i landet søgte du op i »skovkrogen« ved Vejle for at opleve højskolelivets kammeratskab, fællessang og ungdomsliv under ét tag.',
-    en: 'With curfews and cancelled gatherings across the country, you came to this woodland corner in Vejle seeking genuine camaraderie, communal song, and youth fellowship.',
-    quoteDa: '»Derhjemme er møder og stævner jo næsten gået i stå, så jeg trængte simpelthen til kammeratskab, fællessang og til at mærke, at ungdommen stadig lever.«',
-    quoteEn: '“Back home most gatherings have ground to a halt, so I came for real fellowship, singing together, and feeling part of a living youth community.”'
+    da: 'Med mange aflyste møder og stævner ude i landet søgte du ind i kammeratskabet, fællessangen og det tætte højskoleliv i skovkrogen.',
+    en: 'With local gatherings and events largely on hold, you came for the camaraderie, singing together, and close school life in the woods.',
+    quoteDa: '»Der sker jo ikke så meget fælles derhjemme for tiden, så jeg trængte til at bo tæt sammen med andre unge og få sunget igennem.«',
+    quoteEn: '“Not much is happening together back home right now, so I wanted to live alongside other young people and sing together.”'
   },
   anatomi: {
-    da: 'Du vil gerne helt ind i teorien bag legemsøvelserne – anatomi, sundhedslære og hvordan idrætten gavner både ryg, holdning og karakter – måske med drømmen om selv at blive friskole- eller ungdomsskolelærer.',
-    en: 'You want a solid grasp of anatomy, posture, and physical education theory — perhaps hoping one day to teach at a free school or youth school yourself.',
-    quoteDa: '»Det er ikke kun sved på panden, der trækker for mig – jeg vil forstå anatomien og pædagogikken bag gymnastikken, for jeg drømmer lidt om selv at undervise.«',
-    quoteEn: '“For me it isn’t just physical sweat — I want to learn anatomy and teaching methods, since I hope to teach young people myself one day.”'
+    da: 'Du vil gerne vide mere om anatomi, sundhed og hvordan man underviser i idræt – måske med tanke på selv at blive lærer en dag.',
+    en: 'You want to understand anatomy, health, and how sports are taught — perhaps with an eye to teaching yourself one day.',
+    quoteDa: '»Jeg vil gerne forstå lidt mere end bare selve øvelserne – anatomien og det at lære fra sig er noget, jeg tænker over, om jeg skal videre med.«',
+    quoteEn: '“I want to understand more than just the exercises — anatomy and teaching are things I’m considering for the future.”'
   },
   ledelse: {
-    da: 'Som en del af skolens ledelse er din opgave i vinteren 1944–45 at værne om højskolens ånd, holde modet oppe hos de 46 elever og sikre, at skolen i Nørreskoven kan virke frit uden beslaglæggelse.',
-    en: 'As part of the school leadership in 1944–45, your mission is to safeguard the school’s spirit, uplift the 46 winter students, and keep the school running freely.',
-    quoteDa: '»Vores opgave her på skolen er at give jer unge et fristed med sang, oplysning og idræt – for jo sværere tiderne er udadtil, desto stærkere skal livet leves indadtil.«',
-    quoteEn: '“Our task here is to give young people a haven of song, learning, and sport — the harder conditions grow outside, the richer our life within must be.”'
+    da: 'Som del af ledelsen er du med til at holde kursus, dagligdag og højskoleånd i gang for de 46 vinterelever i en urolig tid.',
+    en: 'As part of the school leadership, you help keep daily routines, courses, and high school spirit steady for the 46 winter students.',
+    quoteDa: '»Vi prøver bare at give eleverne et godt og fast holdepunkt i hverdagen heroppe, så vi kan holde gejsten oppe, uanset hvad der sker ude omkring os.«',
+    quoteEn: '“We simply try to give the students a steady daily anchor up here so spirits stay strong whatever happens outside.”'
   },
   laerer: {
-    da: 'Som lærer på vinterskolen brænder du for at forene folkeoplysning og legemsøvelser og give eleverne både rank holdning, faglig indsigt og mod på ungdomsarbejdet hjemme i sognene.',
-    en: 'As a teacher for the winter cohort, you are dedicated to uniting folk education and athletics so students return home ready to lead.',
-    quoteDa: '»Jeg er kommet her til vinterskolen for at undervise i både sal og skolestue – det er en fornøjelse at arbejde med et hold, der går til opgaverne med så stor iver.«',
-    quoteEn: '“I joined the winter faculty to teach both in the gym and the lecture room — it is a joy working with students so eager to learn.”'
+    da: 'Som lærer på vinterskolen vil du give eleverne en god vinter i både gymnastiksal, skov og skolestue.',
+    en: 'As a teacher on the winter cohort, you want to give the students a rewarding winter in the gym, woods, and classroom.',
+    quoteDa: '»Det er en fornøjelse at være med på vinterskolen her – man mærker hurtigt, når et hold vil både idrætten og snakken bagefter.«',
+    quoteEn: '“It’s a pleasure teaching this winter cohort — you can tell right away when a group wants both the sports and the talk afterward.”'
   },
   husliv: {
-    da: 'Som en fast del af skolens daglige drift, anlæg og husholdning sørger du for, at hverdagen hænger sammen med varme måltider, rationeringsmærker, brænde og velholdte baner i skovkrogen.',
-    en: 'As part of the school’s daily staff and household, you keep meals, wartime rations, firewood, and grounds running smoothly for all 46 students.',
-    quoteDa: '»Uden ordentlig kost på bordet og styr på hus og anlæg kommer ingen jo langt på gymnastikgulvet – så jeg har valgt at lægge mine kræfter i skolens hverdag heroppe.«',
-    quoteEn: '“Nobody gets far on the gym floor without hot meals and well-kept grounds, so I’m proud to keep daily life running smoothly up here.”'
+    da: 'Som del af husstanden og driften sørger du for, at der er mad på bordet, styr på mærkerne og orden omkring skolen.',
+    en: 'As part of the household and grounds team, you help keep meals on the table, rations sorted, and the school running.',
+    quoteDa: '»Når der skal mættes 46 sultne mennesker hver dag på mærker, kræver det sin mand og kvinde – jeg er glad for at være med til at få hverdagen til at køre.«',
+    quoteEn: '“Feeding 46 hungry people every day on rations takes teamwork — I’m glad to help keep everyday life moving.”'
   }
 };
 
@@ -208,25 +207,25 @@ export const ROUNDS = [
     titleDa: 'R1: VINTERSKOLEN BEGYNDER — PRÆSENTATIONSRUNDE',
     titleEn: 'R1: WINTER TERM BEGINS — INTRODUCTION ROUND',
     historyDa:
-      '46 vinterelever rykker ind på Den Jyske Idrætsskole i Nørreskoven. Svend Aage Thomsen byder velkommen sammen med medforstander J. E. Hagelsø fra Vojens Ungdomsskole under skolens motto: »Hvor der er Vilje, er der ogsaa Vej«. Der er kommet faste skabe på værelserne, og kursushytten med plads til 17 elever har fået navnet »Jomsborg«.',
+      '46 vinterelever rykker ind på Den Jyske Idrætsskole i Nørreskoven. Forstander Svend Aage Thomsen byder velkommen sammen med medforstander J. E. Hagelsø fra Vojens Ungdomsskole. Værelserne har fået faste skabe, og kursushytten til 17 elever hedder nu »Jomsborg«.',
     historyEn:
-      '46 winter students move into Den Jyske Idrætsskole in Nørreskoven. Principal Svend Aage Thomsen welcomes everyone alongside co-principal J. E. Hagelsø under the school motto: “Where there is a Will, there is a Way”. Fitted wardrobes have been installed, and the course cabin housing 17 students has just been named “Jomsborg”.',
+      '46 winter students move into Den Jyske Idrætsskole in Nørreskoven. Principal Svend Aage Thomsen welcomes everyone with co-principal J. E. Hagelsø from Vojens Youth School. Wardrobes are in place, and the 17-bed cabin is now called “Jomsborg”.',
     promptDa:
-      'Præsentationsrunde uden mistanker endnu: Fortæl efter tur, hvem du er, og hvad der fik dig til at søge ind på Den Jyske Idrætsskole netop denne vinter (f.eks. delingsføreruddannelse, de boglige fag, foredragene, idrætten eller fællesskabet).',
+      'Lær hinanden at kende: Fortæl efter tur, hvem du er, og hvorfor du er taget på højskole netop denne vinter.',
     promptEn:
-      'Introduction round (no accusations yet): Share in turn who you are and what brought you to Den Jyske Idrætsskole this winter (leadership training, book subjects, lectures, athletics, or fellowship).',
-    civTitleDa: 'Dit personlige udgangspunkt ved skolestart',
-    civTitleEn: 'Your Personal Reason for Coming Here',
-    civBodyDa: '', // udfyldes dynamisk fra personens motiv i app.js
+      'Get to know one another: Share in turn who you are and why you came to high school this winter.',
+    civTitleDa: 'Hvorfor du er på højskole i vinter',
+    civTitleEn: 'Why You Came to School This Winter',
+    civBodyDa: '',
     civBodyEn: '',
-    impTitleDa: 'Din dækhistorie ved skolestart (Modstandsmand)',
-    impTitleEn: 'Your Cover Story at Term Start (Resistance)',
-    impBodyDa: '', // kombinerer dækhistorie + personens højskolemotiv i app.js
+    impTitleDa: 'Din dækhistorie på holdet (Modstandsmand)',
+    impTitleEn: 'Your Cover Story on the Cohort (Resistance)',
+    impBodyDa: '',
     impBodyEn: '',
-    civTacticDa: 'Fortæl med dine egne ord, hvorfor du har valgt højskolen, og lyt til de andres baggrund, så I lærer hinandens roller ved bordet at kende.',
-    civTacticEn: 'Share in your own words why you chose the school, and listen to everyone else’s background around the table.',
-    impTacticDa: 'Læn dig roligt op ad dit højskolemotiv, og tal naturligt med om undervisning, idræt og fællesskab – ingen må ane, at du også har natlige opgaver i Vejle.',
-    impTacticEn: 'Lean naturally into your personal school motive — nobody must suspect that you also have covert duties in Vejle by night.',
+    civTacticDa: 'Fortæl kort med dine egne ord, hvad der trak dig herop – og lyt efter, hvad de andre siger om deres baggrund.',
+    civTacticEn: 'Share briefly in your own words what drew you here — and listen to what the others say about their background.',
+    impTacticDa: 'Svar roligt som almindelig elev eller medarbejder med dit højskolemotiv. Ingen behøver at vide, at du har natlige opgaver i Vejle.',
+    impTacticEn: 'Answer calmly in character using your school motive. Nobody needs to suspect night duties in Vejle.',
     civSampleDa: '',
     civSampleEn: '',
     impSampleDa: '',
@@ -242,37 +241,33 @@ export const ROUNDS = [
     titleDa: 'R2: FÆLLESSANG, FOREDRAG & TANKELÆSERENS AFTEN',
     titleEn: 'R2: SINGING, LECTURES & THE MIND-READER’S EVENING',
     historyDa:
-      'Om aftenen samles holdet i Hovedbygningen til »Frem i takt« og foredrag: Knud Martinsen viser lysbilleder fra Grønland, redaktør Pakazi fortæller livligt om Balkan, og tankelæseren Villefrance imponerer hele salen. Men flere nætter om ugen er en gruppe under Willy Eisfeldt ude på skygning og oplysningsarbejde i Vejle og lister først hjem hen mod morgenstunden.',
+      'Om aftenen samles holdet i Hovedbygningen til »Frem i takt« og gæsteaftener med blandt andre tankelæseren Villefrance. Samtidig er en gruppe under Willy Eisfeldt flere nætter om ugen i Vejle på efterretnings- og skyggearbejde og lister først hjem hen mod morgen.',
     historyEn:
-      'In the evenings the school gathers in the Main Building for “Frem i takt” and guest evenings: Knud Martinsen shows slides from Greenland, editor Pakazi speaks on the Balkans, and mind-reader Villefrance amazes the hall. Yet several nights a week, Willy Eisfeldt’s underground group slips into Vejle for surveillance and intelligence, creeping home near dawn.',
+      'Evenings in the Main Building bring “Frem i takt” and guest evenings including mind-reader Villefrance. Meanwhile, a group led by Willy Eisfeldt slips into Vejle on night intelligence work, creeping back near dawn.',
     promptDa:
-      'Tal sammen om aftenen med tankelæseren Villefrance i Hovedbygningen! Hvordan var stemningen i salen, og hvad skete der midt under hans optræden, inden erstatningskaffen kom på bordet?',
+      'Snak om aftenen med tankelæseren Villefrance i Hovedbygningen: Hvordan gik det i salen, og hvad skete der, før kaffen kom på bordet?',
     promptEn:
-      'Talk about last night’s gathering with mind-reader Villefrance in the Main Building! What was the mood in the room, and what happened mid-act before the ersatz coffee was served?',
-    civTitleDa: 'Fælles oplevelse i aftes (Kun højskolefolk kender detaljen)',
-    civTitleEn: 'Shared Detail from Last Night (Known only to school folk)',
+      'Talk about the evening with mind-reader Villefrance in the Main Building: How did the room react, and what happened before coffee was served?',
+    civTitleDa: 'Det som kun højskolefolk i salen oplevede',
+    civTitleEn: 'What Only School Folk in the Room Experienced',
     civBodyDa:
-      'Midt under Villefrances nummer med bind for øjnene blæste mørklægningsgardinet ved havevinduet løs i trækken, så lyset var ved at slippe ud. Viggo Søndergaard måtte hente en stol og sætte gardinet fast med tegnestifter, før aftenen og erstatningskaffen kunne fortsætte.',
+      'Midt i Villefrances nummer med bind for øjnene blæste mørklægningsgardinet ved havevinduet løs i trækken. Viggo Søndergaard måtte op på en stol og sætte det fast med tegnestifter, før man gik videre til erstatningskaffen.',
     civBodyEn:
-      'Midway through Villefrance’s blindfolded act, the blackout curtain by the garden window blew loose in a draft. Viggo Søndergaard had to climb onto a chair and pin it back up with thumbtacks before the act and coffee could continue.',
+      'Midway through Villefrance’s blindfolded act, the blackout curtain by the garden window came loose in a draft. Viggo Søndergaard climbed onto a chair to pin it back up with thumbtacks before ersatz coffee.',
     impTitleDa: 'Du var ude i Vejle i aftes (Modstandsmand)',
     impTitleEn: 'You Were Out in Vejle Last Night (Resistance)',
     impBodyDa:
-      'Du var IKKE til stede i salen i aftes – du var på natlig skygning og kurértjeneste i Vejle og listede først ind på dit værelse kort før morgenvækningen. Du ved kun, at tankelæseren Villefrance optrådte, og at der blev serveret erstatningskaffe – så du må lytte dig frem og bluffe dig roligt igennem samtalen.',
+      'Du var ikke med i stuen i aftes – du var ude i Vejle på natarbejde og listede først ind, da det begyndte at lysne. Du ved kun, at Villefrance optrådte, og at der blev drukket erstatningskaffe.',
     impBodyEn:
-      'You missed last night’s gathering in the hall — you were in Vejle on night surveillance and crept into your room shortly before morning wake-up. You only know mind-reader Villefrance performed and ersatz coffee was served, so listen closely and bluff smoothly.',
-    civTacticDa:
-      'Røb ikke hele historien om mørklægningsgardinet og tegnestifterne på én gang! Nævn f.eks. blot det pludselige træk fra vinduet eller den lille pause i nummeret, og hør om de andre kan følge trop.',
-    civTacticEn:
-      'Do not give away both the loose blackout curtain and the thumbtacks at once! Mention the sudden draft or the pause in the act and test whether others know how it was solved.',
-    impTacticDa:
-      'Lad gerne en eller to andre tage ordet først. Fang deres stikord om pausen eller uroen i salen, og byg naturligt videre uden at gætte for håndfast på noget, du ikke så.',
-    impTacticEn:
-      'Let one or two others speak first. Pick up their cues about the brief pause in the hall and build on the atmosphere without guessing wildly at specifics.',
-    civSampleDa: '»Villefrance imponerede virkelig hele salen, selvom han jo lige måtte holde en ufrivillig pause, da det trak ind henne fra vinduet – lagde du mærke til, hvordan der blev taget hånd om det?«',
-    civSampleEn: '“Villefrance truly impressed the room, even with that unplanned pause when the draft came in from the window — did you notice how quickly it got sorted out?”',
-    impSampleDa: '»Det var imponerende så hurtigt han fandt koncentrationen igen efter uroen i salen – vi fik i hvert fald noget at snakke om over erstatningskaffen bagefter.«',
-    impSampleEn: '“It was impressive how calmly he regained focus once the room settled down — it certainly gave everyone plenty to talk about over coffee.”'
+      'You weren’t in the lounge last night — you were out in Vejle on night work and slipped in near dawn. You only know Villefrance performed and ersatz coffee was served.',
+    civTacticDa: 'Start med at spørge, om de andre også lagde mærke til det lille afbrud ved vinduet – uden at nævne tegnestifterne med det samme.',
+    civTacticEn: 'Start by asking if others noticed the brief interruption by the window — without mentioning the thumbtacks right away.',
+    impTacticDa: 'Lad gerne én eller to andre svare først, så du kan bygge videre på det, de siger om stemningen eller kaffen.',
+    impTacticEn: 'Let one or two others speak first so you can build naturally on what they say about the mood or coffee.',
+    civSampleDa: '»Villefrance fik jo lige en lille pause, da det trak ind henne fra vinduet – så du, hvad der skete derovre?«',
+    civSampleEn: '“Villefrance had a sudden pause when the draft came in by the window — did you see what happened over there?”',
+    impSampleDa: '»Det var en livlig aften i stuen – vi fik i hvert fald varmet os bagefter over erstatningskaffen.«',
+    impSampleEn: '“It was a lively evening in the lounge — at least we warmed up afterward over the ersatz coffee.”'
   },
   {
     num: 3,
@@ -284,37 +279,33 @@ export const ROUNDS = [
     titleDa: 'R3: SNE PÅ SKIHOPBAKKEN & DEN FINSKE BADSTUE',
     titleEn: 'R3: SNOW ON THE SKI JUMP & THE FINNISH SAUNA',
     historyDa:
-      'Sneen har lagt sig over skolen! Alle farer af sted på ski ved skihopbakken, Just Thorning instruerer amatørteatret »Dronning Thyra« til fastelavn, og bagefter søger holdet varme i Den Finske Badstue. Men nede i Nørreskovens ubenyttede kloakrensningsanlæg og under halmen på Nørremarksgården skjules netop nu store lagre til jernbanesabotage.',
+      'Sneen ligger tykt ved skihopbakken, og bagefter søger mange ned i Den Finske Badstue. Samtidig gemmes der våben og sprængstoffer i skovens ubenyttede kloakrensningsanlæg og under halmen på Nørremarksgården.',
     historyEn:
-      'Snow blankets the school! Everyone rushes to the ski jump, Just Thorning directs the amateur play “Queen Thyra” for Shrovetide, and students warm up in the Finnish Sauna. Meanwhile, in the unused concrete sewage plant in Nørreskoven and beneath the straw at Nørremarksgården, vital resistance stores are being hidden.',
+      'Snow lies deep by the ski jump, and many head to the Finnish Sauna afterward. Meanwhile, resistance supplies are hidden in the unused woodland sewage plant and beneath straw at Nørremarksgården.',
     promptDa:
-      'Fortæl om eftermiddagen ude i sneen ved skihopbakken og turen i Den Finske Badstue bagefter. Hvordan gik det på bakken, og hvordan var der inde i badstuens varme?',
+      'Snak om eftermiddagen på skihopbakken og turen i Den Finske Badstue bagefter: Hvordan gik det på ski, og hvordan var luften inde i badstuen?',
     promptEn:
-      'Compare notes from this afternoon out at the snowy ski jump and warming up in the Finnish Sauna afterward. How did things go on the slope and inside the sauna?',
-    civTitleDa: 'Fælles oplevelse på bakken og i badstuen (Højskolefolk)',
-    civTitleEn: 'Shared Afternoon Detail (School Folk)',
+      'Talk about the afternoon at the ski jump and the Finnish Sauna afterward: How did the skiing go, and how was it inside the sauna?',
+    civTitleDa: 'Det som højskolefolkene i sneen og badstuen oplevede',
+    civTitleEn: 'What School Folk at the Slope and Sauna Experienced',
     civBodyDa:
-      'Ude på skihopbakken endte eftermiddagens dristigste hop i en dyb snedrive med et par knækkede træski – og nede i Den Finske Badstue bagefter var birkebrændet så fugtigt af tøsne, at ovnen røg ind i rummet, så døren måtte stå på klem ud mod kulden, mens der blev øvet replikker til »Dronning Thyra«.',
+      'På skihopbakken endte et dristigt hop i en snedrive med et par knækkede træski – og inde i Den Finske Badstue bagefter røg ovnen så meget af det fugtige birkebrænde, at døren måtte stå på klem ud mod sneen, mens der blev øvet replikker til fastelavnsspillet.',
     civBodyEn:
-      'At the ski jump, the afternoon’s boldest leap ended in a snowdrift with snapped wooden skis — and in the Finnish Sauna afterward, damp birch wood made the stove smoke so badly the door had to stand ajar toward the snow while rehearsing lines for “Queen Thyra”.',
-    impTitleDa: 'Du arbejdede ved rensningsanlægget i skoven (Modstandsmand)',
-    impTitleEn: 'You Were Working at the Forest Sewage Plant (Resistance)',
+      'At the ski jump, a bold leap ended in a snowdrift with snapped wooden skis — and in the Finnish Sauna afterward, damp birch wood made the stove smoke so much the door had to stay cracked toward the snow while rehearsing lines.',
+    impTitleDa: 'Du var ved rensningsanlægget i skoven (Modstandsmand)',
+    impTitleEn: 'You Were at the Forest Sewage Plant (Resistance)',
     impBodyDa:
-      'Mens de andre løb på ski og gik i badstue, hjalp du med at fire tunge sække ned i de tørre cementrør ved kloakrensningsanlægget øst for skolen – i sikker afstand fra tyskernes lastvogne ved Helligkildevejen. Du kom først tilbage med sne på støvlerne lige før aftensmaden og må bluffe dig troværdigt med i snakken.',
+      'Du var ikke med i badstuen – du hjalp med at få tunge sække ned i de tørre cementrør ved rensningsanlægget i skoven, et stykke fra tyskernes lastvogne. Du kom først hjem med sne på støvlerne til aftensmad.',
     impBodyEn:
-      'While the others were at the ski jump and sauna, you were lowering heavy sacks into the dry concrete pipes at the unused sewage plant east of the school, well clear of German trucks near Helligkildevejen. You returned with snowy boots just before supper.',
-    civTacticDa:
-      'Spørg kun ind til én af delene ad gangen – enten uheldet på hopbakken eller hvordan ovnen opførte sig i badstuen – så du kan fornemme, hvem der faktisk var med derude.',
-    civTacticEn:
-      'Bring up just one angle at a time — either the mishap on the slope or how the sauna stove behaved — to see who was genuinely there.',
-    impTacticDa:
-      'Du har også våde støvler og røde kinder fra skoven! Lyt efter om der nævnes uheld med udstyret eller røg i badstuen, og forklar eventuelt, at du hjalp til oppe på bakkekammen og først kiggede ind til sidst.',
-    impTacticEn:
-      'You have snowy boots and rosy cheeks from the woods too! Listen for hints about broken gear or smoke, and say you stayed up on the ridge before stopping by late.',
-    civSampleDa: '»Det gik jo lidt hårdt ud over udstyret på bakken i dag – og inde i badstuen bagefter var det vist godt, vi fik lidt frisk luft ind ad døren, synes du ikke?«',
-    civSampleEn: '“The slope was rough on the wooden gear today — and inside the sauna afterward, it was a good thing we cracked the door for fresh air, wasn’t it?”',
-    impSampleDa: '»Tøsneen var godt nok tung i skovbrynet i eftermiddags – man var helt stivfrossen om fingrene, inden man endelig kom ind i varmen.«',
-    impSampleEn: '“That wet snow by the treeline was heavy this afternoon — my fingers were stiff with cold before getting back indoors.”'
+      'You missed the sauna — you helped lower heavy sacks into dry concrete pipes at the forest sewage plant, clear of German trucks. You returned with snowy boots at suppertime.',
+    civTacticDa: 'Spørg ind til enten de knækkede ski på bakken eller røgen i badstuen, og hør hvem der kan svare præcist.',
+    civTacticEn: 'Ask about either the snapped skis on the slope or the smoke in the sauna, and hear who gives a straight answer.',
+    impTacticDa: 'Du har også våde støvler og kolde fingre fra skoven – sig f.eks., at du hjalp til oppe på bakken og kom sent ned.',
+    impTacticEn: 'You have wet boots and cold fingers from the woods too — say you stayed up on the hill and arrived late.',
+    civSampleDa: '»Det gik vist lidt hårdt ud over skiene på bakken i dag – og inde i badstuen bagefter måtte vi jo have døren på klem for røgen.«',
+    civSampleEn: '“The slope took a toll on the skis today — and in the sauna afterward we had to crack the door because of the smoke.”',
+    impSampleDa: '»Det var godt nok tung sne i skoven i dag – jeg var helt kold om fingrene, inden jeg kom ind igen.«',
+    impSampleEn: '“The snow in the woods was heavy today — my fingers were freezing before I got back inside.”'
   },
   {
     num: 4,
@@ -326,37 +317,33 @@ export const ROUNDS = [
     titleDa: 'R4: IDRÆTSTRÆNING, VACCINATIONER & REGNVEJRSKURSET',
     titleEn: 'R4: ATHLETICS, VACCINATIONS & THE RAINY-DAY COURSE',
     historyDa:
-      'Foråret nærmer sig med svenske Sven Lundgrens træning, arbejde ved banerne og de uundgåelige vaccinationer mod sygdom, som Svend Aage omtaler. Samtidig afholder Willy Eisfeldt et todages »håndboldkursus« i silende regnvejr – så ingen undrer sig over, at kurset foregår inden døre, hvor der i virkeligheden undervises i våbenbrug og taktik.',
+      'Foråret byder på Sven Lundgrens træning, arbejde ved banerne og vaccinationer. I silende regn holder Willy Eisfeldt et todages »håndboldkursus« bag lukkede døre, hvor der i virkeligheden undervises i våben og taktik.',
     historyEn:
-      'Spring brings Swedish instructor Sven Lundgren’s training, work on the grounds, and the school vaccinations. Meanwhile, in pouring rain, Willy Eisfeldt hosts a two-day “handball course” indoors — where behind closed doors the true subject is weapons instruction and tactics.',
+      'Spring brings Sven Lundgren’s training, grounds work, and vaccinations. In pouring rain, Willy Eisfeldt runs a two-day “handball course” behind closed doors, covering weapons and tactics.',
     promptDa:
-      'Regnen står ned i stænger udenfor! Hvordan forløb formiddagens indendørstræning hos Sven Lundgren oven på gårsdagens vaccination – og hvem har mon siddet bag de lukkede døre til »håndboldkurset«?',
+      'Snak om formiddagens indendørstræning hos Sven Lundgren efter vaccinationen – og hvem der mon var ovre ved det lukkede »håndboldkursus«.',
     promptEn:
-      'Rain is pouring outside! How did Sven Lundgren’s morning indoor session go after yesterday’s vaccination — and who was really behind the closed doors of the “handball course”?',
-    civTitleDa: 'Fælles oplevelse til formiddagens træning (Højskolefolk)',
-    civTitleEn: 'Shared Detail from Morning Training (School Folk)',
+      'Talk about the morning indoor session with Sven Lundgren after the vaccinations — and who was over at the closed “handball course”.',
+    civTitleDa: 'Det som holdet i gymnastiksalen oplevede',
+    civTitleEn: 'What the Group in the Gym Experienced',
     civBodyDa:
-      'Fordi næsten alle havde en øm og stiv venstre overarm efter gårsdagens vaccination, skånede Sven Lundgren overkroppen helt i morges og lavede timen om til rent fodarbejde og løbetakt på gulvet – mens læderhåndboldene blev liggende helt urørte på bænken langs væggen.',
+      'Fordi næsten alle havde en øm venstre overarm efter gårsdagens vaccination, lagde Sven Lundgren timen om til rent fodarbejde og taktøvelser på gulvet – mens læderhåndboldene blev liggende urørte på bænken.',
     civBodyEn:
-      'Because yesterday’s vaccination left everyone’s left arm stiff and sore, Sven Lundgren spared everyone’s shoulders this morning and ran pure footwork and rhythm drills — leaving the leather handballs completely untouched on the bench.',
-    impTitleDa: 'Du var med bag lukkede døre til »Håndboldkurset« (Modstandsmand)',
+      'Because almost everyone had a sore left arm from yesterday’s vaccination, Sven Lundgren shifted the session to pure footwork and rhythm drills — leaving the leather handballs untouched on the bench.',
+    impTitleDa: 'Du sad bag lukkede døre til »Håndboldkurset« (Modstandsmand)',
     impTitleEn: 'You Were Behind Closed Doors at the “Handball Course” (Resistance)',
     impBodyDa:
-      'Du var IKKE med til Sven Lundgrens time i gymnastiksalen i morges – du sad bag lukkede døre med Willy Eisfeldt og Holger Dencker ved langbordet med olielampen, kort over Vejle-egnen og våbeninstruktion, mens regnen trommede på ruden som perfekt dække. Du ved dog ligesom alle andre, at holdet blev vaccineret i går.',
+      'Du var ikke med i Sven Lundgrens time – du sad bag lukkede døre med Willy Eisfeldt og Holger Dencker ved bordet med kort og våbeninstruktion, mens regnen trommede på ruden. Du ved dog ligesom de andre, at I blev vaccineret i går.',
     impBodyEn:
-      'You missed Sven Lundgren’s gym session this morning — you were behind closed doors with Willy Eisfeldt and Holger Dencker studying local maps and weapons handling while rain drummed on the windowpane. You do know everyone was vaccinated yesterday.',
-    civTacticDa:
-      'Spørg f.eks., om sidemanden fik varmet skuldrene eller kastearmen op i salen i morges – en spiller, der ikke var derinde, kan let komme til at antage, at I spillede med bold eller lavede armøvelser!',
-    civTacticEn:
-      'Casually ask how people’s throwing arms held up in the gym this morning — anyone who wasn’t there might wrongly assume you threw handballs or did arm swings!',
-    impTacticDa:
-      'Pas på fælder om armøvelser eller kast med håndbold! Hold dig til ømheden efter vaccinationen og regnvejret udenfor, indtil du hører, hvilke øvelser Lundgren faktisk valgte.',
-    impTacticEn:
-      'Watch out for traps about throwing drills! Stick to the sore arm from yesterday’s vaccination and the pouring rain until you hear what Lundgren actually had people do.',
-    civSampleDa: '»Med den ømhed i armen efter vaccinationen i går var det nu meget heldigt, som Sven Lundgren greb timen an i morges – fik I overhovedet rørt boldene henne ved bænken?«',
-    civSampleEn: '“With how sore our arms are after yesterday’s jab, Lundgren’s choice of drills was a relief this morning — did anyone touch the balls on the bench at all?”',
-    impSampleDa: '»Ja, man kunne tydeligt mærke stikket fra i går, så det passede mig glimrende, at vi holdt træningen inden døre i det regnvejr.«',
-    impSampleEn: '“You could definitely feel yesterday’s vaccination, so staying indoors out of the downpour suited me well.”'
+      'You missed Sven Lundgren’s session — you were behind closed doors with Willy Eisfeldt and Holger Dencker with maps and weapons instruction while rain drummed outside. You know everyone was vaccinated yesterday.',
+    civTacticDa: 'Spørg let henkastet, om der overhovedet blev kastet med håndbold i morges – en udenforstående kan let komme til at gætte forkert.',
+    civTacticEn: 'Ask casually whether anyone even threw a handball this morning — someone who wasn’t there might guess wrong.',
+    impTacticDa: 'Læn dig op ad den ømme arm efter vaccinationen og regnen udenfor, indtil du hører, hvad de andre siger om selve øvelserne.',
+    impTacticEn: 'Lean on the sore vaccination arm and the rain outside until you hear what others say about the drills.',
+    civSampleDa: '»Med den ømme arm efter vaccinationen i går var det nu fint, at Lundgren tog den lidt roligere med armene – fik I overhovedet rørt håndboldene?«',
+    civSampleEn: '“With sore arms after yesterday’s jab, it was good Lundgren went easy on the arms — did anyone even touch the handballs?”',
+    impSampleDa: '»Man kan godt mærke stikket i dag, ja – så det passede mig fint, at vi blev inden døre i det regnvejr.«',
+    impSampleEn: '“You can definitely feel the jab today — so staying indoors in the rain suited me fine.”'
   },
   {
     num: 5,
@@ -368,37 +355,33 @@ export const ROUNDS = [
     titleDa: 'R5: DET HEMMELIGE RUM & RAZZIAEN PÅ JOMSBORG',
     titleEn: 'R5: THE SECRET FLOOR HATCH & THE RAID ON JOMSBORG',
     historyDa:
-      'Da Gestapo tager 12 mand i Vejle, køres udstyr og radiosender i hast med ambulance ud til Jomsborg fem minutter før Gestapo når det gamle depot, og Svend Aage Thomsen bygger et hemmeligt rum under gulvet under Ross Sørensens seng. Og om aftenen d. 3. maj stormer 11 tyske soldater pludselig skolen, mens Holger Dencker står tilbage på Jomsborg og taler dem et øre af på flydende tysk!',
+      'Efter Gestapos anholdelser i Vejle blev udstyr kørt ud til Jomsborg, og Svend Aage Thomsen lavede et hemmeligt rum under gulvet under Ross Sørensens seng. Aftenen den 3. maj stormer 11 tyske soldater pludselig skolen, mens Holger Dencker bliver på Jomsborg og taler dem et øre af på tysk.',
     historyEn:
-      'After Gestapo arrests 12 men in Vejle, an ambulance rushes gear and a radio transmitter to Jomsborg five minutes ahead of Gestapo, and Svend Aage Thomsen builds a secret compartment under the floorboards beneath Ross Sørensen’s bed. Then on the night of 3 May, 11 German soldiers storm the school while Holger Dencker stands in Jomsborg talking their ears off in fluent German!',
+      'After Gestapo arrests in Vejle, gear was rushed to Jomsborg and Svend Aage Thomsen built a secret compartment under the floor beneath Ross Sørensen’s bed. On the night of 3 May, 11 German soldiers storm the school while Holger Dencker stays in Jomsborg talking to them in German.',
     promptDa:
-      'Sidste runde før befrielsen og afstemningen! Hvordan oplevede I de nervepirrende minutter kl. 21.30 i aftes, da de tyske vagtposter omringede plænen og stormede Jomsborg – og hvem iblandt jer var slet ikke inde i Hovedbygningen?',
+      'Sidste runde før afstemningen: Hvordan oplevede I aftenen kl. 21.30, da tyskerne pludselig omringede skolen og gik over mod Jomsborg?',
     promptEn:
-      'Final round before liberation and the vote! How did you experience the tense minutes at 9:30 PM last night when German troops surrounded the lawn and stormed Jomsborg — and who wasn’t inside the Main Building at all?',
-    civTitleDa: 'Fælles oplevelse under razziaen kl. 21.30 (Højskolefolk)',
-    civTitleEn: 'Shared Detail During the 9:30 PM Raid (School Folk)',
+      'Final round before the vote: How did you experience 9:30 PM when German soldiers suddenly surrounded the school and headed for Jomsborg?',
+    civTitleDa: 'Hvem der var i stuen ved radioen – og hvad der skete',
+    civTitleEn: 'Who Was in the Lounge by the Radio — and What Happened',
     civBodyDa:
-      'Da tyskerne omringede skolen kl. 21.30, sad I samlet i Hovedbygningens dagligstue for at lytte til aftenmeldingen fra London. I samme nu støvlerne lød på gruset, afbrød Svend Aage Thomsen radioen, lagde en klassisk plade på rejsegrammofonen på bordet og bad jer blive siddende helt roligt med tekopperne, mens lommelygterne flakkede ovre ved Jomsborg.',
+      'I stuen sad de almindelige højskolefolk og lyttede til radioen. Da støvlerne lød på gruset kl. 21.30, slukkede Svend Aage Thomsen radioen, satte en klassisk plade på rejsegrammofonen og bad alle blive siddende roligt med tekopperne, mens lommelygterne lyste ovre ved Jomsborg.',
     civBodyEn:
-      'When German troops surrounded the lawn at 9:30 PM, you were gathered in the Main Building lounge listening for news from London. Hearing boots on the gravel, Svend Aage Thomsen switched off the radio, put a classical record on the portable gramophone, and told everyone to sit calmly with their teacups while flashlights swept Jomsborg.',
+      'In the lounge, regular school folk were listening to the radio. Hearing boots on the gravel at 9:30 PM, Svend Aage Thomsen switched off the radio, put a classical record on the portable gramophone, and told everyone to sit calmly with their teacups while flashlights swept Jomsborg.',
     impTitleDa: 'Du var draget ud mod Horsensvejen kl. 21.30 (Modstandsmand)',
-    impTitleEn: 'You Marched Toward Horsensvejen at 9:30 PM (Resistance)',
+    impTitleEn: 'You Headed Toward Horsensvejen at 9:30 PM (Resistance)',
     impBodyDa:
-      'Kl. 21.30 drog du og tre andre grupper af sted fra Jomsborg mod Horsensvejen – blot ti minutter før tyskerne stormede Jomsborg! Heldigvis slap Holger Dencker forbi tre tyske vagtposter og nåede ud og advarede jer i skoven. Nu gælder det om at bevare roen og overbevise gruppen om, at du også befandt dig inde i Hovedbygningen under razziaen.',
+      'Kl. 21.30 gik du og tre andre grupper fra Jomsborg mod Horsensvejen – kun ti minutter før tyskerne stormede Jomsborg! Dencker slap forbi tre vagtposter og advarede jer i skoven. Nu skal du få gruppen til at tro, at du var med inde i stuen.',
     impBodyEn:
-      'At 9:30 PM you and three groups marched out from Jomsborg toward Horsensvejen — just ten minutes before German soldiers stormed Jomsborg! Dencker slipped past three sentries to warn you in the woods. Keep your nerve and convince the table you were safely inside the Main Building all along.',
-    civTacticDa:
-      'Spørg ind til selve stemningen og det hurtige greb, Svend Aage gjorde i stuen, da støvlerne hørtes på gruset (uden at nævne grammofonen direkte!) – og sammenhold nu alle spor fra Runde 2 til 5 før afstemningen.',
-    civTacticEn:
-      'Test people on how Svend Aage masked what you were doing in the lounge when boots hit the gravel (without naming the gramophone!) — and weigh everyone’s answers from Rounds 2–5.',
-    impTacticDa:
-      'Hold hovedet lige så koldt som Dencker gjorde over for tyskerne! Lyt til, hvad de andre siger om Svend Aages reaktion i stuen, og peg roligt på en medspiller, der har svaret tøvende tidligere på vinteren.',
-    impTacticEn:
-      'Stay as cool as Dencker did facing the patrol! Pick up cues on how Svend Aage handled the lounge, and steer suspicion calmly toward someone who hesitated in earlier rounds.',
-    civSampleDa: '»Pulsen røg helt op, da støvlerne lød på gruset og lommelygterne lyste over mod Jomsborg – men det var snarrådigt, som Svend Aage straks fik ændret lydkulissen inde i stuen, synes du ikke?«',
-    civSampleEn: '“Everyone’s pulse raced when boots hit the gravel and flashlights shone toward Jomsborg — wasn’t it quick thinking how Svend Aage changed the sound in the lounge right away?”',
-    impSampleDa: '»Man sad helt stivnet og kiggede ud i mørket mod Jomsborg, til patruljen trak væk igen – men spørgsmålet er jo, hvem iblandt os der egentlig har haft sin gang derovre om natten?«',
-    impSampleEn: '“Everyone sat frozen watching the darkness toward Jomsborg until the patrol left — the real question is who among us has been slipping over there at night?”'
+      'At 9:30 PM you and three groups left Jomsborg toward Horsensvejen — just ten minutes before German troops stormed Jomsborg! Dencker slipped past three sentries to warn you in the woods. Convince the group you were in the lounge.',
+    civTacticDa: 'Spørg ind til det hurtige skift i stuen, da støvlerne lød på gruset, og læg nu alle spor fra hele vinteren sammen før afstemningen.',
+    civTacticEn: 'Ask about the quick switch in the lounge when boots hit the gravel, and weigh all clues from the winter before voting.',
+    impTacticDa: 'Bevar roen som Dencker, lyt til hvad de andre siger om stuen, og vend mistanken mod den, der har virket mest usikker undervejs.',
+    impTacticEn: 'Stay calm like Dencker, listen to what others say about the lounge, and point suspicion at whoever seemed least sure.',
+    civSampleDa: '»Det gik stærkt inde i stuen, da vi hørte støvlerne på gruset og lommelygterne flakkede – var du også med til at lytte til radioen, før Svend Aage skiftede plade?«',
+    civSampleEn: '“Things moved fast in the lounge when we heard boots on the gravel and flashlights outside — were you listening to the radio too before Svend Aage switched records?”',
+    impSampleDa: '»Man sad helt stille og kiggede ud mod Jomsborg, til lommelygterne forsvandt – hvem tænker I har haft mest at gøre derovre i nattetimerne?«',
+    impSampleEn: '“Everyone sat still watching toward Jomsborg until the flashlights faded — who do you think has been over there most at night?”'
   }
 ];
 
@@ -443,15 +426,15 @@ function person(id, name, category, resistanceGroup, row, col, spriteIdx, motive
 export const PEOPLE_1944 = [
   person(
     'eigil-aasberg', 'Eigil Aasberg', 'elev', '2. kompagni', 1, 1, 0, 'boglig',
-    'Ung vinterelev med notesbog og fyldepen, optaget af dansk, historie, terrænløb og højskolens hverdag.',
+    'Ung vinterelev med notesbog og fyldepen, glad for dansk, historie, terrænløb og højskolens hverdag.',
     'Young winter student with a notebook and fountain pen, keen on Danish, history, cross-country running, and school life.',
     'Aktiv i 2. kompagni. Havde ført dagbog på dansk over gruppens aktioner, som lå fremme på Jomsborg under razziaen d. 3. maj – men tyskerne kunne ikke læse dansk og fattede ikke mistanke.',
     'Active in 2nd Company. Kept a Danish diary of resistance actions left in Jomsborg during the 3 May raid — fortunately the German soldiers could not read Danish.'
   ),
   person(
     'holger-dencker', 'Holger Dencker', 'elev', '2. kompagni', 1, 7, 2, 'delingsfoerer',
-    'Veltrænet vinterelev og tidligere kornet med rank holdning og stor sans for delingsførerarbejde og orientering.',
-    'Fit winter student and former officer cadet with upright bearing and a sharp eye for leadership and map-reading.',
+    'Veltrænet vinterelev og tidligere kornet med rank holdning og sans for delingsførerarbejde og kort.',
+    'Fit winter student and former officer cadet with upright bearing and a sharp eye for leadership and maps.',
     'Blev chef for 2. kompagni i Vejle og ledede afteninstruktionen på Jomsborg. Stod d. 3. maj under tysk razzia på Jomsborg, talte tyskerne et øre af på tysk og slap ud forbi tre vagtposter for at advare kammeraterne.',
     'Became commander of 2nd Company in Vejle. During the 3 May raid on Jomsborg he charmed the German soldiers in fluent German and slipped past three sentries to warn his men.'
   ),
@@ -460,7 +443,7 @@ export const PEOPLE_1944 = [
     'Moden og rolig elev på vinterholdet med særlig interesse for håndbold, foreningsledelse og instruktion.',
     'Mature, composed winter student with a strong interest in handball and club leadership.',
     'Overbetjent under jorden og leder af politigruppen på skolen under efterretningstjenesten i Vejle. Stod i april for det berømte todages »håndboldkursus« i regnvejr.',
-    'Underground police sergeant leading the school’s intelligence group of nine officers, and organizer of the rainy April “handball course”.'
+    'Underground police sergeant leading the school’s intelligence group of nine officers, and organizer of the rainy two-day “handball course”.'
   ),
   person(
     'hugo-eriksen', 'Hugo Eriksen', 'elev', 'Politi / Soldat', 1, 9, 6, 'anatomi',
@@ -471,21 +454,21 @@ export const PEOPLE_1944 = [
   ),
   person(
     'hans-hansen', 'Hans Hansen', 'elev', 'Politi / Soldat', 1, 11, 4, 'atletik',
-    'Veltrænet vinterelev, der gerne tager en ekstra tørn på løbebanen og ude i skovterrænet.',
+    'Veltrænet vinterelev, der gerne tager en ekstra tur på løbebanen og i skovterrænet.',
     'Athletic winter student always ready for extra laps on the running track and forest trails.',
     'Markeret blandt politifolkene/soldaterne under jorden på vinterholdet 1944–45, der arbejdede med natlig skygning og oplysning i Vejle.',
     'Marked among the underground police/military students on the 1944–45 winter cohort conducting night intelligence work in Vejle.'
   ),
   person(
     'charles-a-lange', 'Charles A. Lange', 'elev', '5. kompagni (Politi)', 2, 9, 6, 'delingsfoerer',
-    'Rolig og spændstig vinterelev med sikker sans for takt, kommando og præcision på gymnastikgulvet.',
+    'Rolig og spændstig vinterelev med sans for takt, kommando og præcision på gymnastikgulvet.',
     'Calm, agile winter student with precision on the gymnastics floor.',
     'Tilknyttet 5. kompagni / politigruppen på Den Jyske Idrætsskole, der arbejdede diskret om natten hele vinteren 1944–45.',
     'Member of 5th Company / the underground police group operating discreetly by night from the school.'
   ),
   person(
     'august-larsen', 'August Larsen', 'elev', '5. kompagni (Politi)', 2, 10, 7, 'faellesskab',
-    'Smilende og robust vinterelev, der sætter pris på morgensangen og hurtigt falder i snak i spisesalen.',
+    'Smilende og robust vinterelev, der sætter pris på morgensangen og falder let i snak i spisesalen.',
     'Friendly, sturdy winter student who values morning song and chats easily in the dining hall.',
     'Med i 5. kompagni / politigruppen på vinterholdet under besættelsens sidste vinter.',
     'Active member of 5th Company / the underground police group housed as students at DJI.'
