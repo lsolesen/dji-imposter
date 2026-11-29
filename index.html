@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVEM ER MED? — Den Jyske Idrætsskole 1944–45</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #ece8dc;
+      --card-cream: #f5f2e8;
+      --card-white: #faf8f2;
+      --border-warm: #c9c2b0;
+      --ink-black: #181a16;
+      --ink-body: #2c3028;
+      --ink-muted: #5b6054;
+      --forest-btn: #2d442e;
+      --forest-btn-hover: #223523;
+      --crimson-tag: #8e3325;
+      --amber-glow: #d89b3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-parchment);
+      color: var(--ink-body);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-stencil {
+      font-family: 'Special Elite', 'Courier Prime', serif;
+      letter-spacing: 0.03em;
+    }
+
+    .font-serif-story {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Courier Prime', monospace;
+    }
+
+    .dossier-card {
+      background-color: var(--card-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(24, 26, 22, 0.06);
+    }
+
+    .dossier-subcard {
+      background-color: var(--card-white);
+      border: 1.5px solid #aba492;
+      border-radius: 10px;
+    }
+
+    .btn-forest {
+      background-color: var(--forest-btn);
+      color: #f7f5ee;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-forest:hover:not(:disabled) {
+      background-color: var(--forest-btn-hover);
+    }
+
+    .btn-forest:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-outline-warm {
+      background-color: var(--card-white);
+      color: var(--ink-black);
+      border: 1.5px solid #8c8676;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-outline-warm:hover:not(:disabled) {
+      background-color: #e7e2d3;
+    }
+
+    .comic-frame {
+      border-bottom: 3px solid var(--ink-black);
+      position: relative;
+      overflow: hidden;
+      background-color: #1f2721;
+    }
+
+    .floating-pill {
+      background: rgba(24, 26, 22, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f5f2e8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2d442e] selection:text-white">
+
+  <!-- Non-blocking toast notification -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-4 right-4 z-50 hidden max-w-sm">
+    <div class="rounded-lg border border-[#181a16] bg-[#2d442e] px-4 py-3 text-sm font-medium text-[#f7f5ee] shadow-lg">
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- Outer wrapper styled after Operation Svovlkridt -->
+  <div class="mx-auto max-w-4xl pb-12 shadow-xl bg-[#ece8dc] min-h-screen border-x border-[#d4cebe]">
+
+    <!-- HERO COMIC ARTWORK + FLOATING QR & LANGUAGE CONTROLS -->
+    <header class="comic-frame">
+      <!-- Floating Top Overlay Bar (QR-forside left, DK/EN toggle right) -->
+      <div class="absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="topQrBtn"
+            type="button"
+            class="floating-pill flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold hover:bg-black/90 transition"
+          >
+            <span>📱</span>
+            <span id="topQrBtnText">QR &amp; GitHub</span>
+          </button>
+          <button
+            id="topHowToBtn"
+            type="button"
+            class="floating-pill flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold hover:bg-black/90 transition"
+          >
+            <span>❓</span>
+            <span id="topHowToBtnText">Sådan spilles det</span>
+          </button>
+          <button
+            id="topHomeBtn"
+            type="button"
+            class="floating-pill hidden px-3.5 py-1.5 text-xs sm:text-sm font-semibold hover:bg-black/90 transition"
+          >
+            <span id="topHomeBtnText">← Forside</span>
+          </button>
+        </div>
+
+        <!-- DK / EN Switcher -->
+        <div class="floating-pill flex items-center p-0.5 text-xs font-bold">
+          <button
+            id="langDaBtn"
+            type="button"
+            class="rounded-full px-2.5 py-1 transition"
+          >
+            DK DA
+          </button>
+          <button
+            id="langEnBtn"
+            type="button"
+            class="rounded-full px-2.5 py-1 transition"
+          >
+            GB EN
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Ligne-Claire Comic Illustration -->
+      <div id="heroComicArtwork" class="w-full"></div>
+
+      <!-- Title Overlay inside bottom of Comic Frame -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pb-4 pt-14 text-center text-[#f7f5ee]">
+        <p id="heroKicker" class="font-mono-code text-[11px] sm:text-xs tracking-[0.18em] uppercase text-[#e5dec9]">
+          VEJLE • DEN JYSKE IDRÆTSSKOLE • NOVEMBER 1944
+        </p>
+        <h1 id="heroMainTitle" class="font-stencil mt-1 text-2xl sm:text-4xl md:text-5xl font-normal tracking-wider text-white drop-shadow">
+          HVEM ER MED?
+        </h1>
+      </div>
+    </header>
+
+    <!-- SIMULATOR / DEVICE VIEW BAR (Active once a game starts so you can test Table + Players right here!) -->
+    <div id="deviceSimBar" class="hidden border-b border-[#c9c2b0] bg-[#e2ddd0] px-4 py-2.5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="simBarLabel" class="font-mono-code text-[11px] sm:text-xs font-bold uppercase text-[#3b4036]"></span>
+        <div id="simBarButtons" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 0: FULLSCREEN QR & GITHUB EXPORT ==================== -->
+    <section id="qrModalView" class="hidden px-4 py-6 sm:px-8 space-y-6">
+      <div class="dossier-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c9c2b0] pb-4">
+          <div>
+            <p id="qrStageSub" class="font-mono-code text-xs uppercase tracking-wider text-[#5b6054]"></p>
+            <h2 id="qrStageTitle" class="font-stencil mt-1 text-2xl sm:text-3xl text-[#181a16]"></h2>
+          </div>
+          <button id="closeQrViewBtn" type="button" class="btn-outline-warm px-4 py-2 text-sm font-semibold">
+            <span id="closeQrViewText">Luk QR-visning</span>
+          </button>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-12 items-center">
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="rounded-xl border-2 border-[#181a16] bg-white p-4 shadow-md">
+              <div id="bigQrMount"></div>
+            </div>
+            <p id="bigQrUrlText" class="mt-2 text-center font-mono-code text-[11px] text-[#5b6054] break-all"></p>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div class="dossier-subcard p-4 space-y-2.5 text-sm leading-relaxed">
+              <h3 id="qrHowTitle" class="font-stencil text-lg text-[#181a16]"></h3>
+              <p id="qrHowBody1"></p>
+              <p id="qrHowBody2"></p>
+            </div>
+
+            <!-- GitHub Pages Ready Helper -->
+            <div class="rounded-lg border border-[#2d442e]/40 bg-[#e9eee6] p-4 space-y-2.5 text-xs sm:text-sm">
+              <div class="font-bold text-[#181a16]" id="ghExportTitle"></div>
+              <p id="ghExportBody" class="text-[#2c3028] leading-relaxed"></p>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button id="downloadHtmlBtn" type="button" class="btn-forest px-4 py-2 text-xs sm:text-sm font-semibold">
+                  ⬇️ <span id="downloadHtmlBtnText">Download index.html til GitHub</span>
+                </button>
+                <button id="copyUrlBtn" type="button" class="btn-outline-warm px-4 py-2 text-xs sm:text-sm font-semibold">
+                  📋 <span id="copyUrlBtnText">Kopiér link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: START & SETUP SCREEN ==================== -->
+    <section id="startView" class="px-4 py-6 sm:px-8 space-y-6">
+      <p id="startTagline" class="text-center text-sm sm:text-base font-medium text-[#3b4036]"></p>
+
+      <!-- QR + Quick Start Box -->
+      <div class="dossier-card p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5">
+          <div class="shrink-0 rounded-xl bg-white p-3 border border-[#d6d0c0] shadow-sm">
+            <div id="startQrMount"></div>
+          </div>
+          <div class="flex-1 space-y-3 text-center sm:text-left w-full">
+            <p id="startQrDesc" class="text-sm sm:text-base leading-relaxed text-[#252922] font-medium"></p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button
+                id="quickScrollSetupBtn"
+                type="button"
+                class="btn-forest flex-1 py-3.5 px-6 font-stencil text-base sm:text-lg tracking-wider"
+              >
+                <span id="quickStartBtnLabel">OPRET SPIL &amp; FORDEL ROLLER →</span>
+              </button>
+              <button
+                id="startHowToBtn"
+                type="button"
+                class="btn-outline-warm py-3.5 px-5 text-sm font-semibold"
+              >
+                <span id="startHowToBtnLabel">Eksempel: Sådan fungerer en runde</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Intro Section (Strictly set in Nov 1944 without hindsight!) -->
+      <div class="space-y-3 border-t border-[#d5cfbf] pt-5">
+        <h2 id="introHeading" class="font-stencil text-xl sm:text-2xl text-[#181a16]"></h2>
+        <p id="introParagraph1" class="font-serif-story text-base leading-relaxed text-[#252922]"></p>
+        <p id="introParagraph2" class="font-serif-story text-sm sm:text-base italic leading-relaxed text-[#464b40]"></p>
+      </div>
+
+      <!-- Flexible Group Configuration Card (3–12 Players OR Hall Mode 150+) -->
+      <div id="setupConfigPanel" class="dossier-subcard p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d8d2c3] pb-3">
+          <h3 id="setupHeader" class="font-stencil text-lg sm:text-xl text-[#181a16]"></h3>
+          <span class="font-mono-code text-xs font-bold text-[#2d442e]" id="activeCodeBadge"></span>
+        </div>
+
+        <!-- Play Mode Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-mode="qr_handoff" class="mode-btn rounded-lg border-2 p-3 text-left transition">
+            <div class="font-bold text-sm" id="modeQrTitle">Fælles skærm + QR til mobiler</div>
+            <div class="text-xs text-[#5b6054] mt-0.5" id="modeQrSub">Scan din personlige rolle over på mobilen</div>
+          </button>
+          <button type="button" data-mode="shared_screen" class="mode-btn rounded-lg border-2 p-3 text-left transition">
+            <div class="font-bold text-sm" id="modeSharedTitle">Kun én skærm ved bordet</div>
+            <div class="text-xs text-[#5b6054] mt-0.5" id="modeSharedSub">3–12 spillere sender skærmen rundt</div>
+          </button>
+          <button type="button" data-mode="hall_globen" class="mode-btn rounded-lg border-2 p-3 text-left transition">
+            <div class="font-bold text-sm" id="modeHallTitle">Teams / Globen (op til 150)</div>
+            <div class="text-xs text-[#5b6054] mt-0.5" id="modeHallSub">Del spiller-links eller sidemandskoder</div>
+          </button>
+        </div>
+
+        <!-- Controls for Feltkode, Group Size (3–12), Resistance Count & Distribution -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="roomCodeInput" id="lblRoomCode" class="block font-mono-code text-xs font-bold uppercase text-[#464b40]"></label>
+            <div class="mt-1 flex gap-1.5">
+              <input
+                id="roomCodeInput"
+                type="text"
+                maxlength="10"
+                class="w-full rounded-lg border border-[#8c8676] bg-[#faf8f2] px-3 py-2 font-mono-code text-sm font-bold uppercase text-[#181a16] focus:outline-none focus:ring-2 focus:ring-[#2d442e]"
+              />
+              <button
+                id="newCodeBtn"
+                type="button"
+                class="btn-outline-warm px-2.5 py-2 text-xs font-bold"
+                title="Ny kode"
+              >
+                ↻
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="playerCountSelect" id="lblPlayerCount" class="block font-mono-code text-xs font-bold uppercase text-[#464b40]"></label>
+            <select
+              id="playerCountSelect"
+              class="mt-1 w-full rounded-lg border border-[#8c8676] bg-[#faf8f2] px-3 py-2 text-sm font-semibold text-[#181a16] focus:outline-none focus:ring-2 focus:ring-[#2d442e]"
+            ></select>
+          </div>
+
+          <div>
+            <label for="imposterCountSelect" id="lblImposterCount" class="block font-mono-code text-xs font-bold uppercase text-[#464b40]"></label>
+            <select
+              id="imposterCountSelect"
+              class="mt-1 w-full rounded-lg border border-[#8c8676] bg-[#faf8f2] px-3 py-2 text-sm font-semibold text-[#181a16] focus:outline-none focus:ring-2 focus:ring-[#2d442e]"
+            ></select>
+          </div>
+        </div>
+
+        <!-- Mode Field Rule Explanation Box -->
+        <div class="rounded-lg border border-[#b9b2a0] bg-[#f2efe4] p-3.5 text-xs sm:text-sm leading-relaxed text-[#2c3028]">
+          <strong id="fieldRulePrefix">Sådan foregår det:</strong>
+          <span id="fieldRuleBody"></span>
+        </div>
+
+        <div class="flex flex-wrap justify-center sm:justify-end gap-3 pt-1">
+          <button
+            id="launchGameBtn"
+            type="button"
+            class="btn-forest w-full sm:w-auto px-8 py-3.5 font-stencil text-base sm:text-lg tracking-wider"
+          >
+            <span id="launchGameBtnText">FORDEL ROLLER &amp; START →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Historical Cast Gallery (1944 Cover Profiles — NO spoilers before game ends!) -->
+      <div class="space-y-3 pt-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="castGalleryTitle" class="font-stencil text-xl text-[#181a16]"></h3>
+          <span id="castGalleryHint" class="text-xs text-[#5b6054]"></span>
+        </div>
+        <div id="startCastGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ROLE DISTRIBUTION HUB (QR PER PLAYER + PASS-AND-PLAY) ==================== -->
+    <section id="distributeView" class="hidden px-4 py-6 sm:px-8 space-y-6">
+      <div class="dossier-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c9c2b0] pb-3">
+          <div>
+            <span id="distKicker" class="font-mono-code text-xs font-bold uppercase text-[#8e3325]"></span>
+            <h2 id="distTitle" class="font-stencil text-2xl sm:text-3xl text-[#181a16]"></h2>
+            <p id="distSubtitle" class="mt-1 text-sm text-[#464b40]"></p>
+          </div>
+          <button id="goTableFromDistBtn" type="button" class="btn-forest px-5 py-2.5 font-stencil text-sm sm:text-base">
+            <span id="goTableFromDistText">ALLE HAR FÅET ROLLE → START RUNDE 1</span>
+          </button>
+        </div>
+
+        <!-- Grid of Assigned Seats (Player 1..N) with QR button + On-screen Peek button -->
+        <div id="distributePlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SHARED GAME BOARD (FÆLLES SPILLEBORD FOR ROUNDS 1–4) ==================== -->
+    <section id="tableBoardView" class="hidden px-4 py-6 sm:px-8 space-y-6">
+      <div class="dossier-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="roundStepBadge" class="font-mono-code text-xs font-bold uppercase text-[#8e3325]"></span>
+          <h2 id="roundLocationHeading" class="font-stencil text-xl sm:text-2xl text-[#181a16]"></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="backToDistributeBtn" type="button" class="btn-outline-warm px-3.5 py-2 text-xs sm:text-sm font-semibold">
+            📱 <span id="backToDistributeText">Rolle-QR / Spillere</span>
+          </button>
+          <button id="openVoteScreenBtn" type="button" class="btn-forest px-4 py-2 text-xs sm:text-sm font-semibold">
+            <span id="openVoteScreenText">Gå til afstemning →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Round Tabs (1 to 4) -->
+      <div id="roundTabsContainer" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Main Table Card -->
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="dossier-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-[#d8d2c3] pb-2.5">
+              <span id="chapterKicker" class="font-mono-code text-xs font-bold uppercase text-[#5b6054]"></span>
+              <span id="chapterDateTag" class="font-mono-code text-xs font-bold text-[#2d442e]"></span>
+            </div>
+
+            <!-- In-the-moment 1944–45 Scene Narrative -->
+            <blockquote id="chapterStoryQuote" class="font-serif-story text-base sm:text-lg leading-relaxed text-[#1f231d] border-l-4 border-[#2d442e] pl-4"></blockquote>
+
+            <!-- What Players Check on Their Own Phone Right Now -->
+            <div class="rounded-lg border-2 border-[#2d442e] bg-[#e9eee6] p-4 space-y-2">
+              <div id="phoneCheckLabel" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></div>
+              <p id="phoneCheckBody" class="text-xs sm:text-sm leading-relaxed text-[#181a16]"></p>
+            </div>
+
+            <!-- Concrete Table Conversation Question -->
+            <div class="dossier-subcard p-4 space-y-2 bg-[#f2efe4]">
+              <div id="groupQuestionLabel" class="font-mono-code text-xs font-bold uppercase text-[#8e3325]"></div>
+              <p id="groupQuestionBody" class="text-sm sm:text-base font-semibold leading-relaxed text-[#181a16]"></p>
+              <p id="groupQuestionFollowup" class="text-xs sm:text-sm text-[#464b40] leading-relaxed"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button id="prevChapterBtn" type="button" class="btn-outline-warm px-4 py-2 text-xs sm:text-sm font-semibold">
+                ← <span id="prevChapterText">Forrige runde</span>
+              </button>
+              <button id="nextChapterBtn" type="button" class="btn-forest px-5 py-2 text-xs sm:text-sm font-semibold">
+                <span id="nextChapterText">Næste runde</span> →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Active Characters around the table (No Spoilers!) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="dossier-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="inPlayRosterTitle" class="font-stencil text-lg text-[#181a16]"></h3>
+              <span id="inPlayRosterSub" class="font-mono-code text-xs text-[#5b6054]"></span>
+            </div>
+            <p id="tableRosterHelp" class="text-xs text-[#464b40] leading-relaxed"></p>
+            <div id="inPlayCharactersGrid" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PERSONAL PLAYER PHONE HANDHELD VIEW ==================== -->
+    <section id="playerHandView" class="hidden px-4 py-6 sm:px-8 space-y-5">
+      <div class="dossier-card max-w-2xl mx-auto p-5 sm:p-6 space-y-5">
+        <!-- Player Top Identity Banner (Safe to have in hand: shows Character Name & 1944 Cover) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c9c2b0] pb-3">
+          <div class="flex items-center gap-3">
+            <div id="handPortraitMount" class="h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-[#181a16]"></div>
+            <div>
+              <span id="handSeatLabel" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></span>
+              <h2 id="handCharName" class="font-stencil text-xl sm:text-2xl text-[#181a16]"></h2>
+              <p id="handCoverSubtitle" class="text-xs text-[#5b6054]"></p>
+            </div>
+          </div>
+          <button id="handBackToTableBtn" type="button" class="btn-outline-warm px-3 py-1.5 text-xs font-semibold">
+            <span id="handBackToTableText">Fælles spillebord</span>
+          </button>
+        </div>
+
+        <!-- Public 1944 Roleplay Cue (Always visible: What you can say openly in Round 1!) -->
+        <div class="dossier-subcard p-4 space-y-1.5 bg-[#faf8f2]">
+          <div id="handIntroCueLabel" class="font-mono-code text-xs font-bold uppercase text-[#464b40]"></div>
+          <p id="handIntroCueBody" class="font-serif-story text-sm sm:text-base italic leading-relaxed text-[#181a16]"></p>
+        </div>
+
+        <!-- Round Selector on Player's Own Phone -->
+        <div class="space-y-1.5">
+          <div id="handRoundPickLabel" class="font-mono-code text-xs font-bold uppercase text-[#464b40]"></div>
+          <div id="handRoundTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Privacy Curtain Toggle for Secret Allegiance & Alibi -->
+        <div id="handLockedPanel" class="rounded-xl border-2 border-dashed border-[#8c8676] bg-[#f2efe4] p-6 text-center space-y-3">
+          <div class="text-2xl">🕵️</div>
+          <h3 id="handLockedTitle" class="font-stencil text-lg text-[#181a16]"></h3>
+          <p id="handLockedDesc" class="text-xs sm:text-sm text-[#464b40] max-w-md mx-auto"></p>
+          <button id="handRevealSecretBtn" type="button" class="btn-forest px-6 py-3 font-stencil text-sm sm:text-base">
+            👁️ <span id="handRevealSecretText">VIS MIN HEMMELIGE INSTRUX</span>
+          </button>
+        </div>
+
+        <!-- Unlocked Secret Allegiance + Concrete Round Alibi / Bluff -->
+        <div id="handUnlockedPanel" class="hidden space-y-4">
+          <div id="handAllegianceBanner" class="rounded-lg p-3.5 text-white space-y-1">
+            <div id="handAllegianceTitle" class="font-stencil text-lg tracking-wide"></div>
+            <p id="handAllegianceSub" class="text-xs opacity-95"></p>
+          </div>
+
+          <!-- Round-specific Alibi (for Students) OR Night Sabotage Mission + Bluff Guide (for Resistance) -->
+          <div class="dossier-subcard p-4 space-y-2 border-2 border-[#2d442e]">
+            <div id="handRoundSecretHeading" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></div>
+            <p id="handRoundSecretMain" class="text-sm sm:text-base font-medium leading-relaxed text-[#181a16]"></p>
+          </div>
+
+          <div class="dossier-subcard p-4 space-y-1.5 bg-[#f2efe4]">
+            <div id="handPersonalAngleHeading" class="font-mono-code text-xs font-bold uppercase text-[#8e3325]"></div>
+            <p id="handPersonalAngleBody" class="text-xs sm:text-sm leading-relaxed text-[#252922]"></p>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="handHideSecretBtn" type="button" class="btn-outline-warm px-4 py-2 text-xs sm:text-sm font-semibold">
+              🙈 <span id="handHideSecretText">Skjul hemmelig instruks igen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Personal Notebook on Own Phone -->
+        <div class="border-t border-[#c9c2b0] pt-4 space-y-2">
+          <label for="notesTextarea" id="notesHeading" class="block font-stencil text-base text-[#181a16]"></label>
+          <textarea
+            id="notesTextarea"
+            rows="3"
+            class="w-full rounded-lg border border-[#8c8676] bg-[#faf8f2] p-3 font-mono-code text-xs sm:text-sm text-[#181a16] focus:outline-none focus:ring-2 focus:ring-[#2d442e]"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ACCUSATION & MAY 1945 HISTORICAL DEBRIEF ==================== -->
+    <section id="voteView" class="hidden px-4 py-6 sm:px-8 space-y-6">
+      <div class="dossier-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c9c2b0] pb-3">
+          <div>
+            <span id="voteKicker" class="font-mono-code text-xs font-bold uppercase text-[#8e3325]"></span>
+            <h2 id="voteHeading" class="font-stencil text-2xl sm:text-3xl text-[#181a16]"></h2>
+            <p id="voteInstructions" class="mt-1 text-sm text-[#464b40]"></p>
+          </div>
+          <button id="backFromVoteBtn" type="button" class="btn-outline-warm px-4 py-2 text-xs sm:text-sm font-semibold">
+            ← <span id="backFromVoteText">Tilbage til runderne</span>
+          </button>
+        </div>
+
+        <div id="votePlayersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#c9c2b0] pt-4">
+          <div class="font-mono-code text-xs sm:text-sm font-bold text-[#2d442e]" id="voteCounterStatus"></div>
+          <button id="revealTruthBtn" type="button" class="btn-forest px-6 py-3 font-stencil text-base">
+            <span id="revealTruthBtnText">AFSLØR SANDHEDEN (MAJ 1945) →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Historical Reveal Outcome -->
+      <div id="debriefPanel" class="hidden dossier-card p-5 sm:p-6 space-y-5 border-2 border-[#2d442e]">
+        <div class="border-b border-[#c9c2b0] pb-3">
+          <span id="debriefBadge" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></span>
+          <h3 id="debriefOutcomeTitle" class="font-stencil mt-1 text-2xl text-[#181a16]"></h3>
+          <p id="debriefOutcomeSummary" class="mt-1 text-sm text-[#2c3028]"></p>
+        </div>
+
+        <div id="debriefRoleBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="dossier-subcard p-4 space-y-2 bg-[#f2efe4]">
+          <h4 id="debriefHistoryHeading" class="font-stencil text-lg text-[#181a16]"></h4>
+          <p id="debriefHistoryParagraph" class="font-serif-story text-sm sm:text-base leading-relaxed text-[#1f231d]"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="newGameAfterRevealBtn" type="button" class="btn-forest px-5 py-2.5 text-sm font-semibold">
+            <span id="newGameAfterRevealText">Spil en ny runde (ny feltkode)</span>
+          </button>
+          <button id="backToStartAfterRevealBtn" type="button" class="btn-outline-warm px-4 py-2.5 text-sm font-semibold">
+            <span id="backToStartAfterRevealText">Til forsiden</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL A: Individual Player QR Role Transfer -->
+    <div id="playerQrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+      <div class="dossier-card max-w-md w-full p-5 sm:p-6 space-y-4 text-center">
+        <div class="flex items-center justify-between border-b border-[#c9c2b0] pb-2.5">
+          <span id="playerQrModalTag" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></span>
+          <button id="closePlayerQrModalBtn" type="button" class="btn-outline-warm px-3 py-1 text-xs font-bold">✕</button>
+        </div>
+        <div id="playerQrCharHeader" class="flex items-center justify-center gap-3"></div>
+        <div class="mx-auto inline-block rounded-xl border-2 border-[#181a16] bg-white p-4 shadow">
+          <div id="playerQrSvgMount"></div>
+        </div>
+        <p id="playerQrHelpText" class="text-xs sm:text-sm text-[#464b40] leading-relaxed"></p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button id="copyPlayerLinkBtn" type="button" class="btn-outline-warm px-3.5 py-2 text-xs font-semibold">
+            📋 <span id="copyPlayerLinkText">Kopiér direkte spiller-link</span>
+          </button>
+          <button id="openPlayerHereBtn" type="button" class="btn-forest px-4 py-2 text-xs font-semibold">
+            👁️ <span id="openPlayerHereText">Åbn kortet på denne skærm</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL B: "How It Works" Concrete Example (Ross Sørensen) -->
+    <div id="howToModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 overflow-y-auto">
+      <div class="dossier-card max-w-2xl w-full p-5 sm:p-6 space-y-4 my-8">
+        <div class="flex items-center justify-between border-b border-[#c9c2b0] pb-2.5">
+          <span id="howToModalTitle" class="font-stencil text-lg sm:text-xl text-[#181a16]"></span>
+          <button id="closeHowToModalBtn" type="button" class="btn-outline-warm px-3 py-1 text-xs font-bold">✕</button>
+        </div>
+        <div id="howToModalBody" class="space-y-3.5 text-xs sm:text-sm leading-relaxed text-[#252922]"></div>
+      </div>
+    </div>
+
+    <!-- MODAL C: Character 1944 Cover Card -->
+    <div id="bioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4">
+      <div class="dossier-card max-w-lg w-full p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#c9c2b0] pb-2.5">
+          <span id="bioModalTag" class="font-mono-code text-xs font-bold uppercase text-[#2d442e]"></span>
+          <button id="closeBioModalBtn" type="button" class="btn-outline-warm px-3 py-1 text-xs font-bold">✕</button>
+        </div>
+        <div id="bioModalContent" class="space-y-3"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       HVEM ER MED? — DEN JYSKE IDRÆTSSKOLE 1944–1945 (v3)
+       - Present-tense 1944 immersion (no hindsight spoilers during play)
+       - Concrete Alibi vs. Illegal Night Mission mechanic (every player knows what to say & how to deduce!)
+       - Per-player QR Role Handoff (#p=CODE.COUNT.IMP.SEAT.LANG) + Multi-version QR (up to 134 chars)
+       - Simulator switcher for instant testing + 1-click index.html download for GitHub Pages
+       ========================================================================= */
+
+    const STORAGE_KEY = "dji_1944_hvem_er_med_v3";
+
+    /* -------------------------------------------------------------------------
+       1. BILINGUAL UI DICTIONARY (DA / EN)
+       ------------------------------------------------------------------------- */
+    const I18N = {
+      da: {
+        qrFrontBtn: "QR & GitHub",
+        howToBtn: "Sådan spilles det",
+        homeBtn: "← Forside",
+        heroKicker: "VEJLE • DEN JYSKE IDRÆTSSKOLE • VINTEREN 1944–45",
+        heroTitle: "HVEM ER MED?",
+        simBarLabel: "🧪 Skift skærmvisning (test både spillebord & mobiler):",
+        simTableBtn: "📋 Fælles Spillebord",
+        simDistBtn: "📱 Rolle-QR",
+        qrStageSub: "GITHUB PAGES & PRÆSENTATION I GLOBEN",
+        qrStageTitle: "Scan QR-koden eller hent spillet til GitHub",
+        closeQrView: "Luk",
+        qrHowTitle: "To slags QR-koder i spillet",
+        qrHowBody1: "1. Forside-QR (her til venstre): Bruges i Globen eller ved bordet, så alle åbner spillet på deres telefon.",
+        qrHowBody2: "2. Personlig Rolle-QR: Når I starter et spil på én fælles skærm, får hver spiller sin egen QR-kode (f.eks. 'Spiller #2: Ross Sørensen'), som åbner præcis den spillers hemmelige mappe på vedkommendes egen mobil!",
+        ghExportTitle: "Vil du teste med rigtige telefoner via GitHub Pages?",
+        ghExportBody: "Lige nu kører spillet inde i editor-previewet (som andre telefoner ikke har adgang til udefra). Klik herunder for at downloade hele spillet som én færdig index.html, læg den i et GitHub-repo med GitHub Pages slået til – så virker alle QR-koder direkte på rigtige mobiler!",
+        downloadHtmlBtn: "Download index.html til GitHub Pages",
+        copyUrl: "Kopiér link",
+        copiedToast: "Linket er kopieret!",
+        startTagline: "Historisk Imposter-spil for 3–12 spillere (eller sidemandshold i salen) • Dansk & Engelsk",
+        startQrDesc: "Start spillet på én skærm (f.eks. laptop, iPad eller projektor) og lad spillerne scanne hver deres hemmelige rollekort over på egen mobil med QR – eller send én skærm rundt om bordet.",
+        quickStartBtn: "OPRET SPIL & FORDEL ROLLER →",
+        startHowToBtn: "Eksempel: Hvad siger Ross Sørensen?",
+        introHeading: "NOVEMBER 1944 PÅ DEN JYSKE IDRÆTSSKOLE",
+        introParagraph1: "Vinterholdet er netop rykket ind på Den Jyske Idrætsskole i Nørreskoven ved Vejle. Ingen ved, hvor længe krigen og besættelsen endnu vil vare. På overfladen går hverdagen med gymnastik, håndbold og fællessang – men om natten sniger enkelte sig ud i mørket.",
+        introParagraph2: "Blandt jer sidder 1–4 hemmelige modstandsfolk. Hver aften har de almindelige elever haft en fælles oplevelse på skolen, mens modstandsfolkene var ude på illegalt arbejde og må bløffe sig igennem uden at blive afsløret!",
+        setupHeader: "OPSÆTNING AF SPILLET (3–12 SPILLERE)",
+        modeQrTitle: "Fælles skærm + QR til mobiler",
+        modeQrSub: "Hver spiller scanner sin rolle over på egen telefon",
+        modeSharedTitle: "Kun én skærm ved bordet",
+        modeSharedSub: "3–12 spillere sender skærmen rundt",
+        modeHallTitle: "Teams / Globen (op til 150)",
+        modeHallSub: "Del direkte spiller-links eller spil i rækkehold",
+        lblRoomCode: "Feltkode",
+        lblPlayerCount: "Gruppestørrelse",
+        lblImposterCount: "Antal modstandsfolk",
+        playersUnit: "spillere",
+        impostersUnit: "modstandsfolk",
+        playerSeatPrefix: "Spiller #",
+        fieldRulePrefix: "Sådan fungerer det i praksis:",
+        fieldRuleQr: "Denne skærm fungerer som fælles spillebord. På næste skærm får hver spiller (f.eks. Spiller #1–#5) sin egen QR-kode, som scannes med mobilkameraet og åbner spillerens personlige karakter, replik-hjælp og runde-alibier.",
+        fieldRuleShared: "Ingen ekstra telefoner nødvendige: I sender denne skærm rundt mellem jer ved starten af runden, tjekker jeres hemmelige instruks og lægger skærmen på midten af bordet.",
+        fieldRuleHall: "Over Teams kopierer værten et direkte link til hver deltager i chatten. I Globen (150 tilhørere) går man sammen 3–5 sidemænd, hvor én telefon er spillebord og de andre scanner deres rolle fra den!",
+        launchGameBtn: "FORDEL ROLLER & START →",
+        castGalleryTitle: "FOLK PÅ HØJSKOLEN (NOVEMBER 1944)",
+        castGalleryHint: "Klik på et portræt for at se deres offentlige dækhistorie i 1944 (ingen spoilers!)",
+        distKicker: "TRIN 0 • ROLLEFORDELING",
+        distTitle: "Overfør roller til spillernes mobiler",
+        distSubtitle: "Lad hver spiller scanne sin egen QR-kode (eller klik 'Åbn her' hvis I sender én skærm rundt). Alle karakterer kan være enten almindelig elev eller modstandsmand i dette spil!",
+        goTableFromDist: "ALLE HAR FÅET ROLLE → START RUNDE 1",
+        qrBtnCard: "📱 QR til mobil",
+        peekBtnCard: "👁️ Åbn her",
+        backToDistribute: "Rolle-QR / Spillere",
+        openVoteScreen: "Gå til afstemning →",
+        phoneCheckLabel: "📱 KIG PÅ JERES EGNE MOBILER NU (ELLER PÅ SKIFT):",
+        phoneCheckBody: "Skift til denne runde på din mobil og tryk 'Vis min hemmelige instruks'. Almindelige elever ser den konkrete detalje fra aftenens højskoleliv – modstandsfolkene ser deres natlige aktion og må lytte sig frem og bløffe!",
+        groupQuestionLabel: "SPØRGSMÅL RUNDT OM BORDET",
+        prevChapter: "Forrige runde",
+        nextChapter: "Næste runde",
+        inPlayRosterTitle: "DELTAGERE VED BORDET",
+        tableRosterHelp: "Ingen ved på forhånd hvem der er modstandsfolk i netop denne runde – alle på holdet kan have fået rollen!",
+        handBackToTable: "Se fælles spillebord",
+        handIntroCueLabel: "HVEM DU ER I 1944 (DETTE MÅ DU GERNE SIGE HØJT):",
+        handRoundPickLabel: "VÆLG AKTUEL RUNDE PÅ DIN MOBIL:",
+        handLockedTitle: "Din hemmelige instruks er skjult",
+        handLockedDesc: "Sørg for at sidemanden ikke kigger med på din skærm, før du åbner runde-instruksen.",
+        handRevealSecret: "VIS MIN HEMMELIGE INSTRUX",
+        handHideSecret: "Skjul hemmelig instruks igen",
+        teamResistance: "🔥 DU ER HEMMELIG MODSTANDSMAND (IMPOSTER)",
+        teamResistanceSub: "Du var UDE PÅ ILLEGAL AKTION og kender IKKE elevernes fælles detalje. Bløf dig igennem!",
+        teamStudent: "📘 DU ER ALMINDELIG HØJSKOLEELEV",
+        teamStudentSub: "Du var til stede på skolen. Brug detaljen herunder naturligt uden at forære hele svaret væk til modstandsmanden!",
+        notesHeading: "Dine egne mistanker (gemmes kun på denne enhed)",
+        notesPlaceholder: "Notér hvem der svarede uklart eller udenom...",
+        voteKicker: "AFGØRELSEN • FORÅRET 1945",
+        voteHeading: "Hvem i gruppen arbejder under jorden?",
+        voteInstructions: "Drøft jeres observationer fra de 4 runder og klik på den eller de spillere, som gruppen udpeger som modstandsfolk.",
+        backFromVote: "Tilbage til runderne",
+        revealTruthBtn: "AFSLØR SANDHEDEN (MAJ 1945) →",
+        debriefBadge: "BEFRIELSEN • 4.–5. MAJ 1945",
+        debriefHistoryHeading: "Virkelighedens vinterhold 1944–45",
+        debriefHistoryParagraph: "I virkeligheden arbejdede de 9 underjordiske politibetjente under Willy Eisfelt og sabotørerne omkring Jomsborg så diskret, at langt de fleste elever først opdagede sammenhængen ved befrielsen i maj 1945. Ross Sørensen sov faktisk hele vinteren oven på sprængstofdepotet på Jomsborg uden at ane uråd!",
+        newGameAfterReveal: "Spil igen med ny feltkode",
+        backToStartAfterReveal: "Til forsiden",
+        bioModalTag: "ELEV- & PERSONKORT • NOVEMBER 1944",
+        howToModalTitle: "Sådan fungerer spillet i praksis (Eksempel med Ross Sørensen)"
+      },
+      en: {
+        qrFrontBtn: "QR & GitHub",
+        howToBtn: "How to play",
+        homeBtn: "← Home",
+        heroKicker: "VEJLE • DEN JYSKE IDRÆTSSKOLE • WINTER 1944–45",
+        heroTitle: "WHO IS IN IT?",
+        simBarLabel: "🧪 Switch view (test shared board & player phones right here):",
+        simTableBtn: "📋 Shared Board",
+        simDistBtn: "📱 Role QR",
+        qrStageSub: "GITHUB PAGES & AUDITORIUM DISPLAY",
+        qrStageTitle: "Scan the QR code or download for GitHub Pages",
+        closeQrView: "Close",
+        qrHowTitle: "Two types of QR codes in the game",
+        qrHowBody1: "1. Cover QR (left): Shown on the big screen in Globen so everyone lands on the start screen.",
+        qrHowBody2: "2. Personal Role QR: Once a host creates a match, each player gets an individual QR code (e.g. 'Player #2: Ross Sørensen') that transfers their exact character & secret round alibis straight onto their own phone!",
+        ghExportTitle: "Want to test on real phones via GitHub Pages?",
+        ghExportBody: "Right now the game runs inside this preview sandbox. Click below to download the complete game as a single index.html file, upload it to a GitHub repo with GitHub Pages enabled, and every QR code will work live across all phones!",
+        downloadHtmlBtn: "Download index.html for GitHub Pages",
+        copyUrl: "Copy link",
+        copiedToast: "Link copied!",
+        startTagline: "Historical Imposter game for 3–12 players (or neighbour groups in a hall) • Danish & English",
+        startQrDesc: "Launch the game on one shared screen (laptop, tablet, or projector) and let each player scan their private role onto their own phone via QR—or pass a single screen around.",
+        quickStartBtn: "CREATE MATCH & DEAL ROLES →",
+        startHowToBtn: "Example: What does Ross Sørensen say?",
+        introHeading: "NOVEMBER 1944 AT JUTLAND SPORTS FOLK HIGH SCHOOL",
+        introParagraph1: "The winter class has just arrived at Den Jyske Idrætsskole in Nørreskoven near Vejle. Nobody knows how much longer the war and German occupation will last. By day life revolves around gymnastics, handball, and song—but at night a few slip out into the dark.",
+        introParagraph2: "Among your group sit 1–4 secret Resistance operatives. Each evening, ordinary students share a concrete experience at the school, while Resistance members were out on illegal missions and must bluff their way through!",
+        setupHeader: "MATCH SETUP (3–12 PLAYERS)",
+        modeQrTitle: "Shared Board + QR to Phones",
+        modeQrSub: "Each player scans their secret role onto their phone",
+        modeSharedTitle: "Single Device Around Table",
+        modeSharedSub: "3–12 players pass one screen around",
+        modeHallTitle: "Teams / Globen (up to 150)",
+        modeHallSub: "Share direct player links or play in row groups",
+        lblRoomCode: "Field Code",
+        lblPlayerCount: "Group Size",
+        lblImposterCount: "Resistance Count",
+        playersUnit: "players",
+        impostersUnit: "resistance",
+        playerSeatPrefix: "Player #",
+        fieldRulePrefix: "How it plays out:",
+        fieldRuleQr: "This screen acts as the shared game board. On the next screen, each player (#1–#N) gets a personal QR code to scan with their phone camera, unlocking their 1944 character, speaking cues, and round alibis.",
+        fieldRuleShared: "No extra phones needed: Pass this screen around at the start of each round to check your secret instructions, then place it back on the table.",
+        fieldRuleHall: "On Microsoft Teams, the host copies direct player links into chat. In Globen (150 people), form neighbour groups of 3–5 where one phone is the board and neighbours scan their role from it!",
+        launchGameBtn: "DEAL ROLES & START →",
+        castGalleryTitle: "PEOPLE AT THE SCHOOL (NOVEMBER 1944)",
+        castGalleryHint: "Tap any portrait to read their public 1944 cover story (spoiler-free!)",
+        distKicker: "STEP 0 • DEALING ROLES",
+        distTitle: "Send roles to players' phones",
+        distSubtitle: "Have each player scan their own QR code (or tap 'Open here' if passing one screen). Any character can be either an ordinary student or secret Resistance in this match!",
+        goTableFromDist: "EVERYONE IS READY → START ROUND 1",
+        qrBtnCard: "📱 QR for phone",
+        peekBtnCard: "👁️ Open here",
+        backToDistribute: "Role QR / Players",
+        openVoteScreen: "Proceed to vote →",
+        phoneCheckLabel: "📱 CHECK YOUR OWN PHONES NOW (OR TAKE TURNS):",
+        phoneCheckBody: "Select this round on your phone and tap 'Reveal secret instructions'. Ordinary students see the shared detail from tonight's school event—Resistance operatives see their night mission and must listen closely and bluff!",
+        groupQuestionLabel: "TABLE QUESTION FOR EVERYONE",
+        prevChapter: "Previous round",
+        nextChapter: "Next round",
+        inPlayRosterTitle: "AROUND THE TABLE",
+        tableRosterHelp: "Nobody knows in advance who is in the Resistance in this match—any character at the table could be part of the cell!",
+        handBackToTable: "View shared board",
+        handIntroCueLabel: "WHO YOU ARE IN 1944 (SAFE TO SAY ALOUD):",
+        handRoundPickLabel: "SELECT CURRENT ROUND ON YOUR PHONE:",
+        handLockedTitle: "Your secret instructions are hidden",
+        handLockedDesc: "Make sure nobody next to you is looking at your screen before revealing your round card.",
+        handRevealSecret: "REVEAL MY SECRET INSTRUCTIONS",
+        handHideSecret: "Hide secret instructions",
+        teamResistance: "🔥 YOU ARE SECRET RESISTANCE (IMPOSTER)",
+        teamResistanceSub: "You were AWAY ON AN ILLEGAL MISSION and do NOT know the students' shared detail. Bluff convincingly!",
+        teamStudent: "📘 YOU ARE AN ORDINARY STUDENT",
+        teamStudentSub: "You were present at the school. Hint at the detail below naturally without giving the whole answer away to the Imposter!",
+        notesHeading: "Your private suspicions (saved locally on this phone)",
+        notesPlaceholder: "Jot down who sounded vague or evasive...",
+        voteKicker: "THE RECKONING • SPRING 1945",
+        voteHeading: "Who in your group is working underground?",
+        voteInstructions: "Discuss your observations from all 4 rounds and select the player(s) your group believes are secret Resistance operatives.",
+        backFromVote: "Back to rounds",
+        revealTruthBtn: "REVEAL THE TRUTH (MAY 1945) →",
+        debriefBadge: "LIBERATION • MAY 4–5, 1945",
+        debriefHistoryHeading: "The real Winter Class of 1944–45",
+        debriefHistoryParagraph: "In reality, the 9 underground policemen led by Willy Eisfelt and the saboteurs around Jomsborg worked with such discretion that most students knew nothing until Liberation in May 1945. Johs. Ross Sørensen really did sleep all winter right above the hidden explosives depot at Jomsborg without suspecting a thing!",
+        newGameAfterReveal: "Play again with a new Field Code",
+        backToStartAfterReveal: "Back to start screen",
+        bioModalTag: "1944 PUBLIC PROFILE • NO SPOILERS",
+        howToModalTitle: "How a round works in practice (Example with Ross Sørensen)"
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       2. 12 HISTORICAL CHARACTERS
+          - coverTitle & cover1944: Spoiler-free November 1944 public identity!
+          - introQuote: Concrete 1st-person speaking help for Round 1!
+          - true1945: Revealed ONLY after the final vote in May 1945!
+       ------------------------------------------------------------------------- */
+    const CAST = [
+      {
+        id: "svend_aage",
+        name: "Svend Aage Thomsen",
+        skin: "#dfa982", coat: "#3b4234", shirt: "#f4f0e4", tie: "#232620", hairColor: "#251e19", hairStyle: "svend_wave", glasses: false,
+        coverTitle: { da: "Forstander på Den Jyske Idrætsskole", en: "Principal of Den Jyske Idrætsskole" },
+        cover1944: {
+          da: "Grundlægger og forstander på skolen siden 1942. Brænder for gymnastik, fællessang og dansk ungdom, og ses ofte med sit smalfilmskamera til opvisninger.",
+          en: "Founder and principal since 1942. Passionate about gymnastics, community singing, and Danish youth, often seen filming sports events."
+        },
+        introQuote: {
+          da: "“Jeg er Svend Aage Thomsen, forstander her på skolen. For mig gælder det om at holde modet og sangen oppe hos ungdommen midt i en mørk tid – og sørge for ro på skolen.”",
+          en: "“I am Svend Aage Thomsen, principal here. My job is to keep spirits, gymnastics, and song alive among young people in dark times—and keep order on campus.”"
+        },
+        personalAngle: {
+          da: "Spørg venligt men bestemt en medspiller, om vedkommende overholdt ro på værelserne i aftes.",
+          en: "Calmly ask another player whether they stayed indoors after lights-out last night."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Var bindeled for de 9 underjordiske politibetjente, byggede det hemmelige sprængstofrum på Jomsborg og filmede jernbanesabotager med skjult kamera ('Flæskestegen').",
+          en: "Real history 1944–45: Liaison for the 9 underground policemen, built the secret explosives room at Jomsborg, and filmed sabotage with a hidden camera."
+        }
+      },
+      {
+        id: "ingrid_thomsen",
+        name: "Ingrid Thomsen",
+        skin: "#eac2a2", coat: "#2e353b", shirt: "#e6dec8", tie: "#8e4a3b", hairColor: "#38261d", hairStyle: "ingrid_curls", glasses: false,
+        coverTitle: { da: "Forstanderfrue i Hovedbygningen", en: "Hostess in the Main Building" },
+        cover1944: {
+          da: "Står sammen med Svend Aage for hverdagen, måltiderne og gæstfriheden i Hovedbygningen på trods af rationering og varemangel.",
+          en: "Runs the daily household, meals, and hospitality in the Main Building despite wartime rationing and shortages."
+        },
+        introQuote: {
+          da: "“Jeg hedder Ingrid Thomsen. Jeg holder styr på husholdningen og rationeringsmærkerne i Hovedbygningen, så alle elever får varm mad efter træningen.”",
+          en: "“I'm Ingrid Thomsen. I manage the household and ration coupons in the Main Building so everyone gets a warm meal after training.”"
+        },
+        personalAngle: {
+          da: "Læg mærke til hvem der virker undvigende omkring måltider og aftenkaffe i spisesalen.",
+          en: "Pay attention to who seems vague about details from evening coffee and the dining hall."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Holdt sammen med Svend Aage skolen kørende som trygt skjulested for både eftersøgte sabotører og politifolk under jorden.",
+          en: "Real history 1944–45: Together with Svend Aage, maintained the school as a safe haven shielding wanted saboteurs and underground police."
+        }
+      },
+      {
+        id: "ross_soerensen",
+        name: "Johs. Ross Sørensen",
+        skin: "#e6ba96", coat: "#3b4852", shirt: "#f4f0e4", tie: "#2b343b", hairColor: "#4f3b28", hairStyle: "sharp_side", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Bor på Jomsborg", en: "Winter Class Student • Room at Jomsborg" },
+        cover1944: {
+          da: "Idrætsglad elev, der har fået sengen i det lille værelse ovre i sidebygningen Jomsborg. Kendt for sit gode humør og sit gode sovehjerte.",
+          en: "Sports-loving student assigned the bed in the small room over at Jomsborg. Known for good spirits and sleeping like a log."
+        },
+        introQuote: {
+          da: "“Jeg hedder Johs. Ross Sørensen. Jeg bor ovre på værelset i Jomsborg og er taget på højskole for gymnastikken og håndbolden – når dagen er omme, sover jeg som en sten!”",
+          en: "“I'm Johs. Ross Sørensen. I have the bedroom over at Jomsborg and came here for gymnastics and handball—once training is done, I sleep like a rock!”"
+        },
+        personalAngle: {
+          da: "Nævn at det knirkede underligt ude på gangen ved Jomsborg i nat, og hør hvordan de andre reagerer.",
+          en: "Mention hearing strange creaking near Jomsborg late at night and see how others react."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Ross Sørensen var IKKE modstandsmand – men sov hele vinteren uvidende i sin seng på Jomsborg lige oven på det hemmelige rum fyldt med sprængstof!",
+          en: "Real history 1944–45: Ross Sørensen was NOT in the resistance—yet unknowingly slept all winter directly above the hidden chamber packed with high explosives!"
+        }
+      },
+      {
+        id: "thormod_petersen",
+        name: "Thormod Petersen",
+        skin: "#e3b38e", coat: "#4a3b2c", shirt: "#f4f0e4", tie: "#2d442e", hairColor: "#4b3624", hairStyle: "classic_part", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Praktisk anlagt", en: "Winter Class Student • Practical hand" },
+        cover1944: {
+          da: "Vågen og hjælpsom elev på vinterholdet 1944–45, der altid giver en hånd med praktisk arbejde omkring skolen og banerne.",
+          en: "Observant, helpful student in the 1944–45 winter class who often lends a hand with practical chores around the grounds."
+        },
+        introQuote: {
+          da: "“Jeg er Thormod Petersen, ny elev på vinterholdet. Jeg håber på en god vinter med idræt og højskoleliv i skoven, langt væk fra uroen inde i byerne.”",
+          en: "“I'm Thormod Petersen, new on the winter team. Hoping for a solid winter of sports and fellowship in the woods, away from the unrest in town.”"
+        },
+        personalAngle: {
+          da: "Spørg konkret ind til tidspunkter og små detaljer i de andres forklaringer.",
+          en: "Ask specific follow-up questions about timing and small details in others' stories."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Deltog aktivt i modstandsgruppen på skolen og skrev i oktober 1945 øjenvidneberetningen om DJI's illegale periode.",
+          en: "Real history 1944–45: Active member of the school's resistance group who wrote the 1945 eyewitness chronicle of DJI's underground operations."
+        }
+      },
+      {
+        id: "holger_dencker",
+        name: "Holger Dencker",
+        skin: "#ddb08c", coat: "#394833", shirt: "#e8e3d3", tie: "#33382e", hairColor: "#5e4730", hairStyle: "high_forehead", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Tidl. kornet", en: "Winter Class Student • Former army cornet" },
+        cover1944: {
+          da: "Rank og veltrænet elev med styr på disciplin og terrænløb, og som desuden taler udmærket tysk fra sin skoletid.",
+          en: "Disciplined, athletic student skilled in cross-country running who also speaks fluent German."
+        },
+        introQuote: {
+          da: "“Holger Dencker her. Da hæren er hjemsendt, trængte jeg til at holde formen ved lige med terrænsport og gymnastik her i Vejle Nørreskov.”",
+          en: "“Holger Dencker here. With the army disbanded, I wanted to keep in top shape with cross-country sports and gymnastics here in Nørreskoven.”"
+        },
+        personalAngle: {
+          da: "Bevar overblikket og bed én ved bordet gøre rede for, hvor vedkommende var lige efter aftensang.",
+          en: "Keep cool og ask someone at the table to account for where they went right after evening song."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Chef for 2. kompagni og leder af våbeninstruktionen på Jomsborg. Talte 10 tyske soldater væk på tysk under razziaen den 3. maj med lommerne fulde af patroner!",
+          en: "Real history 1944–45: Commander of 2nd Company. Talked 10 raiding German soldiers out of Jomsborg in fluent German while his pockets bulged with ammo!"
+        }
+      },
+      {
+        id: "willy_eisfelt",
+        name: "Willy Eisfelt",
+        skin: "#dfb18b", coat: "#2c333a", shirt: "#f4f0e4", tie: "#1d2228", hairColor: "#2f2b28", hairStyle: "sharp_side", glasses: false,
+        coverTitle: { da: "Elev & håndboldinstruktør", en: "Student & Handball Instructor" },
+        cover1944: {
+          da: "Moden og rolig elev på holdet med særlig interesse for holdspil, taktik og indendørs håndboldteori.",
+          en: "Mature, composed student with a keen interest in team tactics and indoor handball coaching."
+        },
+        introQuote: {
+          da: "“Jeg hedder Willy Eisfelt. Jeg er lidt ældre end de yngste på holdet, men jeg er kommet for lederuddannelsen og håndboldinstruktionen.”",
+          en: "“My name is Willy Eisfelt. A bit older than some classmates, here to focus on sports leadership and handball coaching.”"
+        },
+        personalAngle: {
+          da: "Lyt som en efterforsker efter, hvem der gentager andres ord i stedet for at bidrage med egne detaljer.",
+          en: "Listen carefully for anyone merely echoing others' words instead of adding real details."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Overbetjent gået under jorden efter 19. september 1944. Samlede de 9 politibetjente på DJI til efterretningstjeneste og holdt dæk-'håndboldkursus' i våbenbrug.",
+          en: "Real history 1944–45: Underground Police Inspector who led the 9 hidden policemen at DJI in intelligence work and disguised weapons courses as handball clinics."
+        }
+      },
+      {
+        id: "ole_lind",
+        name: "Ole Lind",
+        skin: "#e6ba96", coat: "#524030", shirt: "#f5f1e6", tie: "#7a3326", hairColor: "#463322", hairStyle: "curly_top", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Skribent", en: "Winter Class Student • Writer" },
+        cover1944: {
+          da: "Veltalende elev sydfra med sans for avisartikler, foredrag og lange traveture i skovbakkerne ved Vejle Fjord.",
+          en: "Articulate student from the south with a knack for writing, lectures, and brisk walks along Vejle Fjord."
+        },
+        introQuote: {
+          da: "“Jeg hedder Ole Lind. Jeg har arbejdet med pen og papir, men trængte til luftforandring, frisk skovluft og et halvt år med idræt.”",
+          en: "“I'm Ole Lind. Worked with pen and paper, and needed a change of air, forest trails, and a winter of athletics.”"
+        },
+        personalAngle: {
+          da: "Stil et nysgerrigt journalist-spørgsmål til en medspiller, der har talt meget lidt indtil nu.",
+          en: "Ask a curious reporter's question to someone who has stayed unusually quiet."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Hed i virkeligheden Hans Peter Jensen – eftersøgt journalist og sabotør fra Sønderjylland under dæknavn, som blev sekretær for bylederen i Vejle.",
+          en: "Real history 1944–45: Real name Hans Peter Jensen—a wanted saboteur and journalist living under an alias who became secretary to Vejle's resistance leader."
+        }
+      },
+      {
+        id: "eigil_aasberg",
+        name: "Eigil Aasberg",
+        skin: "#ecc3a1", coat: "#3e4a3d", shirt: "#f4f0e4", tie: "#2b3329", hairColor: "#6e5133", hairStyle: "youth_wave", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Skriver dagbog", en: "Winter Class Student • Avid diarist" },
+        cover1944: {
+          da: "Ung, ivrig højskoleelev, der flittigt noterer hverdagens oplevelser, sange og kammeratskab ned i sin lille lommebog.",
+          en: "Eager young student who diligently jots down daily events, songs, and friendships in his pocket diary."
+        },
+        introQuote: {
+          da: "“Eigil Aasberg her! Det er mit første højskoleophold, og jeg skriver dagbog hver aften, så jeg kan huske det hele bagefter.”",
+          en: "“Eigil Aasberg here! It's my first folk high school stay, and I keep a daily journal so I won't forget a single moment.”"
+        },
+        personalAngle: {
+          da: " Sammenlign hvem der husker detaljerne fra aftenen præcist, og hvem der taler udenom.",
+          en: "Compare who remembers last night's details clearly versus who speaks vaguely."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Var med i modstandsarbejdet og førte uforsigtigt dagbog over aktionerne – under razziaen på Jomsborg reddede det ham kun, at tyskerne ikke kunne læse dansk!",
+          en: "Real history 1944–45: Active in the resistance and rashly kept a diary of raids—saved during the Jomsborg search only because the German troops couldn't read Danish!"
+        }
+      },
+      {
+        id: "siegumfeldt",
+        name: "Erik Hoff Siegumfeldt",
+        skin: "#dfa982", coat: "#35432f", shirt: "#e9e4d5", tie: "#22291f", hairColor: "#2d241c", hairStyle: "classic_part", glasses: false,
+        coverTitle: { da: "Forstkandidat i Nørreskoven", en: "Forestry Assistant in Nørreskoven" },
+        cover1944: {
+          da: "Arbejder med skovbrug under skovrideren lige op ad højskolens jorder og kommer jævnligt forbi skolen.",
+          en: "Works in forestry right beside the school grounds in Nørreskoven and frequently visits the school."
+        },
+        introQuote: {
+          da: "“Jeg hedder Siegumfeldt og arbejder med skovdriften her i Nørreskoven. Jeg kender hver en sti omkring skolen og kigger tit ind til jer.”",
+          en: "“I'm Siegumfeldt, working forestry here in Nørreskoven. I know every trail around the school and often drop by.”"
+        },
+        personalAngle: {
+          da: "Spørg ind til om nogen har haft ærinde ude på skovvejene efter mørkets frembrud.",
+          en: "Ask whether anyone had business out on the forest roads after nightfall."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Skovrider Ebbe Løftings højre hånd, der personligt kravlede ind og antændte lunten til de 350–400 kg trotyl under jernbanedæmningen ved Tirsbæk.",
+          en: "Real history 1944–45: Forester Løfting's right-hand man who personally lit the fuse on 350–400 kg of TNT beneath the Tirsbæk railway embankment."
+        }
+      },
+      {
+        id: "rask_nielsen",
+        name: "Rask Nielsen",
+        skin: "#e2b48f", coat: "#423e37", shirt: "#f6f2e8", tie: "#594838", hairColor: "#5c564e", hairStyle: "high_forehead", glasses: true,
+        coverTitle: { da: "Højskolelærer & kommende medforstander", en: "Folk High School Teacher & Co-principal" },
+        cover1944: {
+          da: "Erfaren seminarieuddannet lærer med baggrund fra Ollerup, knyttet til skolen og Nørremarksgården for at styrke undervisningen.",
+          en: "Experienced seminar-trained educator from Ollerup, connected to the school and Nørremarksgården."
+        },
+        introQuote: {
+          da: "“Mit navn er Rask Nielsen. Jeg kender Svend Aage fra Ollerup-tiden og brænder for højskolepædagogik, historie og ordentlige rammer.”",
+          en: "“My name is Rask Nielsen. I know Svend Aage from Ollerup and care deeply about education, history, and proper conduct.”"
+        },
+        personalAngle: {
+          da: "Bed en spiller forklare sammenhængen mellem sin færden og aftenens program på skolen.",
+          en: "Ask a fellow player to connect their whereabouts with tonight's school schedule."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Boede på Nørremarksgården omkring 1. maj 1945, da Gestapo gennemførte en dramatisk razzia lige over et stort våbenlager gemt under halmen i laden.",
+          en: "Real history 1944–45: Lived at Nørremarksgården when Gestapo searched the farm from cellar to attic, inches above a massive weapons cache buried in the barn straw."
+        }
+      },
+      {
+        id: "kaj_borre",
+        name: "Kaj Borre Rasmussen",
+        skin: "#ecc29f", coat: "#574433", shirt: "#f4f0e4", tie: "#2d442e", hairColor: "#7c5e3c", hairStyle: "youth_wave", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Gymnast", en: "Winter Class Student • Gymnast" },
+        cover1944: {
+          da: "Energisk ung gymnast på vinterholdet, som går op i springgymnastik, løbebanen og det gode kammeratskab i Den Finske Badstue.",
+          en: "Energetic young gymnast focused on vaulting, the running track, and camaraderie in the Finnish Sauna."
+        },
+        introQuote: {
+          da: "“Jeg hedder Kaj Borre Rasmussen. Jeg er taget på Den Jyske Idrætsskole for at blive dygtigere til gymnastik og få uddannelsen som delingsfører hjemme i foreningen.”",
+          en: "“I'm Kaj Borre Rasmussen. Came to Den Jyske Idrætsskole to sharpen my gymnastics and train as a local club instructor.”"
+        },
+        personalAngle: {
+          da: "Test hvem der rent faktisk var med til det sociale samvær efter træningen.",
+          en: "Test who actually attended the social gathering after training."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Almindelig elev på vinterholdet 1944–45 – et eksempel på den store elevflok, der fik et ægte højskoleophold midt i krigens skygge.",
+          en: "Real history 1944–45: Regular student of the 1944–45 winter class—part of the student body whose normal school life provided vital cover."
+        }
+      },
+      {
+        id: "knud_thomassen",
+        name: "Knud Thomassen",
+        skin: "#e3b590", coat: "#2f3c38", shirt: "#f5f1e6", tie: "#3e2723", hairColor: "#3d2f24", hairStyle: "classic_part", glasses: false,
+        coverTitle: { da: "Elev på vinterholdet • Atletik & sang", en: "Winter Class Student • Athletics & Song" },
+        cover1944: {
+          da: "Engageret højskoleelev, der elsker atletik på cindersbanen, sangaftener i dagligstuen og samtaler om fremtidens ungdomsarbejde.",
+          en: "Dedicated student fond of track athletics, singing evenings in the lounge, and youth leadership."
+        },
+        introQuote: {
+          da: "“Knud Thomassen her. Jeg er kommet for atletikken på banen og højskolesangene – heroppe i skoven mærker man heldigvis et stærkt sammenhold.”",
+          en: "“Knud Thomassen here. Came for track athletics and folk school songs—up here in the woods you feel real solidarity.”"
+        },
+        personalAngle: {
+          da: "Spørg ind til en lille detalje fra højskoleaftenen uden selv at sige hele svaret højt.",
+          en: "Probe a small detail from the evening event without giving the whole answer away yourself."
+        },
+        true1945: {
+          da: "Virkeligheden 1944–45: Elev på vinterholdet 1944–45 og senere mangeårig nøgleperson og fortæller i Den Jyske Idrætsskoles historie.",
+          en: "Real history 1944–45: Member of the 1944–45 winter class who later chronicled the school's first 25 years."
+        }
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       3. FOUR DATIDIGE ROUNDS (NOV 1944 -> MAY 1945)
+          Each round gives:
+          - Shared Student Experience (seen ONLY by Ordinary Students!)
+          - Resistance Night Mission + Bluff Hint (seen ONLY by Secret Resistance!)
+       ------------------------------------------------------------------------- */
+    const CHAPTERS = [
+      {
+        id: "hovedbygningen",
+        sceneKey: "livingroom",
+        dateTag: { da: "NOVEMBER 1944 • KL. 20.30", en: "NOVEMBER 1944 • 8:30 PM" },
+        tab: { da: "Runde 1: Hovedbygningen", en: "Round 1: Main Building" },
+        title: {
+          da: "Aftenkaffe i Hovedbygningen & Mystiske Fodspor",
+          en: "Evening Coffee in the Main Building & Muddy Boots"
+        },
+        kicker: {
+          da: "RUNDE 1 • NOVEMBER 1944 (INGEN VED HVORNÅR KRIGEN SLUTTER)",
+          en: "ROUND 1 • NOVEMBER 1944 (NO ONE KNOWS WHEN WAR WILL END)"
+        },
+        quote: {
+          da: "Novemberregnen pisker mod ruderne i Hovedbygningen. Mørklægningsgardinerne er rullet stramt ned, for tyske patruljer holder til længere ude i Nørreskoven. Lige efter aftenkaffen opdager nogen våde, lerede støvlespor ind ad bagdøren – nogen har været ude i mørket!",
+          en: "November rain lashes the blacked-out windows of the Main Building while German troops camp deeper in Nørreskoven. Right after evening coffee, someone spots fresh muddy bootprints by the back door—someone slipped out during the gathering!"
+        },
+        prompt: {
+          da: "Bordrunde: Præsentér kort dig selv som din karakter i november 1944, og fortæl lidt om hvordan du oplevede aftenkaffen i dagligstuen – uden at sige alt for direkte!",
+          en: "Table round: Briefly introduce yourself in character (Nov 1944), and mention something from tonight's gathering in the lounge—subtle enough to test who was really there!"
+        },
+        followup: {
+          da: "Tip: Almindelige elever lytter efter, hvem der faktisk kender episoden fra dagligstuen. Modstandsfolk lytter til de første svar og bløffer sig med!",
+          en: "Tip: Students listen for who actually knows what happened in the lounge. Resistance players listen closely and blend in!"
+        },
+        studentAlibi: {
+          da: "HVAD ALLE ALMINDELIGE ELEVER OPLEVEDE KL. 20.00: Midt under sangen ved klaveret i dagligstuen sprang en klaverstreng med et højt smæld, lige mens I drak erstatningskaffe og spiste rugbrødsmadder med æblemos.",
+          en: "WHAT ALL ORDINARY STUDENTS EXPERIENCED AT 8:00 PM: Right in the middle of singing around the piano in the lounge, a piano string snapped loudly while everyone was having ersatz coffee and rye bread with apple butter."
+        },
+        resistanceMission: {
+          da: "HVAD DU I VIRKELIGHEDEN LAVEDE KL. 20.00: Du var SLET IKKE til aftenkaffe! Du stod ude i regnen ved bagindgangen for hemmeligt at modtage to eftersøgte politibetjente under jorden, som netop er indskrevet som 'elever'.\n\nBLØF-HINT: De andre taler om aftenkaffen og fællessangen inde i dagligstuen. Lad som om du sad bagerst i stuen – lyt til deres stikord og pas på ikke at sige noget forkert!",
+          en: "WHAT YOU ACTUALLY DID AT 8:00 PM: You MISSED evening coffee! You stood out in the rain by the back entrance covertly receiving two underground policemen arriving disguised as new students.\n\nBLUFF HINT: The others are talking about coffee and singing inside the lounge. Pretend you sat near the back—pick up on their cues without contradicting them!"
+        }
+      },
+      {
+        id: "rensningsanlaeg",
+        sceneKey: "forest_truck",
+        dateTag: { da: "JANUAR 1945 • KL. 21.15", en: "JANUARY 1945 • 9:15 PM" },
+        tab: { da: "Runde 2: Badstuen & Skoven", en: "Round 2: Sauna & Woods" },
+        title: {
+          da: "Den Finske Badstue & Lyden ved Rensningsanlægget",
+          en: "The Finnish Sauna & Sounds by the Sewage Plant"
+        },
+        kicker: {
+          da: "RUNDE 2 • VINTERMØRKE I NØRRESKOVEN",
+          en: "ROUND 2 • MIDWINTER IN NØRRESKOVEN"
+        },
+        quote: {
+          da: "Frosten bider over idrætspladsen i januar 1945. Holdet har haft sauna-aften i Den Finske Badstue fra 1943, men på skovvejen øst for skolen – nede ved de ubrugte cementrør i rensningsanlægget – har nogen hørt en lastvogn med gengas-generator standse uden lygter.",
+          en: "Frost grips the sports field in January 1945. The class had an evening session in the 1943 Finnish Sauna, yet down by the dry concrete sewage tanks east of the school, someone heard a wood-gas truck stop with darkened headlights."
+        },
+        prompt: {
+          da: "Udspørg hinanden på kryds og tværs: Hvad lagde du mærke til ovre i Den Finske Badstue i aftes – og hvem forsvandt på et mærkeligt tidspunkt?",
+          en: "Cross-examine each other: What stood out during tonight's session in the Finnish Sauna—and who slipped away at an odd moment?"
+        },
+        followup: {
+          da: "Stil gerne et direkte spørgsmål til en bestemt spiller ved bordet!",
+          en: "Ask a direct question to one specific player at the table!"
+        },
+        studentAlibi: {
+          da: "HVAD ALLE ALMINDELIGE ELEVER OPLEVEDE I BADSTUEN: Røgen slog pludselig ud i saunaen, fordi nogen kom til at kaste en spand sne på ovnen i stedet for vand, så alle hostende måtte løbe ud på træverandaen med håndklæder om sig.",
+          en: "WHAT ALL ORDINARY STUDENTS EXPERIENCED AT THE SAUNA: Smoke suddenly filled the sauna when someone accidentally threw a bucket of snow onto the stove instead of water, forcing everyone coughing onto the wooden porch in towels."
+        },
+        resistanceMission: {
+          da: "HVAD DU I VIRKELIGHEDEN LAVEDE KL. 21.15: Du var nede ved skolens tørre kloak- og rensningsanlæg i Nørreskoven sammen med skovrider Løfting for at hejse tunge sække med 400 kg trotyl ned under cementdækslet!\n\nBLØF-HINT: De andre taler om en hændelse ovre ved Den Finske Badstue i frostvejret. Påstå at du gik tidligt ind eller stod ude ved omklædningen – og drej mistanken over på en anden!",
+          en: "WHAT YOU ACTUALLY DID AT 9:15 PM: You were down at the unused concrete sewage plant in Nørreskoven with forester Løfting lowering 400 kg of TNT sacks beneath the concrete lid!\n\nBLUFF HINT: The others are discussing a mishap at the Finnish Sauna in the frost. Claim you stepped out early to change, and deflect suspicion onto someone else!"
+        }
+      },
+      {
+        id: "jomsborg",
+        sceneKey: "jomsborg_raid",
+        dateTag: { da: "APRIL 1945 • REGNVEJRSDAG", en: "APRIL 1945 • RAINY AFTERNOON" },
+        tab: { da: "Runde 3: Jomsborg", en: "Round 3: Jomsborg" },
+        title: {
+          da: "Indendørs 'Håndboldkursus' & Det Låste Jomsborg",
+          en: "Indoor 'Handball Course' & Locked Doors at Jomsborg"
+        },
+        kicker: {
+          da: "RUNDE 3 • GESTAPO ER AKTIVE INDE I VEJLE",
+          en: "ROUND 3 • GESTAPO ARRESTS IN VEJLE"
+        },
+        quote: {
+          da: "Det øsregner i april 1945, og rygterne svirrer om anholdelser inde i Vejle. En ambulance er bakket helt hen til Jomsborg i skumringen, og der lugter svagt af våbenolie og savsmuld fra gulvbrædderne inde ved sovesalen.",
+          en: "Rain pours down in April 1945 as rumors spread of Gestapo arrests in Vejle. An ambulance backed right up to Jomsborg at dusk, and a faint scent of gun oil and fresh sawdust lingers near the floorboards."
+        },
+        prompt: {
+          da: "Konfrontation: Peg hver især på én spiller, hvis forklaring i Runde 1 eller 2 lød lidt tynd, og tjek om vedkommende ved, hvad der foregik til eftermiddagens samling!",
+          en: "Confrontation: Challenge a player whose story in Round 1 or 2 sounded thin, and test whether they know what happened at this afternoon's indoor session!"
+        },
+        followup: {
+          da: "Pas stadig på ikke at servere hele alibiet på et sølvfad – lad den mistænkte svare først!",
+          en: "Still avoid giving away the whole alibi on a silver platter—make the suspect answer first!"
+        },
+        studentAlibi: {
+          da: "HVAD ALLE ALMINDELIGE ELEVER OPLEVEDE TIL EFTERMIDDAGSTRÆNINGEN: Fordi banen stod under vand, trænede I spring over buk inde i gymnastiksalen, hvor læreren tabte sin fløjte ned i en ribbe, så to mand måtte skrue brættet løs.",
+          en: "WHAT ALL ORDINARY STUDENTS EXPERIENCED THIS AFTERNOON: Because rain flooded the field, everyone practiced vaulting indoors in the gym, where the instructor dropped his whistle behind the wall bars and two students had to unscrew a slat."
+        },
+        resistanceMission: {
+          da: "HVAD DU I VIRKELIGHEDEN LAVEDE PÅ JOMSBORG: Du tømte ambulancen for reddede våben og en radiosender og gemte sprængstof i det nye hemmelige rum under gulvbrædderne lige under sengen på Jomsborg – kun 5 minutter før Gestapo nåede det gamle depot i byen!\n\nBLØF-HINT: De andre taler om indendørs træning i regnvejret. Lad den, der spørger dig, sige lidt først, og svar kort og roligt!",
+          en: "WHAT YOU ACTUALLY DID AT JOMSBORG: You unloaded rescued weapons and a radio transmitter from the ambulance into the secret chamber beneath the bed floorboards at Jomsborg—just 5 minutes before Gestapo raided the old city depot!\n\nBLUFF HINT: The others are discussing indoor gym practice in the rain. Keep your cool and give a concise, confident answer!"
+        }
+      },
+      {
+        id: "tirsbaek",
+        sceneKey: "tirsbaek_culvert",
+        dateTag: { da: "3. MAJ 1945 • KL. 21.45", en: "MAY 3, 1945 • 9:45 PM" },
+        tab: { da: "Runde 4: Razzia & Tirsbæk", en: "Round 4: Raid & Sabotage" },
+        title: {
+          da: "Tysk Razzia på Jomsborg & Fjerne Drøn fra Kystbanen",
+          en: "German Raid on Jomsborg & Distant Thunder by the Fjord"
+        },
+        kicker: {
+          da: "RUNDE 4 • SIDSTE AFHØRING FØR AFSTEMNINGEN",
+          en: "ROUND 4 • FINAL QUESTIONING BEFORE THE VOTE"
+        },
+        quote: {
+          da: "Spændingen er på bristepunktet! Ti bevæbnede tyske soldater har pludselig omringet skolen og gennemsøgt Jomsborg, efter at en tysk officer blev afvæbnet nær Horsensvejen – og ude fra jernbanelinjen mod Tirsbæk har ruderne klirret af tunge sprængninger.",
+          en: "Tension reaches breaking point! Ten armed German soldiers suddenly surrounded the school and searched Jomsborg after an officer was disarmed nearby—while windows rattled from heavy railway blasts toward Tirsbæk."
+        },
+        prompt: {
+          da: "Sidste runde før I udpeger modstandsfolkene: Hvor befandt du dig da de tyske vagtposter råbte uden for skolen – og hvem ved bordet tror du i virkeligheden tilhører den illegale gruppe?",
+          en: "Final round before voting: Where were you when German sentries shouted outside the buildings—and whom at this table do you accuse of belonging to the underground cell?"
+        },
+        followup: {
+          da: "Når alle har talt, klikker I på 'Gå til afstemning →' øverst til højre!",
+          en: "Once everyone has spoken, click 'Proceed to vote →' in the top right!"
+        },
+        studentAlibi: {
+          da: "HVAD ALLE ALMINDELIGE ELEVER OPLEVEDE UNDER RAZZIAEN: I blev samlet inde i spisesalen for nedrullede gardiner, hvor kogekonen delte lune byggrøds-klatter ud, mens I talte de ti tyske soldaters støvler uden for kældervinduet.",
+          en: "WHAT ALL ORDINARY STUDENTS EXPERIENCED DURING THE RAID: Everyone gathered inside the dining hall behind blackout curtains where the cook handed out warm barley porridge while you counted the boots of German soldiers past the basement window."
+        },
+        resistanceMission: {
+          da: "HVAD DU I VIRKELIGHEDEN LAVEDE DENNE AFTEN: Du var ude med gruppen mod Horsensvejen og jernbanedæmningen med skjulte revolvere, da meldingen kom om, at 10 tyskere stormede Jomsborg – og at den danske dagbog på bordet kun overlevede, fordi soldaterne ikke kunne læse dansk!\n\nBLØF-HINT: De andre var samlet inde i Hovedbygningen/spisesalen mens vagterne gik udenfor. Hold masken dette sidste minut og peg selv overbevisende på en anden spiller!",
+          en: "WHAT YOU ACTUALLY DID TONIGHT: You were out near Horsensvej carrying concealed revolvers when word arrived that 10 German troops stormed Jomsborg—and that the Danish diary on the table survived only because the soldiers couldn't read Danish!\n\nBLUFF HINT: The others waited together indoors behind blackout curtains. Hold your nerve for one final minute and accuse someone else convincingly!"
+        }
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       4. LIGNE-CLAIRE 1940s COMIC ILLUSTRATIONS & PORTRAITS
+       ------------------------------------------------------------------------- */
+    function renderHeroComicScene(sceneKey) {
+      if (sceneKey === "forest_truck") {
+        return `
+          <svg viewBox="0 0 900 420" class="w-full h-[250px] sm:h-[340px] object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#141e24"/>
+                <stop offset="100%" stop-color="#293836"/>
+              </linearGradient>
+              <linearGradient id="searchBeam" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dbe9ee" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#dbe9ee" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="900" height="420" fill="url(#nightSky)"/>
+            <polygon points="480,0 690,115 650,145 360,0" fill="url(#searchBeam)"/>
+            <path d="M0 265 L45 140 L90 265 L140 110 L195 265 L250 135 L310 265 L620 265 L675 145 L730 265 L795 115 L855 265 L900 180 L900 310 L0 310 Z" fill="#18241e" stroke="#0d110e" stroke-width="2.5"/>
+            <path d="M0 300 L900 300 L900 420 L0 420 Z" fill="#2c3329" stroke="#111310" stroke-width="2.5"/>
+            <path d="M220 420 Q430 330 580 300 L700 300 Q590 345 520 420 Z" fill="#464b40" stroke="#151814" stroke-width="2"/>
+            <g stroke="#121411" stroke-width="2.8" stroke-linejoin="round">
+              <rect x="135" y="210" width="165" height="75" rx="4" fill="#485443"/>
+              <path d="M300 185 L395 185 L425 232 L425 285 L300 285 Z" fill="#53614d"/>
+              <rect x="316" y="196" width="66" height="34" rx="3" fill="#253133"/>
+              <rect x="148" y="168" width="38" height="96" rx="6" fill="#5d665c"/>
+              <path d="M167 168 L167 152 L205 152 L205 210" fill="none" stroke="#6c756b" stroke-width="6"/>
+              <circle cx="205" cy="292" r="26" fill="#222521"/>
+              <circle cx="205" cy="292" r="11" fill="#5c6358"/>
+              <circle cx="385" cy="292" r="26" fill="#222521"/>
+              <circle cx="385" cy="292" r="11" fill="#5c6358"/>
+            </g>
+            <g stroke="#121411" stroke-width="2.6" stroke-linejoin="round">
+              <path d="M345 415 L352 252 C354 232 372 224 392 224 C412 224 428 234 432 255 L440 415 Z" fill="#6b6859"/>
+              <polygon points="376,224 392,254 408,224" fill="#ded9c8"/>
+              <ellipse cx="392" cy="195" rx="20" ry="24" fill="#dfa982"/>
+              <path d="M368 184 C372 167 412 167 418 184 L425 187 L366 187 Z" fill="#2c3539"/>
+              <circle cx="398" cy="194" r="2.2" fill="#121411"/>
+              <path d="M394 206 L404 206" stroke="#121411" stroke-width="2"/>
+            </g>
+            <g stroke="#121411" stroke-width="2.6" stroke-linejoin="round">
+              <path d="M585 415 L595 250 C600 228 618 220 638 220 C658 220 674 232 678 256 L688 415 Z" fill="#4f4d41"/>
+              <path d="M596 276 L555 262 L559 250 L602 260" fill="#4f4d41"/>
+              <ellipse cx="551" cy="255" rx="9" ry="6" fill="#dfa982"/>
+              <ellipse cx="635" cy="192" rx="20" ry="24" fill="#e2b28e"/>
+              <path d="M612 181 C616 165 655 165 660 182 L608 184 Z" fill="#323934"/>
+              <circle cx="628" cy="191" r="2.2" fill="#121411"/>
+              <path d="M624 204 L634 204" stroke="#121411" stroke-width="2"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (sceneKey === "jomsborg_raid") {
+        return `
+          <svg viewBox="0 0 900 420" class="w-full h-[250px] sm:h-[340px] object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="900" height="420" fill="#4a372d"/>
+            <rect x="0" y="0" width="600" height="290" fill="#7c4736" stroke="#141613" stroke-width="2.5"/>
+            <rect x="600" y="0" width="300" height="290" fill="#cfc9b8" stroke="#141613" stroke-width="2.5"/>
+            <polygon points="0,290 900,290 900,420 0,420" fill="#4a3b2b" stroke="#141613" stroke-width="2.5"/>
+            <rect x="75" y="55" width="135" height="125" fill="#1d2b36" stroke="#141613" stroke-width="4"/>
+            <line x1="142" y1="55" x2="142" y2="180" stroke="#e5dfd0" stroke-width="4"/>
+            <line x1="75" y1="118" x2="210" y2="118" stroke="#e5dfd0" stroke-width="4"/>
+            <circle cx="112" cy="145" r="10" fill="#0d1112"/>
+            <path d="M98 180 C100 158 124 158 126 180 Z" fill="#0d1112"/>
+            <circle cx="172" cy="147" r="10" fill="#0d1112"/>
+            <path d="M158 180 C160 160 184 160 186 180 Z" fill="#0d1112"/>
+            <g stroke="#141613" stroke-width="2.6" stroke-linejoin="round">
+              <polygon points="560,335 765,335 795,385 535,385" fill="#1e201b"/>
+              <rect x="585" y="346" width="65" height="26" fill="#8b6b43"/>
+              <rect x="662" y="346" width="65" height="26" fill="#7c3626"/>
+              <rect x="635" y="218" width="235" height="88" rx="4" fill="#6d5138"/>
+              <rect x="648" y="232" width="208" height="32" rx="4" fill="#ece7d8"/>
+            </g>
+            <g stroke="#141613" stroke-width="2.6" stroke-linejoin="round">
+              <path d="M325 418 L338 238 C344 214 366 205 390 205 C415 205 436 215 442 238 L456 418 Z" fill="#3a4733"/>
+              <polygon points="372,205 390,240 408,205" fill="#ece7d8"/>
+              <ellipse cx="390" cy="172" rx="23" ry="27" fill="#dfa982"/>
+              <path d="M366 164 C368 142 412 142 414 164 C402 153 378 153 366 164 Z" fill="#4f3b28"/>
+              <circle cx="382" cy="172" r="2.4" fill="#141613"/>
+              <circle cx="399" cy="172" r="2.4" fill="#141613"/>
+              <path d="M383 187 L398 187" stroke="#141613" stroke-width="2.3"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (sceneKey === "tirsbaek_culvert") {
+        return `
+          <svg viewBox="0 0 900 420" class="w-full h-[250px] sm:h-[340px] object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="900" height="420" fill="#182226"/>
+            <polygon points="0,130 900,130 900,300 0,300" fill="#374236" stroke="#121411" stroke-width="2.5"/>
+            <rect x="0" y="114" width="900" height="18" fill="#5b6057" stroke="#121411" stroke-width="2.5"/>
+            <line x1="0" y1="112" x2="900" y2="112" stroke="#cfd5d9" stroke-width="3.5"/>
+            <path d="M0 300 L900 300 L900 420 L0 420 Z" fill="#262f24" stroke="#121411" stroke-width="2.5"/>
+            <path d="M365 312 L365 215 A85 85 0 0 1 535 215 L535 312 Z" fill="#7c8075" stroke="#121411" stroke-width="3"/>
+            <path d="M390 312 L390 222 A60 60 0 0 1 510 222 L510 312 Z" fill="#101311" stroke="#121411" stroke-width="3"/>
+            <g stroke="#121411" stroke-width="2.4">
+              <rect x="408" y="286" width="84" height="16" rx="3" fill="#6b5137"/>
+              <circle cx="422" cy="306" r="8" fill="#2c3028"/>
+              <circle cx="478" cy="306" r="8" fill="#2c3028"/>
+              <rect x="416" y="258" width="32" height="28" rx="5" fill="#cfc6ae"/>
+              <rect x="450" y="260" width="32" height="26" rx="5" fill="#c4bba2"/>
+            </g>
+            <path d="M450 294 Q320 345 210 375" fill="none" stroke="#d89b3c" stroke-width="3.5" stroke-dasharray="6 4"/>
+            <circle cx="210" cy="375" r="7" fill="#ef6c35" stroke="#fff3b0" stroke-width="2"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 900 430" class="w-full h-[260px] sm:h-[360px] object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9bfa6"/>
+              <stop offset="100%" stop-color="#a89d84"/>
+            </linearGradient>
+            <linearGradient id="duskWindow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c445e"/>
+              <stop offset="65%" stop-color="#6e5c5f"/>
+              <stop offset="100%" stop-color="#253129"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="430" fill="url(#wallWarm)"/>
+          <g stroke="#1a1c18" stroke-width="2.2" fill="#dfd8c5">
+            <polygon points="0,245 145,120 145,320 0,320"/>
+            <line x1="15" y1="232" x2="145" y2="232"/>
+            <line x1="38" y1="212" x2="145" y2="212"/>
+            <line x1="62" y1="192" x2="145" y2="192"/>
+            <line x1="86" y1="172" x2="145" y2="172"/>
+            <path d="M12 165 Q85 85 155 45" fill="none" stroke="#4d3929" stroke-width="6"/>
+          </g>
+          <g stroke="#1a1c18" stroke-width="2.4">
+            <rect x="335" y="192" width="185" height="128" fill="#7c4b3a"/>
+            <rect x="322" y="180" width="211" height="14" fill="#4f392a"/>
+            <rect x="372" y="232" width="110" height="88" fill="#1e201c"/>
+            <rect x="545" y="102" width="130" height="218" fill="#5e4531"/>
+            <rect x="556" y="116" width="108" height="36" fill="#3a2b1f"/>
+            <rect x="556" y="162" width="108" height="38" fill="#3a2b1f"/>
+            <rect x="562" y="122" width="14" height="28" fill="#8b3b2b"/>
+            <rect x="579" y="124" width="16" height="26" fill="#3b533a"/>
+            <rect x="598" y="120" width="14" height="30" fill="#b0863a"/>
+            <rect x="616" y="123" width="18" height="27" fill="#3b4d5e"/>
+          </g>
+          <g stroke="#1a1c18" stroke-width="2.6">
+            <rect x="738" y="68" width="134" height="175" fill="url(#duskWindow)"/>
+            <path d="M738 205 L872 205 L872 243 L738 243 Z" fill="#172019"/>
+            <circle cx="776" cy="182" r="9" fill="#101411"/>
+            <path d="M761 240 L765 194 L788 194 L792 240 Z" fill="#101411"/>
+            <circle cx="836" cy="180" r="9" fill="#101411"/>
+            <path d="M820 240 L825 192 L848 192 L852 240 Z" fill="#101411"/>
+            <line x1="805" y1="68" x2="805" y2="243" stroke="#dfd8c5" stroke-width="4"/>
+            <line x1="738" y1="154" x2="872" y2="154" stroke="#dfd8c5" stroke-width="4"/>
+            <rect x="716" y="62" width="26" height="190" fill="#9c9278"/>
+            <rect x="868" y="62" width="24" height="190" fill="#9c9278"/>
+          </g>
+          <g stroke="#1a1c18" stroke-width="2.4">
+            <line x1="465" y1="0" x2="465" y2="42"/>
+            <path d="M415 68 Q465 26 515 68 Z" fill="#c7b287"/>
+            <ellipse cx="465" cy="70" rx="22" ry="9" fill="#fff4c2"/>
+          </g>
+          <rect x="0" y="318" width="900" height="112" fill="#594633" stroke="#1a1c18" stroke-width="2.5"/>
+          <g stroke="#161814" stroke-width="2.8" stroke-linejoin="round">
+            <path d="M68 430 L96 226 C102 200 132 188 168 188 C202 188 228 204 242 232 L322 272 L308 302 L228 274 L236 430 Z" fill="#3a3d35"/>
+            <path d="M148 188 L175 245 L198 192 Z" fill="#9c6b4e"/>
+            <ellipse cx="342" cy="285" rx="24" ry="12" fill="#eac2a2"/>
+            <path d="M124 148 C116 105 148 76 188 82 C222 86 232 118 224 156 C216 174 198 182 186 182 L134 176 Z" fill="#3a271e"/>
+            <path d="M145 104 C162 96 206 102 214 134 C218 158 206 184 182 186 C156 188 140 166 142 134 Z" fill="#eac2a2"/>
+            <circle cx="195" cy="136" r="2.8" fill="#161814"/>
+            <path d="M188 126 L204 128" stroke="#161814" stroke-width="2.4"/>
+            <path d="M204 136 L212 149 L203 152" fill="none"/>
+            <ellipse cx="198" cy="164" rx="7" ry="4.5" fill="#7a3228"/>
+          </g>
+          <g stroke="#161814" stroke-width="2.8" stroke-linejoin="round">
+            <path d="M462 415 L488 242 C496 212 532 198 576 198 C622 198 656 214 676 248 L748 332 L718 354 L648 286 L645 415 Z" fill="#464b37"/>
+            <polygon points="546,198 576,265 606,198" fill="#ded8c6"/>
+            <path d="M532 132 C530 92 562 76 598 80 C630 84 642 108 634 142 Z" fill="#2c231c"/>
+            <path d="M540 112 C558 100 612 102 622 132 C628 162 614 194 582 196 C552 196 536 168 540 112 Z" fill="#dfa982"/>
+            <circle cx="566" cy="142" r="2.8" fill="#161814"/>
+            <circle cx="596" cy="142" r="2.8" fill="#161814"/>
+            <path d="M556 131 L574 134 M588 134 L608 130" stroke="#161814" stroke-width="2.5"/>
+            <path d="M578 142 L573 158 L583 160" fill="none"/>
+            <path d="M566 173 Q580 169 594 174" fill="none" stroke="#161814" stroke-width="2.6"/>
+          </g>
+          <polygon points="395,358 890,358 900,430 360,430" fill="#6b5139" stroke="#161814" stroke-width="2.8"/>
+          <polygon points="685,372 825,368 848,408 698,414" fill="#efe9d8" stroke="#161814" stroke-width="2"/>
+        </svg>
+      `;
+    }
+
+    function renderPortraitSvg(char, size = 120) {
+      const skin = char.skin;
+      const hair = char.hairColor;
+      let hairPath = "";
+
+      if (char.hairStyle === "svend_wave") {
+        hairPath = `<path d="M24 41 C21 19 37 11 53 12 C69 13 78 23 75 41 C70 29 61 24 49 24 C37 24 29 30 24 41 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else if (char.hairStyle === "ingrid_curls") {
+        hairPath = `<path d="M19 52 C16 22 33 11 51 11 C69 11 83 23 80 52 C77 58 72 58 70 52 C70 34 62 24 50 24 C38 24 30 34 30 52 C28 58 22 58 19 52 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else if (char.hairStyle === "high_forehead") {
+        hairPath = `<path d="M26 39 C26 20 40 14 52 14 C65 14 74 21 74 39 C68 27 60 22 50 22 C40 22 32 27 26 39 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else if (char.hairStyle === "curly_top") {
+        hairPath = `<path d="M25 39 C22 22 33 13 44 14 C49 10 58 11 63 15 C73 17 77 27 74 39 C67 28 34 28 25 39 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else if (char.hairStyle === "sharp_side") {
+        hairPath = `<path d="M25 40 C25 19 39 12 55 13 C69 14 76 23 74 40 C66 28 56 24 41 26 L36 31 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else if (char.hairStyle === "youth_wave") {
+        hairPath = `<path d="M25 39 C24 19 40 12 56 13 C70 14 76 25 74 39 C64 26 39 25 25 39 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      } else {
+        hairPath = `<path d="M25 39 C26 19 41 13 54 13 C68 14 75 23 74 39 C65 27 36 27 25 39 Z" fill="${hair}" stroke="#161814" stroke-width="2.6"/>`;
+      }
+
+      const glassesMarkup = char.glasses
+        ? `<g stroke="#161814" stroke-width="2.1" fill="rgba(255,255,255,0.22)">
+             <rect x="33" y="42" width="14" height="10" rx="3"/>
+             <rect x="53" y="42" width="14" height="10" rx="3"/>
+             <line x1="47" y1="47" x2="53" y2="47"/>
+           </g>`
+        : "";
+
+      return `
+        <svg viewBox="0 0 100 100" width="${size}" height="${size}" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#ded7c3"/>
+          <circle cx="50" cy="48" r="38" fill="#cbc3ad"/>
+          <path d="M12 100 C16 77 30 69 50 69 C70 69 84 77 88 100 Z" fill="${char.coat}" stroke="#161814" stroke-width="2.6"/>
+          <polygon points="39,70 50,92 61,70" fill="${char.shirt}" stroke="#161814" stroke-width="2.2"/>
+          <polygon points="47,74 53,74 52,93 48,93" fill="${char.tie}"/>
+          <rect x="43" y="60" width="14" height="13" rx="4" fill="${skin}" stroke="#161814" stroke-width="2.3"/>
+          <path d="M28 42 C28 24 38 19 50 19 C62 19 72 24 72 42 C72 58 62 68 50 68 C38 68 28 58 28 42 Z" fill="${skin}" stroke="#161814" stroke-width="2.6"/>
+          <path d="M35 39 L44 40 M56 40 L65 39" stroke="#161814" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="40" cy="46" r="2.5" fill="#161814"/>
+          <circle cx="60" cy="46" r="2.5" fill="#161814"/>
+          <path d="M50 45 L48 54 L52 55" fill="none" stroke="#161814" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M43 60 Q50 63 57 60" fill="none" stroke="#161814" stroke-width="2.2" stroke-linecap="round"/>
+          ${glassesMarkup}
+          ${hairPath}
+        </svg>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       5. MULTI-VERSION PURE-JS QR GENERATOR (Versions 1 to 6-L -> up to 134 bytes!)
+          Supports full GitHub Pages URLs + #p=CODE.COUNT.IMP.SEAT.LANG hashes!
+       ------------------------------------------------------------------------- */
+    const QR = (() => {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = v;
+        LOG[v] = i;
+        v <<= 1;
+        if (v & 0x100) v ^= 0x11d;
+      }
+      EXP[255] = EXP[0];
+
+      function mul(a, b) {
+        return a === 0 || b === 0 ? 0 : EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function rsEncode(data, ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= mul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const f = msg[i];
+          if (f !== 0) {
+            for (let j = 0; j < poly.length; j++) {
+              msg[i + j] ^= mul(poly[j], f);
+            }
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      const VERSIONS = [
+        null,
+        { ver: 1, size: 21, totalData: 19, blocks: 1, ecPerBlock: 7, align: [] },
+        { ver: 2, size: 25, totalData: 34, blocks: 1, ecPerBlock: 10, align: [6, 18] },
+        { ver: 3, size: 29, totalData: 55, blocks: 1, ecPerBlock: 15, align: [6, 22] },
+        { ver: 4, size: 33, totalData: 80, blocks: 1, ecPerBlock: 20, align: [6, 26] },
+        { ver: 5, size: 37, totalData: 108, blocks: 1, ecPerBlock: 26, align: [6, 30] },
+        { ver: 6, size: 41, totalData: 136, blocks: 2, ecPerBlock: 18, align: [6, 34] }
+      ];
+
+      function makeSvg(rawUrl, px = 120) {
+        const bytes = Array.from(new TextEncoder().encode(rawUrl.slice(0, 134)));
+        let cfg = VERSIONS[6];
+        for (let vIdx = 1; vIdx <= 6; vIdx++) {
+          if (bytes.length + 2 <= VERSIONS[vIdx].totalData) {
+            cfg = VERSIONS[vIdx];
+            break;
+          }
+        }
+
+        const maxBits = cfg.totalData * 8;
+        const bits = [];
+        const push = (val, n) => {
+          for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        push(0b0100, 4);
+        push(bytes.length, 8);
+        bytes.forEach((b) => push(b, 8));
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          codewords.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let p = 0;
+        while (codewords.length < cfg.totalData) codewords.push(pads[p++ % 2]);
+
+        let finalBytes = [];
+        if (cfg.blocks === 1) {
+          finalBytes = codewords.concat(rsEncode(codewords, cfg.ecPerBlock));
+        } else {
+          const half = cfg.totalData / 2;
+          const b0 = codewords.slice(0, half);
+          const b1 = codewords.slice(half);
+          const ec0 = rsEncode(b0, cfg.ecPerBlock);
+          const ec1 = rsEncode(b1, cfg.ecPerBlock);
+          for (let i = 0; i < half; i++) finalBytes.push(b0[i], b1[i]);
+          for (let i = 0; i < cfg.ecPerBlock; i++) finalBytes.push(ec0[i], ec1[i]);
+        }
+
+        const stream = [];
+        finalBytes.forEach((cw) => {
+          for (let b = 7; b >= 0; b--) stream.push((cw >> b) & 1);
+        });
+
+        const S = cfg.size;
+        const m = Array.from({ length: S }, () => Array(S).fill(0));
+        const used = Array.from({ length: S }, () => Array(S).fill(false));
+
+        const finder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr;
+              const c = c0 + dc;
+              if (r < 0 || r >= S || c < 0 || c >= S) continue;
+              const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const edge = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              m[r][c] = in7 && (edge || core) ? 1 : 0;
+              used[r][c] = true;
+            }
+          }
+        };
+        finder(0, 0);
+        finder(0, S - 7);
+        finder(S - 7, 0);
+
+        for (const ar of cfg.align) {
+          for (const ac of cfg.align) {
+            if (used[ar][ac]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const d = Math.max(Math.abs(dr), Math.abs(dc));
+                m[ar + dr][ac + dc] = d === 2 || d === 0 ? 1 : 0;
+                used[ar + dr][ac + dc] = true;
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < S - 8; i++) {
+          if (!used[6][i]) {
+            m[6][i] = i % 2 === 0 ? 1 : 0;
+            used[6][i] = true;
+          }
+          if (!used[i][6]) {
+            m[i][6] = i % 2 === 0 ? 1 : 0;
+            used[i][6] = true;
+          }
+        }
+
+        m[S - 8][8] = 1;
+        used[S - 8][8] = true;
+        for (let i = 0; i < 9; i++) {
+          used[8][i] = true;
+          used[i][8] = true;
+        }
+        for (let i = 0; i < 8; i++) {
+          used[8][S - 1 - i] = true;
+          used[S - 1 - i][8] = true;
+        }
+
+        let idx = 0;
+        let up = true;
+        for (let col = S - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let step = 0; step < S; step++) {
+            const r = up ? S - 1 - step : step;
+            for (const c of [col, col - 1]) {
+              if (used[r][c]) continue;
+              const bit = idx < stream.length ? stream[idx++] : 0;
+              m[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+            }
+          }
+          up = !up;
+        }
+
+        const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+        const coordsA = [[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[7,8],[8,8],[8,7],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0]];
+        const coordsB = [
+          [8, S - 1],[8, S - 2],[8, S - 3],[8, S - 4],[8, S - 5],[8, S - 6],[8, S - 7],[8, S - 8],
+          [S - 7, 8],[S - 6, 8],[S - 5, 8],[S - 4, 8],[S - 3, 8],[S - 2, 8],[S - 1, 8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          m[coordsA[i][0]][coordsA[i][1]] = fmt[i];
+          m[coordsB[i][0]][coordsB[i][1]] = fmt[i];
+        }
+
+        let rects = "";
+        for (let r = 0; r < S; r++) {
+          for (let c = 0; c < S; c++) {
+            if (m[r][c]) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#181a16"/>`;
+          }
+        }
+        const vb = S + 4;
+        return `<svg width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" xmlns="http://www.w3.org/2000/svg"><rect width="${vb}" height="${vb}" fill="#ffffff"/>${rects}</svg>`;
+      }
+
+      return { makeSvg };
+    })();
+
+    /* -------------------------------------------------------------------------
+       6. DETERMINISTIC MATCH ENGINE (EVERY CHARACTER CAN BE EITHER TEAM -> NO META-SPOILERS!)
+       ------------------------------------------------------------------------- */
+    function seededRng(seedText) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedText.length; i++) {
+        h ^= seedText.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      let state = h || 987654321;
+      return function () {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getRecommendedImposters(playerCount) {
+      if (playerCount <= 5) return 1;
+      if (playerCount <= 8) return 2;
+      if (playerCount <= 11) return 3;
+      return 4;
+    }
+
+    function buildMatchRoster(roomCode, playerCount, imposterCount) {
+      const cleanCode = (roomCode || "DJI44").trim().toUpperCase();
+      const count = Math.max(3, Math.min(12, Number(playerCount) || 4));
+      const maxImp = Math.max(1, Math.min(4, Math.floor((count - 1) / 2) || 1));
+      const impCount = Math.max(1, Math.min(maxImp, Number(imposterCount) || 1));
+
+      const rand = seededRng(`DJI-V3-${cleanCode}-P${count}-I${impCount}`);
+
+      const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const pickedChars = shuffle(CAST).slice(0, count);
+      const seatIndices = shuffle(Array.from({ length: count }, (_, idx) => idx));
+      const imposterSet = new Set(seatIndices.slice(0, impCount));
+
+      const seats = pickedChars.map((char, idx) => ({
+        playerNumber: idx + 1,
+        char,
+        isImposter: imposterSet.has(idx)
+      }));
+
+      return {
+        roomCode: cleanCode,
+        playerCount: count,
+        imposterCount: impCount,
+        seats
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       7. STATE & URL HASH PARSER FOR INSTANT QR ROLE HANDOFF (#p=DJI44.5.1.2.da)
+       ------------------------------------------------------------------------- */
+    function defaultState() {
+      return {
+        lang: "da",
+        view: "start",
+        mode: "qr_handoff",
+        roomCode: "DJI44",
+        playerCount: 4,
+        imposterCount: 1,
+        activeHandSeat: 1,
+        handSecretVisible: false,
+        chapterIndex: 0,
+        votedSeats: [],
+        revealed: false,
+        notes: ""
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let currentModalPlayerUrl = "";
+    let currentModalSeatNum = 1;
+
+    function applyHashIfPresent() {
+      const hash = window.location.hash || "";
+      if (!hash.startsWith("#p=")) return false;
+      const parts = decodeURIComponent(hash.slice(3)).split(".");
+      if (parts.length >= 4) {
+        state.roomCode = (parts[0] || "DJI44").toUpperCase();
+        state.playerCount = Math.max(3, Math.min(12, Number(parts[1]) || 4));
+        state.imposterCount = Math.max(1, Math.min(4, Number(parts[2]) || 1));
+        state.activeHandSeat = Math.max(1, Math.min(state.playerCount, Number(parts[3]) || 1));
+        if (parts[4] === "en" || parts[4] === "da") state.lang = parts[4];
+        state.handSecretVisible = false;
+        state.chapterIndex = 0;
+        state.view = "hand";
+        saveState();
+        return true;
+      }
+      return false;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        /* ignore quota issues */
+      }
+    }
+
+    function t(key) {
+      const dict = I18N[state.lang] || I18N.da;
+      return dict[key] || key;
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      wrap.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => wrap.classList.add("hidden"), 2600);
+    }
+
+    function baseShareUrl() {
+      try {
+        const u = new URL(window.location.href);
+        u.hash = "";
+        return u.toString();
+      } catch (e) {
+        return window.location.href.split("#")[0];
+      }
+    }
+
+    function buildPlayerRoleUrl(seatNum) {
+      const base = baseShareUrl();
+      return `${base}#p=${encodeURIComponent(state.roomCode)}.${state.playerCount}.${state.imposterCount}.${seatNum}.${state.lang}`;
+    }
+
+    function copyTextFallback(str) {
+      const tmp = document.createElement("textarea");
+      tmp.value = str;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand("copy");
+        showToast(t("copiedToast"));
+      } catch (e) {
+        /* fallback */
+      }
+      document.body.removeChild(tmp);
+    }
+
+    /* -------------------------------------------------------------------------
+       8. RENDER FUNCTIONS
+       ------------------------------------------------------------------------- */
+    function renderHeaderAndSimBar() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("topQrBtnText").textContent = t("qrFrontBtn");
+      document.getElementById("topHowToBtnText").textContent = t("howToBtn");
+      document.getElementById("topHomeBtnText").textContent = t("homeBtn");
+      document.getElementById("topHomeBtn").classList.toggle("hidden", state.view === "start");
+
+      const daBtn = document.getElementById("langDaBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (state.lang === "da") {
+        daBtn.className = "rounded-full px-2.5 py-1 bg-[#f5f2e8] text-[#181a16]";
+        enBtn.className = "rounded-full px-2.5 py-1 text-[#f5f2e8]/80 hover:text-white";
+      } else {
+        enBtn.className = "rounded-full px-2.5 py-1 bg-[#f5f2e8] text-[#181a16]";
+        daBtn.className = "rounded-full px-2.5 py-1 text-[#f5f2e8]/80 hover:text-white";
+      }
+
+      let sceneKey = "livingroom";
+      if (state.view === "table" || state.view === "hand") {
+        const ch = CHAPTERS[state.chapterIndex] || CHAPTERS[0];
+        sceneKey = ch.sceneKey;
+      } else if (state.view === "vote") {
+        sceneKey = "tirsbaek_culvert";
+      }
+      document.getElementById("heroComicArtwork").innerHTML = renderHeroComicScene(sceneKey);
+      document.getElementById("heroKicker").textContent = t("heroKicker");
+      document.getElementById("heroMainTitle").textContent = t("heroTitle");
+
+      /* Simulator / Quick View Switcher Bar when a match is active */
+      const simBar = document.getElementById("deviceSimBar");
+      const inGame = ["distribute", "table", "hand", "vote"].includes(state.view);
+      simBar.classList.toggle("hidden", !inGame);
+
+      if (inGame) {
+        const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+        document.getElementById("simBarLabel").textContent = t("simBarLabel");
+        const btns = document.getElementById("simBarButtons");
+
+        let html = `
+          <button type="button" data-sim="distribute" class="sim-jump rounded px-2.5 py-1 text-xs font-semibold border ${
+            state.view === "distribute" ? "bg-[#2d442e] text-white border-[#2d442e]" : "bg-white text-[#181a16] border-[#8c8676]"
+          }">${t("simDistBtn")}</button>
+          <button type="button" data-sim="table" class="sim-jump rounded px-2.5 py-1 text-xs font-semibold border ${
+            state.view === "table" ? "bg-[#2d442e] text-white border-[#2d442e]" : "bg-white text-[#181a16] border-[#8c8676]"
+          }">${t("simTableBtn")}</button>
+        `;
+
+        match.seats.forEach((s) => {
+          const isHandActive = state.view === "hand" && Number(state.activeHandSeat) === s.playerNumber;
+          html += `
+            <button type="button" data-sim-seat="${s.playerNumber}" class="sim-seat rounded px-2 py-1 font-mono-code text-xs font-bold border ${
+              isHandActive ? "bg-[#8e3325] text-white border-[#8e3325]" : "bg-white text-[#181a16] border-[#8c8676]"
+            }" title="${s.char.name}">
+              📱 #${s.playerNumber}
+            </button>
+          `;
+        });
+
+        btns.innerHTML = html;
+        btns.querySelectorAll(".sim-jump").forEach((b) => {
+          b.addEventListener("click", () => switchView(b.dataset.sim));
+        });
+        btns.querySelectorAll(".sim-seat").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.activeHandSeat = Number(b.dataset.simSeat);
+            state.handSecretVisible = false;
+            saveState();
+            switchView("hand");
+          });
+        });
+      }
+    }
+
+    function renderQrViews() {
+      const url = baseShareUrl();
+      document.getElementById("startQrMount").innerHTML = QR.makeSvg(url, 112);
+      document.getElementById("bigQrMount").innerHTML = QR.makeSvg(url, 224);
+      document.getElementById("bigQrUrlText").textContent = url;
+
+      document.getElementById("qrStageSub").textContent = t("qrStageSub");
+      document.getElementById("qrStageTitle").textContent = t("qrStageTitle");
+      document.getElementById("closeQrViewText").textContent = t("closeQrView");
+      document.getElementById("qrHowTitle").textContent = t("qrHowTitle");
+      document.getElementById("qrHowBody1").textContent = t("qrHowBody1");
+      document.getElementById("qrHowBody2").textContent = t("qrHowBody2");
+      document.getElementById("ghExportTitle").textContent = t("ghExportTitle");
+      document.getElementById("ghExportBody").textContent = t("ghExportBody");
+      document.getElementById("downloadHtmlBtnText").textContent = t("downloadHtmlBtn");
+      document.getElementById("copyUrlBtnText").textContent = t("copyUrl");
+    }
+
+    function populateSetupDropdowns() {
+      const pSelect = document.getElementById("playerCountSelect");
+      let pHtml = "";
+      for (let n = 3; n <= 12; n++) {
+        pHtml += `<option value="${n}" ${Number(state.playerCount) === n ? "selected" : ""}>${n} ${t("playersUnit")}</option>`;
+      }
+      pSelect.innerHTML = pHtml;
+
+      const maxImp = Math.max(1, Math.min(4, Math.floor((state.playerCount - 1) / 2) || 1));
+      if (state.imposterCount > maxImp) state.imposterCount = maxImp;
+
+      const iSelect = document.getElementById("imposterCountSelect");
+      let iHtml = "";
+      for (let k = 1; k <= maxImp; k++) {
+        iHtml += `<option value="${k}" ${Number(state.imposterCount) === k ? "selected" : ""}>${k} ${t("impostersUnit")}</option>`;
+      }
+      iSelect.innerHTML = iHtml;
+    }
+
+    function renderStartView() {
+      document.getElementById("startTagline").textContent = t("startTagline");
+      document.getElementById("startQrDesc").textContent = t("startQrDesc");
+      document.getElementById("quickStartBtnLabel").textContent = t("quickStartBtn");
+      document.getElementById("startHowToBtnLabel").textContent = t("startHowToBtn");
+      document.getElementById("introHeading").textContent = t("introHeading");
+      document.getElementById("introParagraph1").textContent = t("introParagraph1");
+      document.getElementById("introParagraph2").textContent = t("introParagraph2");
+
+      document.getElementById("setupHeader").textContent = t("setupHeader");
+      document.getElementById("activeCodeBadge").textContent = `${t("lblRoomCode")}: ${state.roomCode}`;
+      document.getElementById("modeQrTitle").textContent = t("modeQrTitle");
+      document.getElementById("modeQrSub").textContent = t("modeQrSub");
+      document.getElementById("modeSharedTitle").textContent = t("modeSharedTitle");
+      document.getElementById("modeSharedSub").textContent = t("modeSharedSub");
+      document.getElementById("modeHallTitle").textContent = t("modeHallTitle");
+      document.getElementById("modeHallSub").textContent = t("modeHallSub");
+
+      document.getElementById("lblRoomCode").textContent = t("lblRoomCode");
+      document.getElementById("lblPlayerCount").textContent = t("lblPlayerCount");
+      document.getElementById("lblImposterCount").textContent = t("lblImposterCount");
+      document.getElementById("roomCodeInput").value = state.roomCode;
+
+      populateSetupDropdowns();
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = active
+          ? "mode-btn rounded-lg border-2 border-[#2d442e] bg-[#e5ece3] p-3 text-left transition"
+          : "mode-btn rounded-lg border-2 border-[#c9c2b0] bg-[#faf8f2] p-3 text-left transition hover:border-[#8c8676]";
+      });
+
+      document.getElementById("fieldRulePrefix").textContent = t("fieldRulePrefix");
+      document.getElementById("fieldRuleBody").textContent =
+        state.mode === "shared_screen"
+          ? " " + t("fieldRuleShared")
+          : state.mode === "hall_globen"
+          ? " " + t("fieldRuleHall")
+          : " " + t("fieldRuleQr");
+
+      document.getElementById("launchGameBtnText").textContent = t("launchGameBtn");
+      document.getElementById("castGalleryTitle").textContent = t("castGalleryTitle");
+      document.getElementById("castGalleryHint").textContent = t("castGalleryHint");
+
+      const castGrid = document.getElementById("startCastGrid");
+      castGrid.innerHTML = CAST.map((c) => `
+        <button
+          type="button"
+          data-char-id="${c.id}"
+          class="bio-trigger dossier-subcard p-2.5 text-left hover:border-[#2d442e] transition group"
+        >
+          <div class="aspect-square w-full overflow-hidden rounded-lg border border-[#181a16]">
+            ${renderPortraitSvg(c, 140)}
+          </div>
+          <div class="mt-2 font-stencil text-sm text-[#181a16] group-hover:text-[#2d442e] leading-snug">${c.name}</div>
+          <div class="text-[11px] text-[#5b6054] line-clamp-2 mt-0.5">${c.coverTitle[state.lang]}</div>
+        </button>
+      `).join("");
+
+      castGrid.querySelectorAll(".bio-trigger").forEach((b) => {
+        b.addEventListener("click", () => openBioModal(b.dataset.charId));
+      });
+    }
+
+    function renderDistributeView() {
+      const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+      document.getElementById("distKicker").textContent = `${t("distKicker")} • ${t("lblRoomCode")}: ${match.roomCode}`;
+      document.getElementById("distTitle").textContent = t("distTitle");
+      document.getElementById("distSubtitle").textContent = t("distSubtitle");
+      document.getElementById("goTableFromDistText").textContent = t("goTableFromDist");
+
+      const grid = document.getElementById("distributePlayersGrid");
+      grid.innerHTML = match.seats.map((seat) => `
+        <div class="dossier-subcard p-3.5 space-y-3 flex flex-col justify-between">
+          <div class="flex items-center gap-3">
+            <div class="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#181a16]">
+              ${renderPortraitSvg(seat.char, 64)}
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-xs font-bold text-[#2d442e]">${t("playerSeatPrefix")}${seat.playerNumber}</div>
+              <div class="font-stencil text-base text-[#181a16] truncate">${seat.char.name}</div>
+              <div class="text-[11px] text-[#5b6054] truncate">${seat.char.coverTitle[state.lang]}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-qr-seat="${seat.playerNumber}" class="open-pqr btn-forest py-2 px-2.5 text-xs font-semibold">
+              ${t("qrBtnCard")}
+            </button>
+            <button type="button" data-peek-seat="${seat.playerNumber}" class="open-ppeek btn-outline-warm py-2 px-2.5 text-xs font-semibold">
+              ${t("peekBtnCard")}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".open-pqr").forEach((btn) => {
+        btn.addEventListener("click", () => openPlayerQrModal(Number(btn.dataset.qrSeat)));
+      });
+      grid.querySelectorAll(".open-ppeek").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeHandSeat = Number(btn.dataset.peekSeat);
+          state.handSecretVisible = false;
+          saveState();
+          switchView("hand");
+        });
+      });
+    }
+
+    function renderTableBoardView() {
+      const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+      const ch = CHAPTERS[state.chapterIndex] || CHAPTERS[0];
+
+      document.getElementById("roundStepBadge").textContent = `${t("lblRoomCode")}: ${match.roomCode} • ${match.playerCount} ${t("playersUnit")} (${match.imposterCount} ${t("impostersUnit")})`;
+      document.getElementById("roundLocationHeading").textContent = ch.title[state.lang];
+      document.getElementById("backToDistributeText").textContent = t("backToDistribute");
+      document.getElementById("openVoteScreenText").textContent = t("openVoteScreen");
+
+      const tabs = document.getElementById("roundTabsContainer");
+      tabs.innerHTML = CHAPTERS.map((item, idx) => `
+        <button
+          type="button"
+          data-ch-idx="${idx}"
+          class="ch-tab shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold ${
+            idx === state.chapterIndex ? "btn-forest" : "btn-outline-warm"
+          }"
+        >
+          ${item.tab[state.lang]}
+        </button>
+      `).join("");
+
+      tabs.querySelectorAll(".ch-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.chapterIndex = Number(btn.dataset.chIdx);
+          saveState();
+          renderHeaderAndSimBar();
+          renderTableBoardView();
+        });
+      });
+
+      document.getElementById("chapterKicker").textContent = ch.kicker[state.lang];
+      document.getElementById("chapterDateTag").textContent = ch.dateTag[state.lang];
+      document.getElementById("chapterStoryQuote").textContent = `“${ch.quote[state.lang]}”`;
+      document.getElementById("phoneCheckLabel").textContent = t("phoneCheckLabel");
+      document.getElementById("phoneCheckBody").textContent = t("phoneCheckBody");
+      document.getElementById("groupQuestionLabel").textContent = t("groupQuestionLabel");
+      document.getElementById("groupQuestionBody").textContent = ch.prompt[state.lang];
+      document.getElementById("groupQuestionFollowup").textContent = ch.followup[state.lang];
+
+      document.getElementById("prevChapterBtn").disabled = state.chapterIndex === 0;
+      document.getElementById("nextChapterBtn").disabled = state.chapterIndex === CHAPTERS.length - 1;
+      document.getElementById("prevChapterText").textContent = t("prevChapter");
+      document.getElementById("nextChapterText").textContent = t("nextChapter");
+
+      document.getElementById("inPlayRosterTitle").textContent = t("inPlayRosterTitle");
+      document.getElementById("inPlayRosterSub").textContent = `${match.playerCount} ${t("playersUnit")}`;
+      document.getElementById("tableRosterHelp").textContent = t("tableRosterHelp");
+
+      const rosterEl = document.getElementById("inPlayCharactersGrid");
+      rosterEl.innerHTML = match.seats.map((seat) => `
+        <div class="dossier-subcard p-2.5 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" data-char-id="${seat.char.id}" class="seat-bio h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[#181a16]">
+              ${renderPortraitSvg(seat.char, 48)}
+            </button>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] font-bold text-[#2d442e]">${t("playerSeatPrefix")}${seat.playerNumber}</div>
+              <button type="button" data-char-id="${seat.char.id}" class="seat-bio font-stencil text-sm text-[#181a16] hover:underline truncate block text-left">
+                ${seat.char.name}
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-qr-seat="${seat.playerNumber}" class="table-pqr btn-outline-warm px-2 py-1 text-[11px] font-semibold" title="QR">
+              📱 QR
+            </button>
+            <button type="button" data-peek-seat="${seat.playerNumber}" class="table-ppeek btn-outline-warm px-2 py-1 text-[11px] font-semibold">
+              👁️ Kort
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      rosterEl.querySelectorAll(".seat-bio").forEach((el) => {
+        el.addEventListener("click", () => openBioModal(el.dataset.charId));
+      });
+      rosterEl.querySelectorAll(".table-pqr").forEach((el) => {
+        el.addEventListener("click", () => openPlayerQrModal(Number(el.dataset.qrSeat)));
+      });
+      rosterEl.querySelectorAll(".table-ppeek").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.activeHandSeat = Number(el.dataset.peekSeat);
+          state.handSecretVisible = false;
+          saveState();
+          switchView("hand");
+        });
+      });
+    }
+
+    function renderPlayerHandView() {
+      const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+      const seat = match.seats.find((s) => s.playerNumber === Number(state.activeHandSeat)) || match.seats[0];
+      const ch = CHAPTERS[state.chapterIndex] || CHAPTERS[0];
+
+      document.getElementById("handPortraitMount").innerHTML = renderPortraitSvg(seat.char, 72);
+      document.getElementById("handSeatLabel").textContent = `${t("playerSeatPrefix")}${seat.playerNumber} • ${t("lblRoomCode")} ${match.roomCode}`;
+      document.getElementById("handCharName").textContent = seat.char.name;
+      document.getElementById("handCoverSubtitle").textContent = seat.char.coverTitle[state.lang];
+      document.getElementById("handBackToTableText").textContent = t("handBackToTable");
+
+      document.getElementById("handIntroCueLabel").textContent = t("handIntroCueLabel");
+      document.getElementById("handIntroCueBody").textContent = seat.char.introQuote[state.lang];
+
+      document.getElementById("handRoundPickLabel").textContent = t("handRoundPickLabel");
+      const rTabs = document.getElementById("handRoundTabs");
+      rTabs.innerHTML = CHAPTERS.map((item, idx) => `
+        <button
+          type="button"
+          data-hch="${idx}"
+          class="hand-rtab py-2 px-2 text-xs font-semibold ${
+            idx === state.chapterIndex ? "btn-forest" : "btn-outline-warm"
+          }"
+        >
+          ${state.lang === "da" ? `Runde ${idx + 1}` : `Round ${idx + 1}`}
+        </button>
+      `).join("");
+
+      rTabs.querySelectorAll(".hand-rtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.chapterIndex = Number(btn.dataset.hch);
+          saveState();
+          renderHeaderAndSimBar();
+          renderPlayerHandView();
+        });
+      });
+
+      const lockedEl = document.getElementById("handLockedPanel");
+      const unlockedEl = document.getElementById("handUnlockedPanel");
+
+      document.getElementById("handLockedTitle").textContent = `${t("handLockedTitle")} (${ch.tab[state.lang]})`;
+      document.getElementById("handLockedDesc").textContent = t("handLockedDesc");
+      document.getElementById("handRevealSecretText").textContent = t("handRevealSecret");
+      document.getElementById("handHideSecretText").textContent = t("handHideSecret");
+
+      if (!state.handSecretVisible) {
+        lockedEl.classList.remove("hidden");
+        unlockedEl.classList.add("hidden");
+      } else {
+        lockedEl.classList.add("hidden");
+        unlockedEl.classList.remove("hidden");
+
+        const banner = document.getElementById("handAllegianceBanner");
+        const fellow = match.seats
+          .filter((s) => s.isImposter && s.playerNumber !== seat.playerNumber)
+          .map((s) => `#${s.playerNumber} (${s.char.name})`);
+
+        if (seat.isImposter) {
+          banner.className = "rounded-lg p-3.5 text-white space-y-1 bg-[#8e3325]";
+          document.getElementById("handAllegianceTitle").textContent = t("teamResistance");
+          let sub = t("teamResistanceSub");
+          if (fellow.length > 0) {
+            sub += state.lang === "da"
+              ? ` Din med-modstandsfælle ved bordet er: ${fellow.join(", ")}.`
+              : ` Your fellow Resistance member at the table is: ${fellow.join(", ")}.`;
+          }
+          document.getElementById("handAllegianceSub").textContent = sub;
+
+          document.getElementById("handRoundSecretHeading").textContent =
+            state.lang === "da" ? `DIN NATLIGE AKTION & BLØF-GUIDE (${ch.tab.da.toUpperCase()})` : `YOUR NIGHT MISSION & BLUFF GUIDE (${ch.tab.en.toUpperCase()})`;
+          document.getElementById("handRoundSecretMain").innerText = ch.resistanceMission[state.lang];
+        } else {
+          banner.className = "rounded-lg p-3.5 text-white space-y-1 bg-[#2d442e]";
+          document.getElementById("handAllegianceTitle").textContent = t("teamStudent");
+          document.getElementById("handAllegianceSub").textContent = t("teamStudentSub");
+
+          document.getElementById("handRoundSecretHeading").textContent =
+            state.lang === "da" ? `ELEVERNES FÆLLES OPLEVELSE (${ch.tab.da.toUpperCase()})` : `SHARED STUDENT EXPERIENCE (${ch.tab.en.toUpperCase()})`;
+          document.getElementById("handRoundSecretMain").textContent = ch.studentAlibi[state.lang];
+        }
+
+        document.getElementById("handPersonalAngleHeading").textContent =
+          state.lang === "da" ? `DIN ROLLE-VINKEL SOM ${seat.char.name.toUpperCase()}:` : `YOUR CHARACTER ANGLE AS ${seat.char.name.toUpperCase()}:`;
+        document.getElementById("handPersonalAngleBody").textContent = seat.char.personalAngle[state.lang];
+      }
+
+      document.getElementById("notesHeading").textContent = t("notesHeading");
+      const notesEl = document.getElementById("notesTextarea");
+      notesEl.placeholder = t("notesPlaceholder");
+      notesEl.value = state.notes || "";
+    }
+
+    function renderVoteView() {
+      const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+      document.getElementById("voteKicker").textContent = t("voteKicker");
+      document.getElementById("voteHeading").textContent = t("voteHeading");
+      document.getElementById("voteInstructions").textContent = t("voteInstructions");
+      document.getElementById("backFromVoteText").textContent = t("backFromVote");
+      document.getElementById("revealTruthBtnText").textContent = t("revealTruthBtn");
+
+      const grid = document.getElementById("votePlayersGrid");
+      grid.innerHTML = match.seats.map((seat) => {
+        const picked = state.votedSeats.includes(seat.playerNumber);
+        return `
+          <button
+            type="button"
+            data-vseat="${seat.playerNumber}"
+            class="vote-seat-card dossier-subcard p-3.5 flex items-center gap-3 text-left transition ${
+              picked ? "ring-2 ring-[#8e3325] bg-[#f7ebe8]" : ""
+            }"
+          >
+            <div class="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#181a16]">
+              ${renderPortraitSvg(seat.char, 64)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-mono-code text-xs font-bold text-[#2d442e]">${t("playerSeatPrefix")}${seat.playerNumber}</div>
+              <div class="font-stencil text-sm text-[#181a16] truncate">${seat.char.name}</div>
+              <div class="text-[11px] font-semibold mt-1 ${picked ? "text-[#8e3325]" : "text-[#5b6054]"}">
+                ${picked ? (state.lang === "da" ? "✓ Udpeget af gruppen" : "✓ Accused") : (state.lang === "da" ? "Klik for at udpege" : "Tap to select")}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".vote-seat-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const sNum = Number(card.dataset.vseat);
+          if (state.votedSeats.includes(sNum)) {
+            state.votedSeats = state.votedSeats.filter((x) => x !== sNum);
+          } else {
+            state.votedSeats.push(sNum);
+          }
+          state.revealed = false;
+          saveState();
+          renderVoteView();
+        });
+      });
+
+      document.getElementById("voteCounterStatus").textContent =
+        state.lang === "da"
+          ? `Udpegede: ${state.votedSeats.length} (der er ${match.imposterCount} modstandsfolk i dette spil)`
+          : `Selected: ${state.votedSeats.length} (${match.imposterCount} secret resistance in this match)`;
+
+      const debrief = document.getElementById("debriefPanel");
+      if (!state.revealed) {
+        debrief.classList.add("hidden");
+        return;
+      }
+
+      debrief.classList.remove("hidden");
+      const actualSeats = match.seats.filter((s) => s.isImposter).map((s) => s.playerNumber);
+      const correctHits = state.votedSeats.filter((n) => actualSeats.includes(n)).length;
+      const wrongPicks = state.votedSeats.filter((n) => !actualSeats.includes(n)).length;
+      const perfect = correctHits === actualSeats.length && wrongPicks === 0;
+
+      document.getElementById("debriefBadge").textContent = t("debriefBadge");
+      document.getElementById("debriefOutcomeTitle").textContent = perfect
+        ? (state.lang === "da" ? "Fuldtræffer! I afslørede præcis de rigtige modstandsfolk!" : "Bullseye! You identified every secret Resistance operative!")
+        : (state.lang === "da"
+            ? `Modstandsfolkene slap delvist igennem! I fandt ${correctHits} af ${actualSeats.length} (${wrongPicks} fejlskud)`
+            : `The Resistance slipped through! You caught ${correctHits} of ${actualSeats.length} (${wrongPicks} wrong pick(s))`);
+
+      document.getElementById("debriefOutcomeSummary").textContent =
+        state.lang === "da"
+          ? "Her ser I både hvem der var modstandsfolk i jeres spil – OG hvad personerne faktisk lavede i virkelighedens 1944–45:"
+          : "Below you see both who was Resistance in your match—AND each person's real-life role in 1944–45:";
+
+      document.getElementById("debriefRoleBreakdown").innerHTML = match.seats.map((s) => `
+        <div class="dossier-subcard p-3.5 flex items-start gap-3 ${s.isImposter ? "border-[#8e3325] bg-[#faf3f0]" : ""}">
+          <div class="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#181a16]">
+            ${renderPortraitSvg(s.char, 56)}
+          </div>
+          <div class="text-xs space-y-1">
+            <div class="font-bold text-[#181a16]">#${s.playerNumber} — ${s.char.name}</div>
+            <div class="font-mono-code text-[11px] font-bold ${s.isImposter ? "text-[#8e3325]" : "text-[#2d442e]"}">
+              ${s.isImposter
+                ? (state.lang === "da" ? "I DETTE SPIL: MODSTANDSMAND" : "IN THIS MATCH: RESISTANCE")
+                : (state.lang === "da" ? "I DETTE SPIL: ALMINDELIG ELEV" : "IN THIS MATCH: ORDINARY STUDENT")}
+            </div>
+            <p class="text-[#2c3028] leading-snug pt-0.5">${s.char.true1945[state.lang]}</p>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("debriefHistoryHeading").textContent = t("debriefHistoryHeading");
+      document.getElementById("debriefHistoryParagraph").textContent = t("debriefHistoryParagraph");
+      document.getElementById("newGameAfterRevealText").textContent = t("newGameAfterReveal");
+      document.getElementById("backToStartAfterRevealText").textContent = t("backToStartAfterReveal");
+    }
+
+    /* -------------------------------------------------------------------------
+       9. MODALS: PLAYER QR, HOW-TO EXAMPLE (ROSS SØRENSEN) & 1944 BIO
+       ------------------------------------------------------------------------- */
+    function openPlayerQrModal(seatNum) {
+      const match = buildMatchRoster(state.roomCode, state.playerCount, state.imposterCount);
+      const seat = match.seats.find((s) => s.playerNumber === seatNum) || match.seats[0];
+      currentModalSeatNum = seat.playerNumber;
+      currentModalPlayerUrl = buildPlayerRoleUrl(seat.playerNumber);
+
+      document.getElementById("playerQrModalTag").textContent = `${t("playerSeatPrefix")}${seat.playerNumber} • ROLLE-QR`;
+      document.getElementById("playerQrCharHeader").innerHTML = `
+        <div class="h-12 w-12 overflow-hidden rounded-lg border border-[#181a16]">${renderPortraitSvg(seat.char, 54)}</div>
+        <div class="text-left">
+          <div class="font-stencil text-base text-[#181a16]">${seat.char.name}</div>
+          <div class="text-xs text-[#5b6054]">${seat.char.coverTitle[state.lang]}</div>
+        </div>
+      `;
+      document.getElementById("playerQrSvgMount").innerHTML = QR.makeSvg(currentModalPlayerUrl, 210);
+      document.getElementById("playerQrHelpText").textContent =
+        state.lang === "da"
+          ? `Når spillet ligger på GitHub Pages, scanner Spiller #${seat.playerNumber} blot denne QR-kode med sit mobilkamera – så åbner ${seat.char.name}s hemmelige mappe direkte på spillerens egen telefon!`
+          : `Once hosted on GitHub Pages, Player #${seat.playerNumber} simply scans this QR code with their phone camera to open ${seat.char.name}'s secret folder directly on their own phone!`;
+
+      document.getElementById("copyPlayerLinkText").textContent =
+        state.lang === "da" ? "Kopiér direkte spiller-link (f.eks. til Teams)" : "Copy direct player link (for Teams)";
+      document.getElementById("openPlayerHereText").textContent =
+        state.lang === "da" ? "Åbn kortet her på skærmen" : "Open card on this screen";
+
+      const m = document.getElementById("playerQrModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closePlayerQrModal() {
+      const m = document.getElementById("playerQrModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openHowToModal() {
+      document.getElementById("howToModalTitle").textContent = t("howToModalTitle");
+      const body = document.getElementById("howToModalBody");
+      if (state.lang === "da") {
+        body.innerHTML = `
+          <div class="dossier-subcard p-3.5 space-y-1.5">
+            <div class="font-bold text-[#181a16]">1. Ingen bagklogskab eller forhånds-spoilers!</div>
+            <p>Spillet foregår i nuet (november 1944 – maj 1945). Og i selve spillet kan <strong>enhver af karaktererne</strong> være enten almindelig højskoleelev eller hemmelig modstandsmand, så man ikke bare kan gætte ud fra historiebogen!</p>
+          </div>
+          <div class="dossier-subcard p-3.5 space-y-1.5 border-l-4 border-[#2d442e]">
+            <div class="font-bold text-[#2d442e]">2. Hvis du f.eks. trækker Johs. Ross Sørensen som ALMINDELIG ELEV:</div>
+            <p>På din mobil får du dels en <strong>replik-hjælp</strong> (<em>“Jeg bor ovre på værelset i Jomsborg og er kommet for gymnastikken og håndbolden...”</em>) og dels <strong>elevernes fælles oplevelse</strong> i runden (f.eks. at en klaverstreng sprang midt under erstatningskaffen). Du siger f.eks.: <em>“Jeg sad nede ved væggen til aftenkaffen og fik kaffen helt galt i halsen ved det smæld fra klaveret!”</em> – nok til at de andre elever ved, at du var der, men uden at røbe hele teksten.</p>
+          </div>
+          <div class="dossier-subcard p-3.5 space-y-1.5 border-l-4 border-[#8e3325]">
+            <div class="font-bold text-[#8e3325]">3. Hvis du trækker en rolle som HEMMELIG MODSTANDSMAND (Imposter):</div>
+            <p>Du var <strong>ikke</strong> til aftenkaffe eller i badstuen – for du stod ude ved rensningsanlægget i Nørreskoven med 400 kg trotyl! På din mobil ser du din virkelige illegale aktion + et bløf-hint om, hvad de andre taler om. Du må lytte skarpt til de andres stikord, glide naturligt med i samtalen og skyde mistanken over på en anden!</p>
+          </div>
+          <div class="dossier-subcard p-3.5 space-y-1.5 bg-[#e9eee6]">
+            <div class="font-bold text-[#181a16]">4. Ved afslutningen (Maj 1945):</div>
+            <p>Gruppen stemmer på, hvem de tror var ude i natten. Derefter afslører spillet både hvem der var modstandsfolk i jeres spil – <strong>og hvad hver person faktisk lavede i virkeligheden i 1944–45</strong> (bl.a. at Ross Sørensen i virkeligheden sov uvidende lige oven på sprængstofdepotet!).</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="dossier-subcard p-3.5 space-y-1.5">
+            <div class="font-bold text-[#181a16]">1. Strictly set in 1944 & zero meta-spoilers!</div>
+            <p>The story unfolds in the moment (Nov 1944 – May 1945). In any match, <strong>any character</strong> can be dealt either Ordinary Student or Secret Resistance, so players must deduce from the conversation rather than prior historical knowledge.</p>
+          </div>
+          <div class="dossier-subcard p-3.5 space-y-1.5 border-l-4 border-[#2d442e]">
+            <div class="font-bold text-[#2d442e]">2. Example: Playing Johs. Ross Sørensen as an ORDINARY STUDENT:</div>
+            <p>Your phone gives you both a <strong>roleplay cue</strong> (<em>“I have the bedroom at Jomsborg and came for gymnastics and handball...”</em>) AND the <strong>shared student experience</strong> for that evening (e.g. a piano string snapping loudly during ersatz coffee). You drop a subtle reference so fellow students trust you were there—without explaining so much that the Resistance player gets a free pass.</p>
+          </div>
+          <div class="dossier-subcard p-3.5 space-y-1.5 border-l-4 border-[#8e3325]">
+            <div class="font-bold text-[#8e3325]">3. Example: Playing as SECRET RESISTANCE (Imposter):</div>
+            <p>You were <strong>not</strong> at coffee or in the sauna—you were out in Nørreskoven lowering 400 kg of TNT into the dry sewage tank! Your phone shows your historical night mission plus a bluff hint. Listen closely to others' remarks, improvise a plausible excuse, and deflect suspicion!</p>
+          </div>
+        `;
+      }
+      const m = document.getElementById("howToModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeHowToModal() {
+      const m = document.getElementById("howToModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openBioModal(charId) {
+      const char = CAST.find((c) => c.id === charId);
+      if (!char) return;
+      document.getElementById("bioModalTag").textContent = t("bioModalTag");
+      document.getElementById("bioModalContent").innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="h-24 w-24 shrink-0 overflow-hidden rounded-xl border-2 border-[#181a16]">
+            ${renderPortraitSvg(char, 108)}
+          </div>
+          <div>
+            <h3 class="font-stencil text-xl text-[#181a16]">${char.name}</h3>
+            <p class="text-xs font-semibold text-[#2d442e] mt-0.5">${char.coverTitle[state.lang]}</p>
+          </div>
+        </div>
+        <p class="font-serif-story text-sm sm:text-base leading-relaxed text-[#1f231d]">${char.cover1944[state.lang]}</p>
+        <div class="dossier-subcard p-3 bg-[#f2efe4] text-xs italic text-[#2c3028]">${char.introQuote[state.lang]}</div>
+      `;
+      const modal = document.getElementById("bioModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBioModal() {
+      const modal = document.getElementById("bioModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function downloadStandaloneHtml() {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(state.lang === "da" ? "index.html downloadet – klar til GitHub!" : "index.html downloaded – ready for GitHub!");
+    }
+
+    function switchView(nextView) {
+      state.view = nextView;
+      saveState();
+
+      document.getElementById("qrModalView").classList.toggle("hidden", nextView !== "qr");
+      document.getElementById("startView").classList.toggle("hidden", nextView !== "start");
+      document.getElementById("distributeView").classList.toggle("hidden", nextView !== "distribute");
+      document.getElementById("tableBoardView").classList.toggle("hidden", nextView !== "table");
+      document.getElementById("playerHandView").classList.toggle("hidden", nextView !== "hand");
+      document.getElementById("voteView").classList.toggle("hidden", nextView !== "vote");
+
+      renderHeaderAndSimBar();
+      renderQrViews();
+      if (nextView === "start") renderStartView();
+      if (nextView === "distribute") renderDistributeView();
+      if (nextView === "table") renderTableBoardView();
+      if (nextView === "hand") renderPlayerHandView();
+      if (nextView === "vote") renderVoteView();
+    }
+
+    function generateFreshCode() {
+      const num = Math.floor(10 + Math.random() * 89);
+      state.roomCode = `DJI${num}`;
+      state.votedSeats = [];
+      state.revealed = false;
+      state.handSecretVisible = false;
+      state.chapterIndex = 0;
+      saveState();
+    }
+
+    /* -------------------------------------------------------------------------
+       10. EVENT BINDINGS
+       ------------------------------------------------------------------------- */
+    function initEvents() {
+      document.getElementById("langDaBtn").addEventListener("click", () => {
+        state.lang = "da";
+        saveState();
+        switchView(state.view);
+      });
+
+      document.getElementById("langEnBtn").addEventListener("click", () => {
+        state.lang = "en";
+        saveState();
+        switchView(state.view);
+      });
+
+      document.getElementById("topQrBtn").addEventListener("click", () => {
+        switchView(state.view === "qr" ? "start" : "qr");
+      });
+
+      document.getElementById("topHowToBtn").addEventListener("click", openHowToModal);
+      document.getElementById("startHowToBtn").addEventListener("click", openHowToModal);
+      document.getElementById("closeHowToModalBtn").addEventListener("click", closeHowToModal);
+      document.getElementById("howToModal").addEventListener("click", (e) => {
+        if (e.target.id === "howToModal") closeHowToModal();
+      });
+
+      document.getElementById("topHomeBtn").addEventListener("click", () => {
+        if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+        switchView("start");
+      });
+      document.getElementById("closeQrViewBtn").addEventListener("click", () => switchView("start"));
+
+      document.getElementById("copyUrlBtn").addEventListener("click", () => copyTextFallback(baseShareUrl()));
+      document.getElementById("downloadHtmlBtn").addEventListener("click", downloadStandaloneHtml);
+
+      document.getElementById("quickScrollSetupBtn").addEventListener("click", () => {
+        document.getElementById("setupConfigPanel").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          renderStartView();
+        });
+      });
+
+      document.getElementById("roomCodeInput").addEventListener("input", (e) => {
+        const cleaned = (e.target.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        state.roomCode = cleaned || "DJI44";
+        document.getElementById("activeCodeBadge").textContent = `${t("lblRoomCode")}: ${state.roomCode}`;
+        saveState();
+      });
+
+      document.getElementById("newCodeBtn").addEventListener("click", () => {
+        generateFreshCode();
+        renderStartView();
+      });
+
+      document.getElementById("playerCountSelect").addEventListener("change", (e) => {
+        state.playerCount = Number(e.target.value) || 4;
+        state.imposterCount = getRecommendedImposters(state.playerCount);
+        saveState();
+        renderStartView();
+      });
+
+      document.getElementById("imposterCountSelect").addEventListener("change", (e) => {
+        state.imposterCount = Number(e.target.value) || 1;
+        saveState();
+      });
+
+      document.getElementById("launchGameBtn").addEventListener("click", () => {
+        state.chapterIndex = 0;
+        state.votedSeats = [];
+        state.revealed = false;
+        state.handSecretVisible = false;
+        saveState();
+        switchView("distribute");
+      });
+
+      document.getElementById("goTableFromDistBtn").addEventListener("click", () => switchView("table"));
+      document.getElementById("backToDistributeBtn").addEventListener("click", () => switchView("distribute"));
+
+      document.getElementById("prevChapterBtn").addEventListener("click", () => {
+        if (state.chapterIndex > 0) {
+          state.chapterIndex -= 1;
+          saveState();
+          renderHeaderAndSimBar();
+          renderTableBoardView();
+        }
+      });
+
+      document.getElementById("nextChapterBtn").addEventListener("click", () => {
+        if (state.chapterIndex < CHAPTERS.length - 1) {
+          state.chapterIndex += 1;
+          saveState();
+          renderHeaderAndSimBar();
+          renderTableBoardView();
+        }
+      });
+
+      document.getElementById("handBackToTableBtn").addEventListener("click", () => {
+        state.handSecretVisible = false;
+        saveState();
+        switchView("table");
+      });
+
+      document.getElementById("handRevealSecretBtn").addEventListener("click", () => {
+        state.handSecretVisible = true;
+        saveState();
+        renderPlayerHandView();
+      });
+
+      document.getElementById("handHideSecretBtn").addEventListener("click", () => {
+        state.handSecretVisible = false;
+        saveState();
+        renderPlayerHandView();
+      });
+
+      document.getElementById("notesTextarea").addEventListener("input", (e) => {
+        state.notes = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("openVoteScreenBtn").addEventListener("click", () => switchView("vote"));
+      document.getElementById("backFromVoteBtn").addEventListener("click", () => switchView("table"));
+
+      document.getElementById("revealTruthBtn").addEventListener("click", () => {
+        state.revealed = true;
+        saveState();
+        renderVoteView();
+      });
+
+      document.getElementById("newGameAfterRevealBtn").addEventListener("click", () => {
+        generateFreshCode();
+        switchView("start");
+      });
+
+      document.getElementById("backToStartAfterRevealBtn").addEventListener("click", () => switchView("start"));
+
+      document.getElementById("closePlayerQrModalBtn").addEventListener("click", closePlayerQrModal);
+      document.getElementById("playerQrModal").addEventListener("click", (e) => {
+        if (e.target.id === "playerQrModal") closePlayerQrModal();
+      });
+      document.getElementById("copyPlayerLinkBtn").addEventListener("click", () => copyTextFallback(currentModalPlayerUrl));
+      document.getElementById("openPlayerHereBtn").addEventListener("click", () => {
+        closePlayerQrModal();
+        state.activeHandSeat = currentModalSeatNum;
+        state.handSecretVisible = false;
+        saveState();
+        switchView("hand");
+      });
+
+      document.getElementById("closeBioModalBtn").addEventListener("click", closeBioModal);
+      document.getElementById("bioModal").addEventListener("click", (e) => {
+        if (e.target.id === "bioModal") closeBioModal();
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (applyHashIfPresent()) {
+          switchView("hand");
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initEvents();
+      applyHashIfPresent();
+      const validViews = ["qr", "start", "distribute", "table", "hand", "vote"];
+      switchView(validViews.includes(state.view) ? state.view : "start");
+    });
+  </script>
+</body>
+</html>
