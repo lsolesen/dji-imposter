@@ -1,191 +1,217 @@
-// 100% offline ISO/IEC 18004 QR-generator (Version 1–6, ECC Level L, Mask 0)
-const CAPACITIES_L = [
-  null,
-  { total: 26, data: 19, blocks: 1, align: [] },
-  { total: 44, data: 34, blocks: 1, align: [6, 18] },
-  { total: 70, data: 55, blocks: 1, align: [6, 22] },
-  { total: 100, data: 80, blocks: 1, align: [6, 26] },
-  { total: 134, data: 108, blocks: 1, align: [6, 30] },
-  { total: 172, data: 136, blocks: 2, align: [6, 34] }
-];
-
-const EXP = new Uint8Array(512);
-const LOG = new Uint8Array(256);
-let x = 1;
-for (let i = 0; i < 255; i++) {
-  EXP[i] = x;
-  LOG[x] = i;
-  x = (x << 1) ^ ((x & 0x80) ? 0x11d : 0);
-}
-for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+const GF_EXP = new Uint8Array(512);
+const GF_LOG = new Uint8Array(256);
+(() => {
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
 
 function gfMul(a, b) {
-  return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
 }
 
-function rsGenerator(deg) {
-  let poly = [1];
-  for (let i = 0; i < deg; i++) {
-    const next = new Array(poly.length + 1).fill(0);
-    for (let j = 0; j < poly.length; j++) {
-      next[j] ^= poly[j];
-      next[j + 1] ^= gfMul(poly[j], EXP[i]);
+function rsRemainder(data, ecLen) {
+  let gen = [1];
+  for (let i = 0; i < ecLen; i++) {
+    const next = new Array(gen.length + 1).fill(0);
+    for (let j = 0; j < gen.length; j++) {
+      next[j] ^= gen[j];
+      next[j + 1] ^= gfMul(gen[j], GF_EXP[i]);
     }
-    poly = next;
+    gen = next;
   }
-  return poly;
-}
-
-function rsRemainder(data, eccLen) {
-  const gen = rsGenerator(eccLen);
-  const msg = [...data, ...new Array(eccLen).fill(0)];
-  for (let i = 0; i < data.length; i++) {
-    const coef = msg[i];
-    if (coef !== 0) {
-      for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+  const rem = new Uint8Array(ecLen);
+  for (const byte of data) {
+    const factor = byte ^ rem[0];
+    rem.copyWithin(0, 1);
+    rem[ecLen - 1] = 0;
+    for (let j = 0; j < ecLen; j++) {
+      rem[j] ^= gfMul(gen[j + 1], factor);
     }
   }
-  return msg.slice(data.length);
+  return rem;
 }
 
-export function renderQrSvg(text, pixelSize = 184) {
-  const bytes = Array.from(new TextEncoder().encode(text));
+const VERSIONS = [
+  null,
+  [19, 7, 1, []],
+  [34, 10, 1, [6, 18]],
+  [55, 15, 1, [6, 22]],
+  [80, 20, 1, [6, 26]],
+  [108, 26, 1, [6, 30]],
+  [136, 18, 2, [6, 34]],
+  [156, 20, 2, [6, 22, 38]],
+  [194, 24, 2, [6, 24, 42]],
+  [232, 30, 2, [6, 26, 46]],
+  [274, 18, 4, [6, 28, 50]]
+];
+
+export function renderQrSvg(text) {
+  const bytes = new TextEncoder().encode(text);
   let ver = 1;
-  while (ver <= 6 && bytes.length + 2 > CAPACITIES_L[ver].data) ver++;
-  if (ver > 6) ver = 6;
-  const spec = CAPACITIES_L[ver];
+  while (ver <= 10) {
+    const cap = VERSIONS[ver][0] - (ver <= 9 ? 2 : 3);
+    if (bytes.length <= cap) break;
+    ver++;
+  }
+  if (ver > 10) ver = 10;
 
+  const [totalData, ecLen, blocks, align] = VERSIONS[ver];
   const bits = [];
   const pushBits = (val, len) => {
-    for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
   };
+
   pushBits(0b0100, 4);
-  pushBits(bytes.length, 8);
+  pushBits(bytes.length, ver <= 9 ? 8 : 16);
   for (const b of bytes) pushBits(b, 8);
-  for (let i = 0; i < 4 && bits.length < spec.data * 8; i++) bits.push(0);
+  for (let i = 0; i < 4 && bits.length < totalData * 8; i++) bits.push(0);
   while (bits.length % 8 !== 0) bits.push(0);
 
-  const dataWords = [];
-  for (let i = 0; i < bits.length; i += 8) {
-    let w = 0;
-    for (let j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
-    dataWords.push(w);
+  const dataWords = new Uint8Array(totalData);
+  for (let i = 0; i < bits.length / 8 && i < totalData; i++) {
+    let v = 0;
+    for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+    dataWords[i] = v;
   }
-  let padToggle = true;
-  while (dataWords.length < spec.data) {
-    dataWords.push(padToggle ? 0xec : 0x11);
-    padToggle = !padToggle;
+  const pads = [0xec, 0x11];
+  for (let i = Math.floor(bits.length / 8), p = 0; i < totalData; i++, p ^= 1) {
+    dataWords[i] = pads[p];
   }
 
-  let finalWords = [];
-  const eccPerBlock = (spec.total - spec.data) / spec.blocks;
-  const dataPerBlock = spec.data / spec.blocks;
+  const baseBlockLen = Math.floor(totalData / blocks);
+  const extraBlocks = totalData % blocks;
   const dBlocks = [];
   const eBlocks = [];
-  for (let b = 0; b < spec.blocks; b++) {
-    const slice = dataWords.slice(b * dataPerBlock, (b + 1) * dataPerBlock);
+  let offset = 0;
+  for (let b = 0; b < blocks; b++) {
+    const len = baseBlockLen + (b >= blocks - extraBlocks ? 1 : 0);
+    const slice = dataWords.slice(offset, offset + len);
+    offset += len;
     dBlocks.push(slice);
-    eBlocks.push(rsRemainder(slice, eccPerBlock));
+    eBlocks.push(rsRemainder(slice, ecLen));
   }
-  for (let i = 0; i < dataPerBlock; i++) {
-    for (let b = 0; b < spec.blocks; b++) finalWords.push(dBlocks[b][i]);
+
+  const finalBytes = [];
+  const maxDLen = baseBlockLen + (extraBlocks > 0 ? 1 : 0);
+  for (let i = 0; i < maxDLen; i++) {
+    for (let b = 0; b < blocks; b++) if (i < dBlocks[b].length) finalBytes.push(dBlocks[b][i]);
   }
-  for (let i = 0; i < eccPerBlock; i++) {
-    for (let b = 0; b < spec.blocks; b++) finalWords.push(eBlocks[b][i]);
+  for (let i = 0; i < ecLen; i++) {
+    for (let b = 0; b < blocks; b++) finalBytes.push(eBlocks[b][i]);
   }
 
   const size = ver * 4 + 17;
-  const grid = Array.from({ length: size }, () => new Array(size).fill(null));
-  const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+  const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+  const reserved = Array.from({ length: size }, () => new Uint8Array(size));
 
-  const setFixed = (r, c, dark) => {
-    if (r >= 0 && r < size && c >= 0 && c < size) {
-      grid[r][c] = dark ? 1 : 0;
-      reserved[r][c] = true;
-    }
-  };
-
-  const placeFinder = (tr, tc) => {
+  const setFinder = (r0, c0) => {
     for (let r = -1; r <= 7; r++) {
       for (let c = -1; c <= 7; c++) {
-        const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-        const onRing = r === 0 || r === 6 || c === 0 || c === 6;
-        const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        setFixed(tr + r, tc + c, inOuter && (onRing || inCore));
+        const rr = r0 + r, cc = c0 + c;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                   (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                   (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        grid[rr][cc] = on ? 1 : 0;
+        reserved[rr][cc] = 1;
       }
     }
   };
-  placeFinder(0, 0);
-  placeFinder(0, size - 7);
-  placeFinder(size - 7, 0);
+  setFinder(0, 0);
+  setFinder(0, size - 7);
+  setFinder(size - 7, 0);
 
-  for (const r of spec.align) {
-    for (const c of spec.align) {
+  for (let i = 8; i < size - 8; i++) {
+    grid[6][i] = i % 2 === 0 ? 1 : 0;
+    grid[i][6] = i % 2 === 0 ? 1 : 0;
+    reserved[6][i] = 1;
+    reserved[i][6] = 1;
+  }
+
+  for (const r of align) {
+    for (const c of align) {
       if (reserved[r][c]) continue;
       for (let dr = -2; dr <= 2; dr++) {
         for (let dc = -2; dc <= 2; dc++) {
-          const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
-          setFixed(r + dr, c + dc, dark);
+          const on = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+          grid[r + dr][c + dc] = on ? 1 : 0;
+          reserved[r + dr][c + dc] = 1;
         }
       }
     }
   }
 
-  for (let i = 8; i < size - 8; i++) {
-    if (!reserved[6][i]) setFixed(6, i, i % 2 === 0);
-    if (!reserved[i][6]) setFixed(i, 6, i % 2 === 0);
-  }
-  setFixed(size - 8, 8, true);
-
   for (let i = 0; i < 9; i++) {
-    reserved[8][i] = true;
-    reserved[i][8] = true;
+    if (i !== 6) {
+      reserved[8][i] = 1;
+      reserved[i][8] = 1;
+    }
   }
   for (let i = 0; i < 8; i++) {
-    reserved[8][size - 1 - i] = true;
-    reserved[size - 1 - i][8] = true;
+    reserved[8][size - 1 - i] = 1;
+    reserved[size - 1 - i][8] = 1;
   }
+  grid[size - 8][8] = 1;
+  reserved[size - 8][8] = 1;
 
-  const allBits = [];
-  for (const w of finalWords) {
-    for (let i = 7; i >= 0; i--) allBits.push((w >>> i) & 1);
+  if (ver >= 7) {
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+    const vInfo = (ver << 12) | rem;
+    for (let i = 0; i < 18; i++) {
+      const bit = (vInfo >> i) & 1;
+      const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+      grid[a][b] = bit; reserved[a][b] = 1;
+      grid[b][a] = bit; reserved[b][a] = 1;
+    }
   }
 
   let bitIdx = 0;
+  const totalBits = finalBytes.length * 8;
   let upward = true;
   for (let col = size - 1; col >= 1; col -= 2) {
     if (col === 6) col--;
     for (let step = 0; step < size; step++) {
-      const row = upward ? (size - 1 - step) : step;
+      const r = upward ? size - 1 - step : step;
       for (let dc = 0; dc < 2; dc++) {
         const c = col - dc;
-        if (!reserved[row][c]) {
-          const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
-          const masked = ((row + c) % 2 === 0) ? (bit ^ 1) : bit;
-          grid[row][c] = masked;
+        if (reserved[r][c]) continue;
+        let bit = 0;
+        if (bitIdx < totalBits) {
+          bit = (finalBytes[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+          bitIdx++;
         }
+        if ((r + c) % 2 === 0) bit ^= 1;
+        grid[r][c] = bit;
       }
     }
     upward = !upward;
   }
 
-  // Format bits for ECC Level L (01) + Mask 0 (000) = 0x77c4
   const fmt = 0x77c4;
-  const fBit = (i) => (fmt >>> i) & 1;
-  const hCols = [0, 1, 2, 3, 4, 5, 7, 8];
-  for (let idx = 0; idx < 8; idx++) grid[8][hCols[idx]] = fBit(14 - idx);
-  const vRows = [7, 5, 4, 3, 2, 1, 0];
-  for (let idx = 0; idx < 7; idx++) grid[vRows[idx]][8] = fBit(6 - idx);
-  for (let idx = 0; idx < 7; idx++) grid[size - 1 - idx][8] = fBit(14 - idx);
-  for (let idx = 0; idx < 8; idx++) grid[8][size - 8 + idx] = fBit(7 - idx);
+  const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+  const fmtCoords2 = [
+    [size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],
+    [8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]
+  ];
+  for (let i = 0; i < 15; i++) {
+    const bit = (fmt >> (14 - i)) & 1;
+    grid[fmtCoords1[i][0]][fmtCoords1[i][1]] = bit;
+    grid[fmtCoords2[i][0]][fmtCoords2[i][1]] = bit;
+  }
 
-  const margin = 2;
-  const full = size + margin * 2;
-  let rects = '';
+  let path = '';
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
-      if (grid[r][c]) rects += `<rect x="${c + margin}" y="${r + margin}" width="1" height="1"/>`;
+      if (grid[r][c] === 1) path += `M${c + 2},${r + 2}h1v1h-1z`;
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" width="${pixelSize}" height="${pixelSize}" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#ffffff"/><g fill="#181a16">${rects}</g></svg>`;
+  const dim = size + 4;
+  return `<svg viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#fff"/><path d="${path}" fill="#1a1815"/></svg>`;
 }

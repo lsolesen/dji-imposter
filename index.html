@@ -3,317 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HVEM ER MED? — Den Jyske Idrætsskole 1944–45</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <title>HVEM ER MED? — Den Jyske Idrætsskole 1944–1945</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <div class="app-shell">
-    <header class="hero-frame">
-      <div class="hero-topbar">
-        <button id="topPosterBtn" type="button" class="pill-btn hidden">
-          <span>📱</span> <span id="topPosterText">QR-forside</span>
-        </button>
-        <div class="spacer"></div>
-        <div class="lang-switch">
-          <button id="langDaBtn" type="button" class="lang-btn active">DK DA</button>
-          <button id="langEnBtn" type="button" class="lang-btn">GB EN</button>
-        </div>
-      </div>
-      <div id="heroArtMount" class="hero-scene"></div>
-      <div class="hero-overlay">
-        <p id="heroKicker" class="hero-kicker"></p>
-        <h1 id="heroTitle" class="hero-title"></h1>
-      </div>
-    </header>
-
-    <main class="main-wrap">
-      <!-- 1. QR-FORSIDE -->
-      <section id="posterView" class="view-block">
-        <p id="posterSubline" class="poster-subline"></p>
-        <div class="card poster-grid">
-          <div class="qr-col">
-            <div id="posterQrBox" class="qr-box"></div>
-            <p id="localhostNote" class="localhost-note hidden"></p>
-          </div>
-          <div class="poster-cta">
-            <p id="posterDesc" class="poster-desc"></p>
-            <button id="posterStartBtn" type="button" class="btn-primary btn-lg"></button>
+  <main class="app-shell" id="appShell">
+    <!-- 1. QR-FORSIDE (PROJEKTOR / GLOBEN / START) -->
+    <section class="view" id="viewPoster">
+      <div class="comic-card hero-card">
+        <div class="hero-frame">
+          <img src="./images/intro-school.jpg" alt="Den Jyske Idrætsskole 1944" class="hero-img" />
+          <div class="hero-vignette">
+            <p class="hero-kicker" data-i18n="posterKicker">VEJLE · NØRRESKOVEN · DEN JYSKE IDRÆTSSKOLE · VINTERHOLDET 1944–1945</p>
+            <h1 class="hero-title" data-i18n="gameTitle">HVEM ER MED?</h1>
           </div>
         </div>
-      </section>
+        <div class="card-body">
+          <p class="lead-quote" data-i18n="posterLead">
+            »Hvor der er Vilje, er der ogsaa Vej.« Efteråret 1944 sænker sig over skovkrogen i Vejle, hvor et nyt vinterhold træder ind på Den Jyske Idrætsskole. Men i ly af morgensang, gymnastik og foredrag arbejder en hemmelig modstandsgruppe om natten.
+          </p>
 
-      <!-- 2. OPSÆTNING (#setup) -->
-      <section id="setupView" class="view-block hidden">
-        <div class="card stack-lg">
-          <div class="row-between wrap">
-            <div>
-              <span id="setupKicker" class="kicker"></span>
-              <h2 id="setupTitle" class="stencil-h2"></h2>
+          <!-- Vises hvis et spil allerede er i gang i localStorage -->
+          <div class="resume-banner hidden" id="posterResumeBanner">
+            <span id="posterResumeText">Igangværende spil fundet</span>
+            <button class="primary-btn" id="posterResumeBtn" type="button">FORTSÆT SPILLET →</button>
+          </div>
+
+          <div class="qr-ActionBox">
+            <div class="qr-frame" id="posterQrMount" aria-label="QR code"></div>
+            <div class="qr-copy">
+              <h2 class="sub-heading" data-i18n="posterScanTitle">Scan koden og saml jeres gruppe (3–12 spillere)</h2>
+              <p data-i18n="posterScanText">
+                Scan QR-koden for at gå direkte til opsætningen på din telefon — I kan spille alene med hver jeres telefon eller med fælles skærm ved bordet.
+              </p>
+              <button class="primary-btn full-w" id="goToSetupBtn" type="button" data-i18n="startSetupBtn">
+                GÅ TIL OPSÆTNING &amp; START SPILLET →
+              </button>
             </div>
-            <span id="fieldCodeBadge" class="code-pill"></span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <p id="setupIntro" class="serif-p"></p>
+    <!-- 2. OPSÆTNING -->
+    <section class="view hidden" id="viewSetup">
+      <div class="comic-card">
+        <div class="hero-frame compact-hero">
+          <img src="./images/intro-school.jpg" alt="Ankomst til højskolen" class="hero-img" />
+          <div class="hero-top-overlay">
+            <button class="glass-pill" id="setupBackPosterBtn" type="button">▣ QR-forside</button>
+            <button class="glass-pill hidden" id="setupResumeTopBtn" type="button">Fortsæt igangværende spil →</button>
+          </div>
+          <div class="hero-caption-badge" data-i18n="setupCaptionBadge">Efterår 1944 – Opstart på Vinterholdet</div>
+        </div>
+        <div class="card-body">
+          <h1 class="comic-heading" data-i18n="setupTitle">VELKOMMEN TIL VINTERHOLDET 1944–45</h1>
+          <p class="prose-text" data-i18n="setupIntro">
+            Forstander Svend Aage Thomsen og medforstander J. E. Hagelsø tager imod i Hovedbygningen. Skabene står klar på værelserne, og kursushytten har fået navnet »Jomsborg«. Men blandt højskolens folk gemmer der sig både politibetjente under jorden og folk fra 2. kompagni. Kan I gennem fem nedslag fra vinteren finde ud af, hvem iblandt jer der er aktivt med i modstandskampen?
+          </p>
 
-          <div>
-            <span id="deviceModeLabel" class="label"></span>
+          <div class="setup-panel">
             <div class="mode-grid">
-              <button id="modeMultiBtn" type="button" class="mode-btn active">
-                <span class="mode-ico">📱</span>
-                <div>
-                  <strong id="modeMultiTitle"></strong>
-                  <p id="modeMultiDesc"></p>
-                </div>
+              <button class="mode-card active" id="modeMultiBtn" type="button">
+                <strong data-i18n="modeMultiTitle">Hver sin telefon (QR / Link)</strong>
+                <span data-i18n="modeMultiDesc">Klik på hver spiller på holdbilledet for at vise QR-kode til egen mobil — eller spille direkte på denne enhed.</span>
               </button>
-              <button id="modeSingleBtn" type="button" class="mode-btn">
-                <span class="mode-ico">🔄</span>
-                <div>
-                  <strong id="modeSingleTitle"></strong>
-                  <p id="modeSingleDesc"></p>
-                </div>
+              <button class="mode-card" id="modePassBtn" type="button">
+                <strong data-i18n="modePassTitle">Send én telefon rundt</strong>
+                <span data-i18n="modePassDesc">I deler én skærm ved bordet og låser den private mappe mellem hver spiller.</span>
               </button>
             </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span data-i18n="labelPlayerCount">Antal spillere (3–12)</span>
+                <select id="playerCountSelect"></select>
+              </label>
+              <label class="field">
+                <span data-i18n="labelImposterCount">Aktive modstandsfolk i gruppen</span>
+                <select id="imposterCountSelect"></select>
+              </label>
+              <label class="field">
+                <span data-i18n="labelAssignmentMode">Rollefordeling</span>
+                <select id="assignmentModeSelect">
+                  <option value="historical" data-i18n="optHistorical">Historisk korrekt (Standard)</option>
+                  <option value="random" data-i18n="optRandom">Tilfældig blandt alle 63 personer</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-i18n="labelSeed">Feltkode (spil-ID)</span>
+                <div class="seed-row">
+                  <input id="seedInput" type="text" maxlength="10" autocomplete="off" />
+                  <button class="icon-btn" id="newSeedBtn" type="button" title="Ny feltkode">↻</button>
+                </div>
+              </label>
+            </div>
+
+            <details class="names-drawer">
+              <summary data-i18n="optionalNamesSummary">Valgfrit: Skriv spillernes egne fornavne (vises under portrætterne på holdbilledet)</summary>
+              <div class="names-grid" id="playerNamesGrid"></div>
+            </details>
+
+            <div class="action-row">
+              <button class="primary-btn" id="dealRolesBtn" type="button" data-i18n="dealRolesBtn">
+                OPRET HOLDBILLEDE &amp; FORDEL ROLLER →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ELEGANT HOLDBILLEDE-ROLLEUDDELING (4-5 RENE PORTRÆTKORT PÅ TVÆRS) -->
+    <section class="view hidden" id="viewDistribute">
+      <div class="comic-card">
+        <div class="card-body">
+          <div class="card-inline-bar">
+            <span class="eyebrow" id="distEyebrow" style="margin:0;">FELTKODE: DJI44 · VINTERHOLDET 1944–45</span>
+            <div class="inline-bar-btns">
+              <button class="nav-pill-btn hidden" id="distMyRoleBtn" type="button">👤 Min rolle</button>
+              <button class="nav-pill-btn" id="distPosterBtn" type="button">▣ QR-forside</button>
+              <button class="nav-pill-btn" id="distResetBtn" type="button">↺ Nyt spil</button>
+            </div>
           </div>
 
-          <div class="controls-row-4">
-            <div>
-              <label for="playerCountSel" id="playerCountLabel" class="label"></label>
-              <select id="playerCountSel" class="input"></select>
+          <div class="distribute-head">
+            <div class="distribute-copy">
+              <h2 class="comic-heading" data-i18n="distTitle">VÆLG SPILLER PÅ HOLDBILLEDET</h2>
+              <p class="prose-text" id="distSubtext" style="margin-bottom:0;"></p>
             </div>
-            <div>
-              <label for="imposterCountSel" id="imposterCountLabel" class="label"></label>
-              <select id="imposterCountSel" class="input"></select>
+            <button class="primary-btn" id="continueToBoardBtn" type="button">
+              GÅ TIL RUNDEFORKLARINGER (RUNDE 1) →
+            </button>
+          </div>
+
+          <div class="holdbillede-board">
+            <div class="holdbillede-grid" id="dossierGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FÆLLES SPILLEBORD / RUNDEFORKLARINGER -->
+    <section class="view hidden" id="viewBoard">
+      <div class="comic-card">
+        <div class="hero-frame board-hero-frame">
+          <img id="boardSceneImg" src="./images/intro-school.jpg" alt="Runde-illustration" class="hero-img" />
+
+          <div class="hero-top-overlay">
+            <div class="top-left-cluster">
+              <div class="menu-dropdown-wrap">
+                <button class="glass-pill menu-trigger" id="boardMenuBtn" type="button">
+                  <span class="mini-doe-dot"></span>
+                  <span id="boardMenuLabel">DJI44</span>
+                  <span class="caret">▾</span>
+                </button>
+                <div class="glass-menu hidden" id="boardDropdownMenu">
+                  <button type="button" id="menuShowQrBtn">▣ Holdbillede &amp; Spillervalg</button>
+                  <button type="button" id="menuPosterBtn">▣ Åbn QR-forside</button>
+                  <button type="button" id="menuVoteBtn">★ Gå til afstemning</button>
+                  <hr />
+                  <button type="button" id="menuResetBtn" class="danger-item">↺ Start nyt spil</button>
+                </div>
+              </div>
+              <button class="glass-pill accent-glass-pill hidden" id="boardMyRoleQuickBtn" type="button">👤 Se min rolle</button>
             </div>
-            <div>
-              <label for="roleModeSel" id="roleModeLabel" class="label"></label>
-              <select id="roleModeSel" class="input">
-                <option value="historical" id="roleModeHistOpt"></option>
-                <option value="random" id="roleModeRandOpt"></option>
-              </select>
+
+            <div class="hero-round-pills" id="boardRoundTabs" role="tablist"></div>
+          </div>
+
+          <div class="hero-caption-badge" id="boardLocationTag">Efterår 1944 – Hovedbygningen</div>
+        </div>
+
+        <div class="card-body compact-card-body">
+          <h2 class="comic-heading" id="boardRoundTitle"></h2>
+          <p class="story-lead" id="boardHistoryText"></p>
+
+          <div class="prompt-box">
+            <h3 data-i18n="boardPromptHeading">Samtalen ved bordet i denne runde</h3>
+            <p id="boardDiscussionPrompt"></p>
+          </div>
+
+          <!-- Tydelig genvej hvis værten også spiller på denne enhed -->
+          <div id="hostRoleBanner" class="host-role-banner hidden">
+            <span id="hostRoleBannerText">Du spiller selv med på denne enhed</span>
+            <button class="secondary-btn" id="boardOpenHostRoleBtn" type="button">👤 ÅBN MIN ROLLE I DENNE RUNDE →</button>
+          </div>
+
+          <div id="passModeDrawer" class="pass-drawer hidden">
+            <h4 data-i18n="passReopenTitle">Åbn din mappe til denne runde (én telefon på omgang)</h4>
+            <div class="chip-row" id="passPlayerChips"></div>
+          </div>
+
+          <div class="board-nav">
+            <button class="secondary-btn" id="prevRoundBtn" type="button" data-i18n="prevRoundBtn">← Forrige runde</button>
+            <button class="primary-btn" id="nextRoundBtn" type="button">Næste runde →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AFSTEMNING & HISTORISK AFSLØRING (SOM HOLDBILLEDE 4-5 PÅ TVÆRS) -->
+    <section class="view hidden" id="viewVote">
+      <div class="comic-card">
+        <div class="card-body">
+          <div class="card-inline-bar">
+            <span class="eyebrow" data-i18n="voteEyebrow" style="margin:0;">4.–5. MAJ 1945 · BEFRIELSENS MORGENGRY I VEJLE</span>
+            <div class="inline-bar-btns">
+              <button class="nav-pill-btn hidden" id="voteMyRoleBtn" type="button">👤 Min rolle</button>
+              <button class="nav-pill-btn" id="voteQrBtn" type="button">▣ Holdbillede / QR</button>
+              <button class="nav-pill-btn" id="voteBackR5TopBtn" type="button">← Runde 5</button>
+              <button class="nav-pill-btn" id="voteResetBtn" type="button">↺ Nyt spil</button>
             </div>
-            <div>
-              <label for="roomCodeInp" id="roomCodeLabel" class="label"></label>
-              <div class="inline-row">
-                <input id="roomCodeInp" type="text" maxlength="8" class="input mono-up" />
-                <button id="rerollCodeBtn" type="button" class="btn-secondary" title="Ny kode">↻</button>
+          </div>
+
+          <h2 class="comic-heading" data-i18n="voteTitle">HVEM PÅ HOLDBILLEDET VAR AKTIVT MED I MODSTANDSKAMPEN?</h2>
+          <p class="prose-text" id="voteInstruction"></p>
+
+          <div class="holdbillede-board">
+            <div class="holdbillede-grid" id="voteGrid"></div>
+          </div>
+
+          <div class="action-row" style="margin-top:18px;">
+            <button class="secondary-btn" id="backToBoardBtn" type="button" data-i18n="backToR5Btn">← Tilbage til Runde 5</button>
+            <button class="primary-btn" id="revealTruthBtn" type="button" data-i18n="revealBtn">AFSLØR HELE HOLDBILLEDET →</button>
+          </div>
+
+          <div id="revealPanel" class="reveal-panel hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SPILLERSKÆRM (MED SPROGSKIFTER, HØJKONTRAST-KORT & DIREKTE GENVEJ TIL RUNDEFORKLARINGER) -->
+    <section class="view hidden" id="viewPlayer">
+      <!-- Privat låseskærm -->
+      <div class="privacy-shield" id="playerPrivacyShield">
+        <div class="shield-inner comic-card">
+          <!-- Tydelig vært-navigation hvis man spiller på styreenheden -->
+          <div class="host-return-bar hidden" id="shieldHostBar">
+            <button class="secondary-btn host-nav-btn" id="shieldToBoardBtn" type="button">📖 Tilbage til Rundeforklaringer</button>
+            <button class="secondary-btn host-nav-btn" id="shieldToDistBtn" type="button">▣ Holdbillede / Roller</button>
+          </div>
+
+          <div class="shield-topbar">
+            <span class="seat-pill" id="shieldSeatLabel">Spiller #1</span>
+            <div class="lang-switch">
+              <button class="lang-btn active" data-lang="da" type="button">DK DA</button>
+              <button class="lang-btn" data-lang="en" type="button">GB EN</button>
+            </div>
+          </div>
+
+          <div class="hold-portrait-wrap large-shield-portrait">
+            <div class="hold-oval" id="shieldMysteryOval"></div>
+            <span class="portrait-pill pill-unknown" data-i18n="stampClassified">UKENDT IDENTITET</span>
+          </div>
+
+          <h2 class="comic-heading" data-i18n="shieldTitle">PRIVAT MAPPE — HOLD SKÆRMEN FOR DIG SELV</h2>
+          <p class="prose-text" data-i18n="shieldDesc">
+            Sørg for, at ingen ved bordet kan se din skærm, før du åbner din rolle.
+          </p>
+          <button class="primary-btn full-w" id="unlockPlayerBtn" type="button" data-i18n="unlockBtn">
+            ÅBN MIN ROLLE &amp; RUNDE-INSTRUKS →
+          </button>
+        </div>
+      </div>
+
+      <!-- Åbnet spillermappe -->
+      <div class="player-dossier hidden" id="playerDossierCard">
+        <!-- Tydelig vært-navigation øverst hvis man trykkede "Spil på denne enhed" -->
+        <div class="host-return-bar hidden" id="dossierHostBar">
+          <button class="secondary-btn host-nav-btn" id="dossierToBoardBtn" type="button">📖 Rundeforklaringer (Skjul rolle)</button>
+          <button class="secondary-btn host-nav-btn" id="dossierToDistBtn" type="button">▣ Holdbillede / Roller</button>
+        </div>
+
+        <div class="player-StickyBar">
+          <span class="seat-pill" id="playerSeatBadge">Spiller #1</span>
+          <div class="player-bar-actions">
+            <div class="lang-switch">
+              <button class="lang-btn active" data-lang="da" type="button">DK DA</button>
+              <button class="lang-btn" data-lang="en" type="button">GB EN</button>
+            </div>
+            <button class="pill-btn" id="lockPlayerBtn" type="button" data-i18n="hideScreenBtn">🔒 Skjul rolle</button>
+          </div>
+        </div>
+
+        <!-- Identitetskort med ovalt portræt + stempel i bunden -->
+        <div class="comic-card identity-card">
+          <div class="identity-row">
+            <div class="hold-portrait-wrap player-id-portrait">
+              <div class="hold-oval" id="playerPortraitBox"></div>
+              <span class="portrait-pill" id="playerRoleStamp">MODSTANDSMAND</span>
+            </div>
+            <div class="identity-meta">
+              <p class="eyebrow" id="playerYearRole"></p>
+              <h1 class="char-name" id="playerCharName"></h1>
+              <p class="char-bio" id="playerPublicBio"></p>
+            </div>
+          </div>
+          <div class="secret-brief" id="playerSecretBrief"></div>
+        </div>
+
+        <!-- Rundestyring R1–R5 + ★ Stem -->
+        <div class="mobile-round-tabs" id="playerRoundTabs"></div>
+
+        <!-- Runde-indhold m. tydelig rundeforklaring + høj-kontrast instruksbokse -->
+        <div class="comic-card round-guide-card" id="playerRoundContentCard">
+          <div class="mobile-scene-box">
+            <div class="mobile-scene-header">
+              <img id="playerRoundThumb" src="./images/intro-school.jpg" alt="" class="mobile-scene-thumb" />
+              <div class="mobile-scene-meta">
+                <span class="eyebrow" id="playerRoundLoc" style="margin:0;"></span>
+                <h2 class="sub-heading" id="playerRoundHeading" style="margin:3px 0 0;"></h2>
               </div>
             </div>
-          </div>
-
-          <p id="roleModeExplain" class="small-muted note-banner"></p>
-
-          <div class="subcard stack-sm">
-            <div class="row-between wrap">
-              <span id="seatNamesLabel" class="label no-mb"></span>
-              <span id="seatNamesHint" class="small-muted"></span>
+            <p class="mobile-history-text" id="playerRoundSceneSummary"></p>
+            <div class="mobile-prompt-callout">
+              <strong data-i18n="boardPromptHeading">Samtalen ved bordet i denne runde</strong>
+              <p id="playerBoardPromptText"></p>
             </div>
-            <div id="seatNamesMount" class="names-grid"></div>
           </div>
 
-          <div class="row-between wrap">
-            <button id="rulesBtn" type="button" class="btn-secondary"></button>
-            <button id="dealRolesBtn" type="button" class="btn-primary btn-lg"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. FORSEGLEDE MAPPER (HEMMELIG FORDELING) -->
-      <section id="distributeView" class="view-block hidden">
-        <div class="card stack-lg">
-          <div class="row-between wrap">
-            <div class="measure">
-              <span id="distKicker" class="kicker crimson"></span>
-              <h2 id="distTitle" class="stencil-h2"></h2>
-              <p id="distDesc" class="muted-p"></p>
-            </div>
-            <button id="beginRoundsTopBtn" type="button" class="btn-primary"></button>
+          <div class="guide-block primary-guide" id="playerAlibiBlock">
+            <h3 id="playerAlibiTitle"></h3>
+            <p id="playerAlibiBody"></p>
           </div>
 
-          <div id="envelopesMount" class="envelopes-grid"></div>
-
-          <div class="row-between wrap pt-line">
-            <button id="backSetupBtn" type="button" class="btn-secondary"></button>
-            <button id="beginRoundsBottomBtn" type="button" class="btn-primary"></button>
+          <div class="guide-block">
+            <h3 data-i18n="howToPlayRoundTitle">Sådan spiller du runden ved bordet</h3>
+            <p id="playerTacticBody"></p>
           </div>
-        </div>
-      </section>
 
-      <!-- 4. SPILLEBORD (5 RUNDER) -->
-      <section id="boardView" class="view-block hidden">
-        <div class="card row-between wrap">
-          <div>
-            <span id="boardKicker" class="kicker crimson"></span>
-            <h2 id="boardTitle" class="stencil-h2"></h2>
+          <div class="guide-block subtle-guide">
+            <h3 data-i18n="sampleLineTitle">Forslag til hvad du kan sige eller spørge om</h3>
+            <p class="italic-quote" id="playerSampleQuote"></p>
           </div>
-          <div class="inline-row">
-            <button id="toEnvelopesBtn" type="button" class="btn-secondary"></button>
-            <button id="toVoteBtn" type="button" class="btn-primary"></button>
+
+          <div class="mobile-step-nav" id="playerStepNav">
+            <button class="secondary-btn" id="playerPrevRoundBtn" type="button">← Forrige runde</button>
+            <button class="primary-btn" id="playerNextRoundBtn" type="button">Næste runde →</button>
           </div>
         </div>
 
-        <div id="roundTabsMount" class="tabs-bar"></div>
+        <!-- ★ Afstemning & Holdbillede-afsløring direkte på spillertelefonen -->
+        <div class="comic-card round-guide-card hidden" id="playerVoteContentCard">
+          <p class="eyebrow" data-i18n="voteEyebrow">4.–5. MAJ 1945 · BEFRIELSENS MORGENGRY I VEJLE</p>
+          <h2 class="sub-heading" data-i18n="voteTitle">Hvem på holdbilledet var aktivt med?</h2>
+          <p class="round-context-small" id="playerVoteInstruction"></p>
 
-        <div class="board-cols">
-          <div class="card stack-md">
-            <div class="row-between pb-line wrap">
-              <span id="roundPlaceBadge" class="code-pill"></span>
-              <span id="roundDateTag" class="kicker forest"></span>
-            </div>
-            <blockquote id="roundQuote" class="quote"></blockquote>
-            <p id="roundLoreNote" class="muted-p"></p>
-
-            <div class="callout">
-              <div id="calloutTitle" class="kicker forest"></div>
-              <p id="calloutBody" class="callout-p"></p>
-            </div>
-
-            <div class="subcard stack-xs">
-              <span id="questionKicker" class="kicker crimson"></span>
-              <p id="questionMain" class="question-p"></p>
-              <p id="questionSub" class="muted-p"></p>
-            </div>
-
-            <div class="row-between">
-              <button id="prevRoundBtn" type="button" class="btn-secondary"></button>
-              <button id="nextRoundBtn" type="button" class="btn-primary"></button>
-            </div>
+          <div class="holdbillede-board compact-hold-board">
+            <div class="holdbillede-grid mobile-hold-grid" id="playerVoteGrid"></div>
           </div>
 
-          <aside class="card stack-sm">
-            <h3 id="seatsSideTitle" class="stencil-h3"></h3>
-            <p id="seatsSideHint" class="small-muted"></p>
-            <div id="boardSeatsMount" class="stack-xs"></div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 5. PRIVAT SPILLERMAPPE (#p=...) -->
-      <section id="handView" class="view-block hidden">
-        <div class="card narrow stack-md">
-          <div class="row-between pb-line">
-            <span id="handSeatTag" class="kicker forest"></span>
-            <button id="handBackBtn" type="button" class="btn-secondary hidden"></button>
+          <div class="mobile-step-nav" style="margin-top:14px;">
+            <button class="secondary-btn" id="playerBackToR5Btn" type="button">← Runde 5</button>
+            <button class="primary-btn" id="playerRevealBtn" type="button" data-i18n="revealBtn">AFSLØR HOLDBILLEDET →</button>
           </div>
 
-          <div id="sealedCover" class="sealed-box stack-sm">
-            <div class="seal-badge lg">1944</div>
-            <h3 id="sealedTitle" class="stencil-h2"></h3>
-            <p id="sealedHint" class="muted-p"></p>
-            <button id="openSealBtn" type="button" class="btn-primary btn-lg"></button>
-          </div>
-
-          <div id="openDossier" class="stack-md hidden">
-            <div class="subcard id-row">
-              <div id="handAvatarMount" class="avatar-lg"></div>
-              <div>
-                <span id="handIdKicker" class="kicker"></span>
-                <h2 id="handCharName" class="stencil-h2"></h2>
-                <p id="handCharCover" class="small-muted"></p>
-              </div>
-            </div>
-
-            <div id="roleBanner" class="role-banner">
-              <div id="roleBannerTitle" class="role-title"></div>
-              <p id="roleBannerSub" class="role-sub"></p>
-            </div>
-
-            <div id="introCueCard" class="subcard stack-xs">
-              <span id="introLineLabel" class="kicker"></span>
-              <p id="introLineText" class="italic-serif"></p>
-            </div>
-
-            <div>
-              <span id="handRoundLabel" class="label"></span>
-              <div id="handRoundBtns" class="round-grid-5"></div>
-            </div>
-
-            <div class="subcard brief-box stack-xs">
-              <span id="briefLabel" class="kicker forest"></span>
-              <p id="briefBody" class="brief-p"></p>
-            </div>
-
-            <div class="align-right">
-              <button id="lockSealBtn" type="button" class="btn-secondary"></button>
-            </div>
-          </div>
-
-          <div class="pt-line stack-xs">
-            <label for="notesArea" id="notesLabel" class="stencil-h3"></label>
-            <textarea id="notesArea" rows="2" class="input"></textarea>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. AFSTEMNING & HISTORISK AFSLØRING (MAJ 1945) -->
-      <section id="voteView" class="view-block hidden">
-        <div class="card stack-md">
-          <div class="row-between pb-line wrap">
-            <div>
-              <span id="voteKicker" class="kicker crimson"></span>
-              <h2 id="voteTitle" class="stencil-h2"></h2>
-              <p id="voteDesc" class="muted-p"></p>
-            </div>
-            <button id="voteBackBoardBtn" type="button" class="btn-secondary"></button>
-          </div>
-
-          <div id="voteSeatsMount" class="envelopes-grid"></div>
-
-          <div class="row-between pt-line wrap">
-            <span id="voteCountTag" class="kicker forest"></span>
-            <button id="revealTruthBtn" type="button" class="btn-primary btn-lg"></button>
-          </div>
+          <div id="playerRevealPanel" class="reveal-panel hidden"></div>
         </div>
 
-        <div id="debriefBox" class="card debrief-card stack-md hidden">
-          <div class="pb-line">
-            <span id="debriefKicker" class="kicker forest"></span>
-            <h3 id="debriefTitle" class="stencil-h2"></h3>
-            <p id="debriefSummary" class="muted-p"></p>
-          </div>
-          <div id="debriefGrid" class="debrief-grid"></div>
-          <div class="subcard stack-xs">
-            <h4 id="historyNoteTitle" class="stencil-h3"></h4>
-            <p id="historyNoteBody" class="serif-p"></p>
-          </div>
-          <div class="inline-row wrap">
-            <button id="newGameBtn" type="button" class="btn-primary"></button>
-            <button id="toPosterEndBtn" type="button" class="btn-secondary"></button>
-          </div>
+        <!-- Egne feltnoter -->
+        <div class="comic-card notes-card">
+          <label for="playerNotesArea" class="notes-label" data-i18n="notesLabel">
+            Egne mistanker &amp; noter (gemmes automatisk på din telefon)
+          </label>
+          <textarea id="playerNotesArea" rows="2" placeholder="Notér hvem der tøver omkring detaljerne..."></textarea>
+          <button class="primary-btn full-w hidden" id="donePassHandBtn" type="button" data-i18n="donePassBtn">
+            🔒 LÅS MAPPEN &amp; TILBAGE TIL RUNDEFORKLARINGER
+          </button>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- MODAL: SPILLER-QR -->
-  <div id="qrModal" class="modal hidden">
-    <div class="card modal-inner center stack-sm">
-      <div class="row-between pb-line">
-        <span id="qrModalKicker" class="kicker forest"></span>
-        <button id="closeQrModalBtn" type="button" class="btn-secondary">✕</button>
       </div>
-      <div class="center-row">
-        <span class="seal-badge">1944</span>
-        <h3 id="qrModalSeatTitle" class="stencil-h2"></h3>
-      </div>
-      <div id="seatQrMount" class="qr-box inline-qr"></div>
-      <p id="qrModalDesc" class="muted-p"></p>
-      <button id="copySeatLinkBtn" type="button" class="btn-secondary"></button>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- MODAL: REGLER / KARAKTERINFO -->
-  <div id="infoModal" class="modal hidden">
-    <div class="card modal-inner stack-sm">
-      <div class="row-between pb-line">
-        <h3 id="infoModalTitle" class="stencil-h3"></h3>
-        <button id="closeInfoModalBtn" type="button" class="btn-secondary">✕</button>
+  <!-- ELEGANT SPILLER-MODAL NÅR MAN VÆLGER EN SPILLER PÅ HOLDBILLEDET -->
+  <div class="modal-backdrop hidden" id="qrModal">
+    <div class="modal-box comic-card">
+      <button class="modal-close-x" id="closeQrModalXBtn" type="button" aria-label="Luk">✕</button>
+
+      <div class="hold-portrait-wrap modal-hold-portrait">
+        <div class="hold-oval" id="modalMysteryOval"></div>
+        <span class="portrait-pill pill-unknown" id="qrModalSeat">Spiller #1</span>
       </div>
-      <div id="infoModalBody" class="stack-sm"></div>
+
+      <h3 class="comic-heading" id="qrModalHeading" style="margin:4px 0 6px;font-size:1.25rem;">SPILLER #1</h3>
+      <p class="prose-text" data-i18n="modalChooseHowText" style="margin-bottom:14px;font-size:0.9rem;">
+        Scan QR-koden for at tage rollen med på en anden telefon — eller åbn rollen direkte på denne skærm.
+      </p>
+
+      <!-- Valg 1: Andet device (QR + Link) -->
+      <div class="modal-device-box" id="modalOtherDeviceBox">
+        <div class="qr-frame modal-qr" id="modalQrMount"></div>
+        <button class="secondary-btn full-w" id="copyRoleLinkBtn" type="button" data-i18n="copyLinkBtn">
+          🔗 KOPIÉR DIREKTE LINK (TEAMS / BESKED)
+        </button>
+      </div>
+
+      <div class="modal-divider" id="modalOrDivider">
+        <span data-i18n="orOnThisDevice">ELLER PÅ DENNE SKÆRM</span>
+      </div>
+
+      <!-- Valg 2: Spil på dette device -->
+      <div class="modal-actions">
+        <button class="olive-outline-btn full-w" id="playOnThisDeviceBtn" type="button" data-i18n="playOnThisDeviceBtn">
+          📱 SPIL SOM DENNE SPILLER PÅ DENNE ENHED
+        </button>
+        <button class="primary-btn full-w" id="closeQrModalBtn" type="button" data-i18n="doneScannedBtn">
+          ✓ MARKÉR SOM UDLEVERET &amp; LUK
+        </button>
+      </div>
     </div>
   </div>
 
