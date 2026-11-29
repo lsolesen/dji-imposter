@@ -306,7 +306,7 @@
         <!-- Rundestyring R1–R5 + ★ Stem -->
         <div class="mobile-round-tabs" id="playerRoundTabs"></div>
 
-        <!-- Runde-indhold m. tydelig rundeforklaring + høj-kontrast instruksbokse -->
+        <!-- Runde-indhold: Klart overblik øverst + sammenklappelige detaljer (lukket som standard) -->
         <div class="comic-card round-guide-card" id="playerRoundContentCard">
           <div class="mobile-scene-box">
             <div class="mobile-scene-header">
@@ -316,27 +316,47 @@
                 <h2 class="sub-heading" id="playerRoundHeading" style="margin:3px 0 0;"></h2>
               </div>
             </div>
-            <p class="mobile-history-text" id="playerRoundSceneSummary"></p>
+
             <div class="mobile-prompt-callout">
               <strong data-i18n="boardPromptHeading">Samtalen ved bordet i denne runde</strong>
               <p id="playerBoardPromptText"></p>
             </div>
+
+            <details class="round-accordion" id="sceneHistoryAccordion">
+              <summary>
+                <span data-i18n="readFullSceneSummary">📖 Historisk baggrund for runden</span>
+                <span class="acc-chevron">▾</span>
+              </summary>
+              <div class="accordion-body">
+                <p class="mobile-history-text" id="playerRoundSceneSummary"></p>
+              </div>
+            </details>
           </div>
 
+          <!-- Din vigtigste viden / dækhistorie i runden står altid synligt -->
           <div class="guide-block primary-guide" id="playerAlibiBlock">
             <h3 id="playerAlibiTitle"></h3>
             <p id="playerAlibiBody"></p>
           </div>
 
-          <div class="guide-block">
-            <h3 data-i18n="howToPlayRoundTitle">Sådan spiller du runden ved bordet</h3>
-            <p id="playerTacticBody"></p>
-          </div>
+          <!-- Taktik og replikforslag er pakket sammen som standard, så siden er hurtig at skimme -->
+          <details class="round-accordion tips-accordion" id="playerTipsAccordion">
+            <summary>
+              <span data-i18n="tipsAccordionSummary">💬 Vis samtaletips &amp; forslag til replik</span>
+              <span class="acc-chevron">▾</span>
+            </summary>
+            <div class="accordion-body">
+              <div class="guide-block inner-guide-block">
+                <h3 data-i18n="howToPlayRoundTitle">Sådan griber du runden an</h3>
+                <p id="playerTacticBody"></p>
+              </div>
 
-          <div class="guide-block subtle-guide">
-            <h3 data-i18n="sampleLineTitle">Forslag til hvad du kan sige eller spørge om</h3>
-            <p class="italic-quote" id="playerSampleQuote"></p>
-          </div>
+              <div class="guide-block inner-guide-block" style="margin-bottom:0;">
+                <h3 data-i18n="sampleLineTitle">Forslag til hvad du kan sige eller spørge om</h3>
+                <p class="italic-quote" id="playerSampleQuote"></p>
+              </div>
+            </div>
+          </details>
 
           <div class="mobile-step-nav" id="playerStepNav">
             <button class="secondary-btn" id="playerPrevRoundBtn" type="button">← Forrige runde</button>

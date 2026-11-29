@@ -1394,3 +1394,72 @@ textarea {
     width: 100%;
   }
 }
+
+/* =========================================================
+   SAMMENKLAPPELIGE DETALJE-PANELER PÅ SPILLERSKÆRMEN (LUKKET SOM STANDARD)
+   ========================================================= */
+.round-accordion {
+  margin-top: 10px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.tips-accordion {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.round-accordion summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  cursor: pointer;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.round-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.round-accordion summary:hover {
+  background: #e5dcc8;
+}
+
+.acc-chevron {
+  font-size: 0.85rem;
+  transition: transform 0.18s ease;
+  color: var(--olive-deep);
+}
+
+.round-accordion[open] .acc-chevron {
+  transform: rotate(180deg);
+}
+
+.round-accordion[open] summary {
+  border-bottom: 1px solid var(--border-soft);
+  background: #e9e0cd;
+}
+
+.accordion-body {
+  padding: 12px 13px;
+  background: #faf6eb;
+}
+
+.accordion-body .mobile-history-text {
+  margin: 0;
+}
+
+.inner-guide-block {
+  background: var(--bg-card);
+  margin-bottom: 9px;
+}

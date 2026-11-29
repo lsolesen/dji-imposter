@@ -1,4 +1,4 @@
-import { UI_TEXT, ROUNDS, PEOPLE_1944 } from './data.js';
+import { UI_TEXT, MOTIVES_1944, ROUNDS, PEOPLE_1944 } from './data.js';
 import { renderQrSvg } from './qr.js';
 
 const STORAGE_KEY = 'hvem_er_med_dji_1944_v6';
@@ -775,6 +775,18 @@ function renderPlayerCard(params, modeType = 'hash') {
     const rNum = Math.min(5, Math.max(1, state.mobileTab));
     const r = ROUNDS[rNum - 1];
 
+    // Hold ekstra-paneler sammenklappede som standard ved rundeskift, så kortet er hurtigt at overskue
+    const histAcc = $('sceneHistoryAccordion');
+    const tipsAcc = $('playerTipsAccordion');
+    if (histAcc && histAcc.dataset.round !== String(rNum)) {
+      histAcc.open = false;
+      histAcc.dataset.round = String(rNum);
+    }
+    if (tipsAcc && tipsAcc.dataset.round !== String(rNum)) {
+      tipsAcc.open = false;
+      tipsAcc.dataset.round = String(rNum);
+    }
+
     const thumbEl = $('playerRoundThumb');
     thumbEl.onerror = () => { thumbEl.src = './images/mission-1.jpg'; };
     thumbEl.src = r.image;
@@ -784,21 +796,36 @@ function renderPlayerCard(params, modeType = 'hash') {
     $('playerRoundSceneSummary').textContent = state.lang === 'da' ? r.historyDa : r.historyEn;
     $('playerBoardPromptText').textContent = state.lang === 'da' ? r.promptDa : r.promptEn;
 
+    const motive = MOTIVES_1944[person.motiveKey] || MOTIVES_1944.faellesskab;
+
     const alibiBlock = $('playerAlibiBlock');
     alibiBlock.className = `guide-block primary-guide ${isRes ? 'guide-res' : 'guide-civ'}`;
     $('playerAlibiTitle').textContent = isRes
       ? state.lang === 'da' ? r.impTitleDa : r.impTitleEn
       : state.lang === 'da' ? r.civTitleDa : r.civTitleEn;
-    $('playerAlibiBody').textContent = isRes
-      ? state.lang === 'da' ? r.impBodyDa : r.impBodyEn
-      : state.lang === 'da' ? r.civBodyDa : r.civBodyEn;
+
+    if (rNum === 1) {
+      if (isRes) {
+        $('playerAlibiBody').textContent =
+          state.lang === 'da'
+            ? `Du er optaget på holdet under dække ligesom de øvrige modstandsfolk på skolen. Fortæl roligt din personlige grund til at være på højskolen: ${motive.da}`
+            : `You joined the cohort undercover just like the school’s other resistance members. Share your personal reason for coming here: ${motive.en}`;
+      } else {
+        $('playerAlibiBody').textContent = state.lang === 'da' ? motive.da : motive.en;
+      }
+      $('playerSampleQuote').textContent = state.lang === 'da' ? motive.quoteDa : motive.quoteEn;
+    } else {
+      $('playerAlibiBody').textContent = isRes
+        ? state.lang === 'da' ? r.impBodyDa : r.impBodyEn
+        : state.lang === 'da' ? r.civBodyDa : r.civBodyEn;
+      $('playerSampleQuote').textContent = isRes
+        ? state.lang === 'da' ? r.impSampleDa : r.impSampleEn
+        : state.lang === 'da' ? r.civSampleDa : r.civSampleEn;
+    }
 
     $('playerTacticBody').textContent = isRes
       ? state.lang === 'da' ? r.impTacticDa : r.impTacticEn
       : state.lang === 'da' ? r.civTacticDa : r.civTacticEn;
-    $('playerSampleQuote').textContent = isRes
-      ? state.lang === 'da' ? r.impSampleDa : r.impSampleEn
-      : state.lang === 'da' ? r.civSampleDa : r.civSampleEn;
 
     $('playerStepNav').classList.toggle('hidden', modeType === 'pass');
     $('playerPrevRoundBtn').disabled = rNum === 1;
