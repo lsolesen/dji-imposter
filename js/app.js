@@ -1,7 +1,7 @@
 import { UI_TEXT, MOTIVES_1944, ROUNDS, PEOPLE_1944 } from './data.js';
 import { renderQrSvg } from './qr.js';
 
-const STORAGE_KEY = 'hvem_er_med_dji_1944_v6';
+const STORAGE_KEY = 'hvem_er_med_dji_1944_v8';
 
 const MALE_PORTRAIT_POOL = [
   './images/portraits/male-1a.jpg',
@@ -105,7 +105,7 @@ function getMysteryAvatarUrl(seat) {
 function defaultState() {
   return {
     lang: 'da',
-    view: 'poster',        // poster | setup | distribute | board | vote | hostPlayer
+    view: 'poster',
     returnBoardView: 'board',
     gameStarted: false,
     hostClaimedSeat: null,
@@ -120,10 +120,9 @@ function defaultState() {
     selectedSuspects: [],
     revealed: false,
     mobileTab: 1,
-    mobileUnlocked: false,
+    mobileUnlocked: false, // Altid skjult som standard
     mobileSuspects: [],
-    mobileRevealed: false,
-    notesByKey: {}
+    savedMobileGuess: null
   };
 }
 
@@ -131,7 +130,7 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
-    return { ...defaultState(), ...JSON.parse(raw) };
+    return { ...defaultState(), ...JSON.parse(raw), mobileUnlocked: false };
   } catch {
     return defaultState();
   }
@@ -249,11 +248,7 @@ function getActiveResumeLabel() {
 }
 
 function resumeSavedGame() {
-  if (state.gameStarted) {
-    state.view = state.returnBoardView === 'vote' ? 'vote' : 'board';
-  } else {
-    state.view = 'distribute';
-  }
+  state.view = state.gameStarted ? (state.returnBoardView === 'vote' ? 'vote' : 'board') : 'distribute';
   saveState();
   syncView();
 }
@@ -328,9 +323,6 @@ function renderSelectOptions() {
   }
 }
 
-// =========================================================
-// 3. ELEGANT HOLDBILLEDE (4-5 RENE PORTRÆTKORT -> ÅBNER MODAL)
-// =========================================================
 function renderDistribute() {
   const t = UI_TEXT[state.lang];
   $('distEyebrow').textContent =
@@ -421,18 +413,14 @@ function openPlayerAssignModal(seat) {
   $('modalMysteryOval').style.backgroundImage = `url('${getMysteryAvatarUrl(seat)}')`;
   $('modalQrMount').innerHTML = renderQrSvg(activeModalUrl);
 
-  const playHereBtn = $('playOnThisDeviceBtn');
-  playHereBtn.textContent =
+  $('playOnThisDeviceBtn').textContent =
     state.lang === 'da'
-      ? `📱 SPIL PÅ DENNE ENHED`
-      : `📱 PLAY ON THIS DEVICE`;
+      ? `📱 SPIL SOM ${title.toUpperCase()} PÅ DENNE ENHED`
+      : `📱 PLAY AS ${title.toUpperCase()} ON THIS DEVICE`;
 
   $('qrModal').classList.remove('hidden');
 }
 
-// =========================================================
-// 4. FÆLLES SPILLEBORD / RUNDEFORKLARINGER
-// =========================================================
 function renderBoard() {
   const t = UI_TEXT[state.lang];
   state.gameStarted = true;
@@ -444,7 +432,6 @@ function renderBoard() {
   $('boardMenuLabel').textContent = `DJI ${state.seed}`;
   $('menuShowQrBtn').classList.toggle('hidden', state.playMode !== 'multi');
 
-  // Både top-knap i billedet OG en tydelig boks ved samtalepunktet hvis man spiller på denne enhed
   const quickMyRole = $('boardMyRoleQuickBtn');
   const hostBanner = $('hostRoleBanner');
   quickMyRole.classList.toggle('hidden', !state.hostClaimedSeat);
@@ -452,15 +439,15 @@ function renderBoard() {
 
   if (state.hostClaimedSeat) {
     const myTitle = getSeatTitle(state.hostClaimedSeat);
-    quickMyRole.textContent = `👤 Min rolle (${myTitle})`;
+    quickMyRole.textContent = state.lang === 'da' ? `Min rolle (${myTitle}) →` : `My role (${myTitle}) →`;
     $('hostRoleBannerText').textContent =
       state.lang === 'da'
         ? `Din egen mappe på denne enhed: ${myTitle}`
         : `Your dossier on this device: ${myTitle}`;
     $('boardOpenHostRoleBtn').textContent =
       state.lang === 'da'
-        ? `👤 ÅBN MIN ROLLE TIL RUNDE ${state.currentRound} →`
-        : `👤 OPEN MY ROLE FOR ROUND ${state.currentRound} →`;
+        ? `ÅBN MIN ROLLE TIL RUNDE ${state.currentRound} →`
+        : `OPEN MY ROLE FOR ROUND ${state.currentRound} →`;
   }
 
   const tabs = $('boardRoundTabs');
@@ -496,9 +483,7 @@ function renderBoard() {
   tabs.appendChild(votePill);
 
   const imgEl = $('boardSceneImg');
-  imgEl.onerror = () => {
-    imgEl.src = './images/mission-1.jpg';
-  };
+  imgEl.onerror = () => { imgEl.src = './images/mission-1.jpg'; };
   imgEl.src = r.image;
 
   $('boardLocationTag').textContent = state.lang === 'da' ? r.locDa : r.locEn;
@@ -529,9 +514,6 @@ function renderBoard() {
   }
 }
 
-// =========================================================
-// 5. HOLDBILLEDE-AFSTEMNING & AFSLØRING
-// =========================================================
 function renderHoldbilledeVoteUI({
   gridEl,
   revealPanelEl,
@@ -566,7 +548,7 @@ function renderHoldbilledeVoteUI({
           <span class="portrait-pill ${pillClass}">${pillTxt}</span>
         </div>
         <div class="hold-name">${getSeatTitle(slot.seat, namesMap)}</div>
-        <div class="hold-subname">${selected ? (state.lang === 'da' ? 'Udpeget af gruppen' : 'Selected') : getSeatSubtitle(slot.seat, namesMap)}</div>
+        <div class="hold-subname">${selected ? (state.lang === 'da' ? 'Udpeget' : 'Selected') : getSeatSubtitle(slot.seat, namesMap)}</div>
       `;
       card.addEventListener('click', () => onToggleSeat(slot.seat));
     } else {
@@ -589,6 +571,7 @@ function renderHoldbilledeVoteUI({
     gridEl.appendChild(card);
   });
 
+  if (!revealPanelEl) return;
   if (!isRevealed) {
     revealPanelEl.classList.add('hidden');
     return;
@@ -675,9 +658,6 @@ function renderVote() {
   });
 }
 
-// =========================================================
-// 6. SPILLERSKÆRM (HØJ KONTRAST + NEM TILBAGE-GENVEJ)
-// =========================================================
 function renderPlayerCard(params, modeType = 'hash') {
   const t = UI_TEXT[state.lang];
   const roster = buildRoster(params.seed, params.playerCount, params.imposterCount, params.assignmentMode);
@@ -686,31 +666,32 @@ function renderPlayerCard(params, modeType = 'hash') {
   const isRes = slot.roleIsResistance;
   const namesMap = params.namesMap || {};
 
-  const label = `${getSeatTitle(slot.seat, namesMap)} · ${params.seed}`;
-  $('shieldSeatLabel').textContent = label;
-  $('playerSeatBadge').textContent = label;
-  $('shieldMysteryOval').style.backgroundImage = `url('${getMysteryAvatarUrl(slot.seat)}')`;
+  const seatTitle = getSeatTitle(slot.seat, namesMap);
+  $('playerSeatBadge').textContent = `${seatTitle} · ${params.seed}`;
+  $('hiddenSeatEyebrow').textContent = `${seatTitle} · ${params.seed}`;
+  $('playerHiddenMysteryOval').style.backgroundImage = `url('${getMysteryAvatarUrl(slot.seat)}')`;
 
   const isHostMode = modeType === 'host';
-  $('shieldHostBar').classList.toggle('hidden', !isHostMode);
-  $('dossierHostBar').classList.toggle('hidden', !isHostMode);
+  const showRole = Boolean(state.mobileUnlocked);
 
-  if (isHostMode) {
-    const curR = Math.min(5, Math.max(1, state.currentRound));
-    $('shieldToBoardBtn').textContent =
-      state.lang === 'da' ? `📖 Rundeforklaringer (Runde ${curR})` : `📖 Round Guide (Round ${curR})`;
-    $('dossierToBoardBtn').textContent =
-      state.lang === 'da' ? `📖 Rundeforklaringer (Runde ${curR})` : `📖 Round Guide (Round ${curR})`;
-    $('shieldToDistBtn').textContent = state.lang === 'da' ? '▣ Holdbillede' : '▣ Cohort';
-    $('dossierToDistBtn').textContent = state.lang === 'da' ? '▣ Holdbillede' : '▣ Cohort';
-  }
+  // Skjuler eller viser selve rolleindholdet i fast ramme (åbner altid skjult som standard)
+  $('playerIdentityHidden').classList.toggle('hidden', showRole);
+  $('playerIdentityRevealed').classList.toggle('hidden', !showRole);
+  $('playerRoleRoundDetails').classList.toggle('hidden', !showRole);
 
-  $('playerPrivacyShield').classList.toggle('hidden', state.mobileUnlocked);
-  $('playerDossierCard').classList.toggle('hidden', !state.mobileUnlocked);
+  $('roleHiddenCaption').textContent =
+    state.lang === 'da'
+      ? `Rollen er skjult for bordet. `
+      : `Your role is hidden from the table.`;
+  $('revealRoleInlineBtn').textContent = t.unlockBtn;
+
+  const toggleBtn = $('toggleRoleVisibilityBtn');
+  toggleBtn.textContent = showRole
+    ? (state.lang === 'da' ? '🔒 Skjul rolle' : '🔒 Hide role')
+    : (state.lang === 'da' ? '👁 Vis rolle' : '👁 Show role');
 
   applyPortrait($('playerPortraitBox'), slot.avatarUrl, person);
 
-  // Stempel bruger de dedikerede pill-res / pill-civ klasser (hvid tekst på mørk baggrund)
   const stamp = $('playerRoleStamp');
   stamp.textContent = isRes ? t.stampResistance : t.stampCivilian;
   stamp.className = `portrait-pill ${isRes ? 'pill-res' : 'pill-civ'}`;
@@ -720,7 +701,6 @@ function renderPlayerCard(params, modeType = 'hash') {
   $('playerCharName').textContent = person.name;
   $('playerPublicBio').textContent = state.lang === 'da' ? person.bioDa : person.bioEn;
 
-  // Tekstbokse bruger brief-res / brief-civ og guide-res / guide-civ (mørk tekst på lys baggrund -> høj kontrast!)
   const brief = $('playerSecretBrief');
   brief.className = `secret-brief ${isRes ? 'brief-res' : 'brief-civ'}`;
   if (isRes) {
@@ -758,7 +738,7 @@ function renderPlayerCard(params, modeType = 'hash') {
     const voteTab = document.createElement('button');
     voteTab.type = 'button';
     voteTab.className = `round-tab vote-tab ${state.mobileTab === 6 ? 'active' : ''}`;
-    voteTab.textContent = state.lang === 'da' ? '★ Stem' : '★ Vote';
+    voteTab.textContent = state.lang === 'da' ? '★ Gæt' : '★ Guess';
     voteTab.addEventListener('click', () => {
       state.mobileTab = 6;
       saveState();
@@ -775,7 +755,6 @@ function renderPlayerCard(params, modeType = 'hash') {
     const rNum = Math.min(5, Math.max(1, state.mobileTab));
     const r = ROUNDS[rNum - 1];
 
-    // Hold ekstra-paneler sammenklappede som standard ved rundeskift, så kortet er hurtigt at overskue
     const histAcc = $('sceneHistoryAccordion');
     const tipsAcc = $('playerTipsAccordion');
     if (histAcc && histAcc.dataset.round !== String(rNum)) {
@@ -805,27 +784,24 @@ function renderPlayerCard(params, modeType = 'hash') {
       : state.lang === 'da' ? r.civTitleDa : r.civTitleEn;
 
     if (rNum === 1) {
-      if (isRes) {
-        $('playerAlibiBody').textContent =
-          state.lang === 'da'
-            ? `Du er optaget på holdet under dække ligesom de øvrige modstandsfolk på skolen. Fortæl roligt din personlige grund til at være på højskolen: ${motive.da}`
-            : `You joined the cohort undercover just like the school’s other resistance members. Share your personal reason for coming here: ${motive.en}`;
-      } else {
-        $('playerAlibiBody').textContent = state.lang === 'da' ? motive.da : motive.en;
-      }
+      $('playerAlibiBody').textContent = isRes
+        ? (state.lang === 'da'
+            ? `Du er med under dække ligesom de øvrige modstandsfolk på skolen. Fortæl roligt din personlige grund til at være på højskolen: ${motive.da}`
+            : `You are here undercover just like the school’s other resistance members. Share your personal reason for coming: ${motive.en}`)
+        : (state.lang === 'da' ? motive.da : motive.en);
       $('playerSampleQuote').textContent = state.lang === 'da' ? motive.quoteDa : motive.quoteEn;
     } else {
       $('playerAlibiBody').textContent = isRes
-        ? state.lang === 'da' ? r.impBodyDa : r.impBodyEn
-        : state.lang === 'da' ? r.civBodyDa : r.civBodyEn;
+        ? (state.lang === 'da' ? r.impBodyDa : r.impBodyEn)
+        : (state.lang === 'da' ? r.civBodyDa : r.civBodyEn);
       $('playerSampleQuote').textContent = isRes
-        ? state.lang === 'da' ? r.impSampleDa : r.impSampleEn
-        : state.lang === 'da' ? r.civSampleDa : r.civSampleEn;
+        ? (state.lang === 'da' ? r.impSampleDa : r.impSampleEn)
+        : (state.lang === 'da' ? r.civSampleDa : r.civSampleEn);
     }
 
     $('playerTacticBody').textContent = isRes
-      ? state.lang === 'da' ? r.impTacticDa : r.impTacticEn
-      : state.lang === 'da' ? r.civTacticDa : r.civTacticEn;
+      ? (state.lang === 'da' ? r.impTacticDa : r.impTacticEn)
+      : (state.lang === 'da' ? r.civTacticDa : r.civTacticEn);
 
     $('playerStepNav').classList.toggle('hidden', modeType === 'pass');
     $('playerPrevRoundBtn').disabled = rNum === 1;
@@ -833,7 +809,7 @@ function renderPlayerCard(params, modeType = 'hash') {
     $('playerNextRoundBtn').textContent =
       rNum < 5
         ? (state.lang === 'da' ? `Næste: Runde ${rNum + 1} →` : `Next: Round ${rNum + 1} →`)
-        : (state.lang === 'da' ? 'Gå til afstemning (★) →' : 'Go to Vote (★) →');
+        : (state.lang === 'da' ? 'Gå til gæt (★) →' : 'Go to Guess (★) →');
 
     $('playerPrevRoundBtn').onclick = () => {
       if (state.mobileTab > 1) {
@@ -854,15 +830,14 @@ function renderPlayerCard(params, modeType = 'hash') {
   } else {
     renderHoldbilledeVoteUI({
       gridEl: $('playerVoteGrid'),
-      revealPanelEl: $('playerRevealPanel'),
+      revealPanelEl: null,
       instructionEl: $('playerVoteInstruction'),
       roster,
       namesMap,
       suspects: state.mobileSuspects,
-      isRevealed: state.mobileRevealed,
+      isRevealed: false,
       imposterCount: params.imposterCount,
       onToggleSeat: (seat) => {
-        if (state.mobileRevealed) return;
         if (state.mobileSuspects.includes(seat)) {
           state.mobileSuspects = state.mobileSuspects.filter((x) => x !== seat);
         } else if (state.mobileSuspects.length < params.imposterCount) {
@@ -873,25 +848,60 @@ function renderPlayerCard(params, modeType = 'hash') {
       }
     });
 
+    $('savePlayerGuessBtn').textContent =
+      state.lang === 'da' ? '✓ GEM MIT GÆT' : '✓ SAVE MY GUESS';
+
+    const savedBox = $('playerGuessSavedBox');
+    const groupVoteBtn = $('goToGroupVoteFromPlayerBtn');
+    if (Array.isArray(state.savedMobileGuess) && state.savedMobileGuess.length === params.imposterCount) {
+      savedBox.classList.remove('hidden');
+      $('playerGuessSavedMsg').textContent =
+        state.lang === 'da'
+          ? `Dit gæt (#${state.savedMobileGuess.join(', #')}) er gemt. Sammenlign ved bordet eller gå til fælles afstemning, når alle er klar.`
+          : `Your guess (#${state.savedMobileGuess.join(', #')}) is saved. Compare around the table or head to the group vote when everyone is ready.`;
+      groupVoteBtn.classList.toggle('hidden', !isHostMode);
+      groupVoteBtn.textContent =
+        state.lang === 'da' ? '★ GÅ TIL FÆLLES AFSTEMNING →' : '★ GO TO GROUP VOTE →';
+    } else {
+      savedBox.classList.add('hidden');
+    }
+
+    $('savePlayerGuessBtn').onclick = () => {
+      savedBox.classList.remove('hidden');
+      if (state.mobileSuspects.length !== params.imposterCount) {
+        groupVoteBtn.classList.add('hidden');
+        $('playerGuessSavedMsg').textContent =
+          state.lang === 'da'
+            ? `Vælg ${params.imposterCount} spiller(e), før du gemmer dit gæt.`
+            : `Select ${params.imposterCount} player(s) before saving your guess.`;
+        return;
+      }
+      state.savedMobileGuess = [...state.mobileSuspects];
+      saveState();
+      $('playerGuessSavedMsg').textContent =
+        state.lang === 'da'
+          ? `Dit gæt (#${state.savedMobileGuess.join(', #')}) er gemt! Sammenlign nu ved bordet eller gå til fælles afstemning, når alle har gættet.`
+          : `Your guess (#${state.savedMobileGuess.join(', #')}) is saved! Compare at the table or open the group vote once everyone has guessed.`;
+      groupVoteBtn.classList.toggle('hidden', !isHostMode);
+      groupVoteBtn.textContent =
+        state.lang === 'da' ? '★ GÅ TIL FÆLLES AFSTEMNING →' : '★ GO TO GROUP VOTE →';
+    };
+
+    groupVoteBtn.onclick = () => {
+      state.mobileUnlocked = false;
+      state.view = 'vote';
+      state.returnBoardView = 'vote';
+      saveState();
+      syncView();
+    };
+
     $('playerBackToR5Btn').onclick = () => {
       state.mobileTab = 5;
-      saveState();
-      renderPlayerCard(params, modeType);
-    };
-    $('playerRevealBtn').onclick = () => {
-      state.mobileRevealed = true;
+      if (isHostMode) state.currentRound = 5;
       saveState();
       renderPlayerCard(params, modeType);
     };
   }
-
-  const noteKey = `${params.seed}_${slot.seat}`;
-  const notesArea = $('playerNotesArea');
-  notesArea.value = state.notesByKey[noteKey] || '';
-  notesArea.oninput = () => {
-    state.notesByKey[noteKey] = notesArea.value;
-    saveState();
-  };
 
   $('donePassHandBtn').classList.toggle('hidden', modeType !== 'pass');
 }
@@ -899,7 +909,7 @@ function renderPlayerCard(params, modeType = 'hash') {
 function openPassHand(seat, roundNum) {
   activePassSeat = seat;
   state.mobileTab = roundNum;
-  state.mobileUnlocked = false;
+  state.mobileUnlocked = false; // Starter altid skjult
   saveState();
   showOnlyView('viewPlayer');
   renderPlayerCard(
@@ -955,7 +965,7 @@ function getCurrentPlayerParamsAndMode() {
 
 function syncView() {
   applyTranslations();
-  $('boardDropdownMenu').classList.add('hidden');
+  if ($('boardDropdownMenu')) $('boardDropdownMenu').classList.add('hidden');
 
   const playerCtx = getCurrentPlayerParamsAndMode();
   if (playerCtx) {
@@ -1039,272 +1049,303 @@ function init() {
 
   document.addEventListener('click', (e) => {
     const wrap = document.querySelector('.menu-dropdown-wrap');
-    if (wrap && !wrap.contains(e.target)) {
+    if (wrap && !wrap.contains(e.target) && $('boardDropdownMenu')) {
       $('boardDropdownMenu').classList.add('hidden');
     }
   });
 
-  // Luk modal hvis man klikker på den mørke baggrund eller X
-  $('qrModal').addEventListener('click', (e) => {
-    if (e.target === $('qrModal')) {
-      $('qrModal').classList.add('hidden');
-    }
-  });
-  $('closeQrModalXBtn').addEventListener('click', () => {
-    $('qrModal').classList.add('hidden');
-  });
-
-  $('boardMenuBtn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    $('boardDropdownMenu').classList.toggle('hidden');
-  });
-
-  $('menuShowQrBtn').addEventListener('click', () => {
-    state.returnBoardView = 'board';
-    state.view = 'distribute';
-    saveState();
-    syncView();
-  });
-  $('voteQrBtn').addEventListener('click', () => {
-    state.returnBoardView = 'vote';
-    state.view = 'distribute';
-    saveState();
-    syncView();
-  });
-
-  $('menuPosterBtn').addEventListener('click', goPoster);
-  $('menuVoteBtn').addEventListener('click', () => {
-    state.view = 'vote';
-    state.returnBoardView = 'vote';
-    saveState();
-    syncView();
-  });
-  $('menuResetBtn').addEventListener('click', triggerResetGame);
-
-  $('posterResumeBtn').addEventListener('click', resumeSavedGame);
-  $('setupResumeTopBtn').addEventListener('click', resumeSavedGame);
-
-  $('setupBackPosterBtn').addEventListener('click', goPoster);
-  $('distPosterBtn').addEventListener('click', goPoster);
-  $('distResetBtn').addEventListener('click', triggerResetGame);
-  $('voteResetBtn').addEventListener('click', triggerResetGame);
-
-  // GENVEJE MELLEM "MIN ROLLE" PÅ DENNE ENHED OG RUNDEFORKLARINGER / HOLDBILLEDE
-  const openHostOwnRole = () => {
-    if (!state.hostClaimedSeat) return;
-    state.mobileTab = state.view === 'vote' ? 6 : state.currentRound;
-    state.mobileUnlocked = false;
-    state.view = 'hostPlayer';
+  const toggleRoleNow = () => {
+    state.mobileUnlocked = !state.mobileUnlocked;
     saveState();
     syncView();
   };
-  $('distMyRoleBtn').addEventListener('click', openHostOwnRole);
-  $('boardMyRoleQuickBtn').addEventListener('click', openHostOwnRole);
-  $('boardOpenHostRoleBtn').addEventListener('click', openHostOwnRole);
-  $('voteMyRoleBtn').addEventListener('click', openHostOwnRole);
+  if ($('toggleRoleVisibilityBtn')) $('toggleRoleVisibilityBtn').addEventListener('click', toggleRoleNow);
+  if ($('revealRoleInlineBtn')) $('revealRoleInlineBtn').addEventListener('click', toggleRoleNow);
 
-  // Tilbage direkte til Rundeforklaringer (viewBoard) — låser automatisk den hemmelige rolle!
-  const exitHostToBoard = () => {
-    state.mobileUnlocked = false;
-    state.gameStarted = true;
-    if (state.mobileTab >= 1 && state.mobileTab <= 5) {
-      state.currentRound = state.mobileTab;
-    }
-    state.view = state.mobileTab === 6 ? 'vote' : 'board';
-    saveState();
-    syncView();
-  };
-  $('shieldToBoardBtn').addEventListener('click', exitHostToBoard);
-  $('dossierToBoardBtn').addEventListener('click', exitHostToBoard);
+  if ($('qrModal')) {
+    $('qrModal').addEventListener('click', (e) => {
+      if (e.target === $('qrModal')) $('qrModal').classList.add('hidden');
+    });
+  }
+  if ($('closeQrModalXBtn')) {
+    $('closeQrModalXBtn').addEventListener('click', () => $('qrModal').classList.add('hidden'));
+  }
 
-  // Tilbage til Holdbilledet / QR-overblikket
-  const exitHostToDistribute = () => {
-    state.mobileUnlocked = false;
-    state.view = 'distribute';
-    saveState();
-    syncView();
-  };
-  $('shieldToDistBtn').addEventListener('click', exitHostToDistribute);
-  $('dossierToDistBtn').addEventListener('click', exitHostToDistribute);
+  if ($('boardMenuBtn')) {
+    $('boardMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('boardDropdownMenu').classList.toggle('hidden');
+    });
+  }
 
-  $('voteBackR5TopBtn').addEventListener('click', () => {
-    state.view = 'board';
-    state.returnBoardView = 'board';
-    saveState();
-    syncView();
-  });
-
-  $('goToSetupBtn').addEventListener('click', () => {
-    state.view = 'setup';
-    saveState();
-    syncView();
-  });
-
-  $('modeMultiBtn').addEventListener('click', () => {
-    state.playMode = 'multi';
-    saveState();
-    renderSelectOptions();
-  });
-
-  $('modePassBtn').addEventListener('click', () => {
-    state.playMode = 'pass';
-    saveState();
-    renderSelectOptions();
-  });
-
-  $('playerCountSelect').addEventListener('change', (e) => {
-    state.playerCount = Number(e.target.value);
-    saveState();
-    renderSelectOptions();
-  });
-
-  $('imposterCountSelect').addEventListener('change', (e) => {
-    state.imposterCount = Number(e.target.value);
-    saveState();
-  });
-
-  $('assignmentModeSelect').addEventListener('change', (e) => {
-    state.assignmentMode = e.target.value;
-    saveState();
-  });
-
-  $('seedInput').addEventListener('input', (e) => {
-    state.seed = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') || 'DJI44';
-    saveState();
-  });
-
-  $('newSeedBtn').addEventListener('click', () => {
-    state.seed = randomSeed();
-    saveState();
-    renderSelectOptions();
-  });
-
-  $('dealRolesBtn').addEventListener('click', () => {
-    state.deliveredSeats = [];
-    state.hostClaimedSeat = null;
-    state.gameStarted = false;
-    state.returnBoardView = 'board';
-    state.currentRound = 1;
-    state.mobileTab = 1;
-    state.selectedSuspects = [];
-    state.mobileSuspects = [];
-    state.revealed = false;
-    state.mobileRevealed = false;
-    state.view = 'distribute';
-    saveState();
-    syncView();
-  });
-
-  $('continueToBoardBtn').addEventListener('click', () => {
-    if (!state.gameStarted) {
-      state.gameStarted = true;
-      state.currentRound = 1;
-      state.view = 'board';
-    } else {
-      state.view = state.returnBoardView === 'vote' ? 'vote' : 'board';
-    }
-    saveState();
-    syncView();
-  });
-
-  $('prevRoundBtn').addEventListener('click', () => {
-    if (state.currentRound > 1) {
-      state.currentRound--;
-      state.mobileTab = state.currentRound;
+  if ($('menuShowQrBtn')) {
+    $('menuShowQrBtn').addEventListener('click', () => {
+      state.returnBoardView = 'board';
+      state.view = 'distribute';
       saveState();
-      renderBoard();
-    }
-  });
-
-  $('nextRoundBtn').addEventListener('click', () => {
-    if (state.currentRound < 5) {
-      state.currentRound++;
-      state.mobileTab = state.currentRound;
+      syncView();
+    });
+  }
+  if ($('voteQrBtn')) {
+    $('voteQrBtn').addEventListener('click', () => {
+      state.returnBoardView = 'vote';
+      state.view = 'distribute';
       saveState();
-      renderBoard();
-    } else {
+      syncView();
+    });
+  }
+
+  if ($('menuPosterBtn')) $('menuPosterBtn').addEventListener('click', goPoster);
+  if ($('menuVoteBtn')) {
+    $('menuVoteBtn').addEventListener('click', () => {
       state.view = 'vote';
       state.returnBoardView = 'vote';
       saveState();
       syncView();
-    }
-  });
+    });
+  }
+  if ($('menuResetBtn')) $('menuResetBtn').addEventListener('click', triggerResetGame);
 
-  $('backToBoardBtn').addEventListener('click', () => {
-    state.view = 'board';
-    state.returnBoardView = 'board';
-    saveState();
-    syncView();
-  });
+  if ($('posterResumeBtn')) $('posterResumeBtn').addEventListener('click', resumeSavedGame);
+  if ($('setupResumeTopBtn')) $('setupResumeTopBtn').addEventListener('click', resumeSavedGame);
 
-  $('revealTruthBtn').addEventListener('click', () => {
-    state.revealed = true;
-    saveState();
-    renderVote();
-  });
-
-  $('unlockPlayerBtn').addEventListener('click', () => {
-    state.mobileUnlocked = true;
-    saveState();
-    syncView();
-  });
-
-  $('lockPlayerBtn').addEventListener('click', () => {
-    state.mobileUnlocked = false;
-    saveState();
-    syncView();
-  });
-
-  $('donePassHandBtn').addEventListener('click', () => {
-    state.mobileUnlocked = false;
-    activePassSeat = null;
-    state.gameStarted = true;
-    state.view = 'board';
-    saveState();
-    syncView();
-  });
-
-  // MODAL KNAPPER: Markér som udleveret, Kopiér Link, eller Spil på denne enhed
-  $('closeQrModalBtn').addEventListener('click', () => {
-    if (activeModalSeat && !state.deliveredSeats.includes(activeModalSeat)) {
-      state.deliveredSeats.push(activeModalSeat);
+  if ($('setupBackPosterBtn')) $('setupBackPosterBtn').addEventListener('click', goPoster);
+  if ($('distPosterBtn')) $('distPosterBtn').addEventListener('click', goPoster);
+  if ($('distBackSetupBtn')) {
+    $('distBackSetupBtn').addEventListener('click', () => {
+      state.view = 'setup';
       saveState();
-      renderDistribute();
-    }
-    $('qrModal').classList.add('hidden');
-  });
+      syncView();
+    });
+  }
 
-  $('playOnThisDeviceBtn').addEventListener('click', () => {
-    if (!activeModalSeat) return;
-    state.hostClaimedSeat = activeModalSeat;
-    if (!state.deliveredSeats.includes(activeModalSeat)) {
-      state.deliveredSeats.push(activeModalSeat);
-    }
-    state.gameStarted = true;
-    state.mobileTab = state.currentRound;
-    state.mobileUnlocked = false;
+  if ($('distResetBtn')) $('distResetBtn').addEventListener('click', triggerResetGame);
+  if ($('voteResetBtn')) $('voteResetBtn').addEventListener('click', triggerResetGame);
+
+  const openHostOwnRole = () => {
+    if (!state.hostClaimedSeat) return;
+    state.mobileTab = state.view === 'vote' ? 6 : state.currentRound;
+    state.mobileUnlocked = false; // Starter altid skjult
     state.view = 'hostPlayer';
-    $('qrModal').classList.add('hidden');
     saveState();
     syncView();
-  });
+  };
+  if ($('distMyRoleBtn')) $('distMyRoleBtn').addEventListener('click', openHostOwnRole);
+  if ($('boardMyRoleQuickBtn')) $('boardMyRoleQuickBtn').addEventListener('click', openHostOwnRole);
+  if ($('boardOpenHostRoleBtn')) $('boardOpenHostRoleBtn').addEventListener('click', openHostOwnRole);
+  if ($('voteMyRoleBtn')) $('voteMyRoleBtn').addEventListener('click', openHostOwnRole);
 
-  $('copyRoleLinkBtn').addEventListener('click', async () => {
-    if (activeModalSeat && !state.deliveredSeats.includes(activeModalSeat)) {
-      state.deliveredSeats.push(activeModalSeat);
+  if ($('voteBackR5TopBtn')) {
+    $('voteBackR5TopBtn').addEventListener('click', () => {
+      state.view = 'board';
+      state.returnBoardView = 'board';
       saveState();
-      renderDistribute();
-    }
-    try {
-      await navigator.clipboard.writeText(activeModalUrl);
-      $('copyRoleLinkBtn').textContent = UI_TEXT[state.lang].copiedToast;
-      setTimeout(() => {
-        $('copyRoleLinkBtn').textContent = UI_TEXT[state.lang].copyLinkBtn;
-      }, 1500);
-    } catch {
-      prompt('Kopiér link:', activeModalUrl);
-    }
-  });
+      syncView();
+    });
+  }
+
+  if ($('goToSetupBtn')) {
+    $('goToSetupBtn').addEventListener('click', () => {
+      state.view = 'setup';
+      saveState();
+      syncView();
+    });
+  }
+
+  if ($('modeMultiBtn')) {
+    $('modeMultiBtn').addEventListener('click', () => {
+      state.playMode = 'multi';
+      saveState();
+      renderSelectOptions();
+    });
+  }
+
+  if ($('modePassBtn')) {
+    $('modePassBtn').addEventListener('click', () => {
+      state.playMode = 'pass';
+      saveState();
+      renderSelectOptions();
+    });
+  }
+
+  if ($('playerCountSelect')) {
+    $('playerCountSelect').addEventListener('change', (e) => {
+      state.playerCount = Number(e.target.value);
+      saveState();
+      renderSelectOptions();
+    });
+  }
+
+  if ($('imposterCountSelect')) {
+    $('imposterCountSelect').addEventListener('change', (e) => {
+      state.imposterCount = Number(e.target.value);
+      saveState();
+    });
+  }
+
+  if ($('assignmentModeSelect')) {
+    $('assignmentModeSelect').addEventListener('change', (e) => {
+      state.assignmentMode = e.target.value;
+      saveState();
+    });
+  }
+
+  if ($('seedInput')) {
+    $('seedInput').addEventListener('input', (e) => {
+      state.seed = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') || 'DJI44';
+      saveState();
+    });
+  }
+
+  if ($('newSeedBtn')) {
+    $('newSeedBtn').addEventListener('click', () => {
+      state.seed = randomSeed();
+      saveState();
+      renderSelectOptions();
+    });
+  }
+
+  if ($('dealRolesBtn')) {
+    $('dealRolesBtn').addEventListener('click', () => {
+      state.deliveredSeats = [];
+      state.hostClaimedSeat = null;
+      state.gameStarted = false;
+      state.returnBoardView = 'board';
+      state.currentRound = 1;
+      state.mobileTab = 1;
+      state.selectedSuspects = [];
+      state.mobileSuspects = [];
+      state.savedMobileGuess = null;
+      state.revealed = false;
+      state.mobileUnlocked = false;
+      state.view = 'distribute';
+      saveState();
+      syncView();
+    });
+  }
+
+  if ($('continueToBoardBtn')) {
+    $('continueToBoardBtn').addEventListener('click', () => {
+      if (!state.gameStarted) {
+        state.gameStarted = true;
+        state.currentRound = 1;
+        state.view = 'board';
+      } else {
+        state.view = state.returnBoardView === 'vote' ? 'vote' : 'board';
+      }
+      saveState();
+      syncView();
+    });
+  }
+
+  if ($('prevRoundBtn')) {
+    $('prevRoundBtn').addEventListener('click', () => {
+      if (state.currentRound > 1) {
+        state.currentRound--;
+        state.mobileTab = state.currentRound;
+        saveState();
+        renderBoard();
+      }
+    });
+  }
+
+  if ($('nextRoundBtn')) {
+    $('nextRoundBtn').addEventListener('click', () => {
+      if (state.currentRound < 5) {
+        state.currentRound++;
+        state.mobileTab = state.currentRound;
+        saveState();
+        renderBoard();
+      } else {
+        state.view = 'vote';
+        state.returnBoardView = 'vote';
+        saveState();
+        syncView();
+      }
+    });
+  }
+
+  if ($('backToBoardBtn')) {
+    $('backToBoardBtn').addEventListener('click', () => {
+      state.view = 'board';
+      state.returnBoardView = 'board';
+      saveState();
+      syncView();
+    });
+  }
+
+  // Advarsel på fælles afstemning før rollerne afsløres
+  if ($('revealTruthBtn')) {
+    $('revealTruthBtn').addEventListener('click', () => {
+      if (state.revealed) return;
+      const warnText =
+        state.lang === 'da'
+          ? 'Er I sikre på, at alle er færdige med at gætte? Når sandheden afsløres, vises alles roller på holdbilledet.'
+          : 'Are you sure everyone is finished guessing? Revealing the truth shows all roles on the cohort photo.';
+      if (!confirm(warnText)) return;
+      state.revealed = true;
+      saveState();
+      renderVote();
+    });
+  }
+
+  if ($('donePassHandBtn')) {
+    $('donePassHandBtn').addEventListener('click', () => {
+      state.mobileUnlocked = false;
+      activePassSeat = null;
+      state.gameStarted = true;
+      state.view = 'board';
+      saveState();
+      syncView();
+    });
+  }
+
+  if ($('closeQrModalBtn')) {
+    $('closeQrModalBtn').addEventListener('click', () => {
+      if (activeModalSeat && !state.deliveredSeats.includes(activeModalSeat)) {
+        state.deliveredSeats.push(activeModalSeat);
+        saveState();
+        renderDistribute();
+      }
+      $('qrModal').classList.add('hidden');
+    });
+  }
+
+  if ($('playOnThisDeviceBtn')) {
+    $('playOnThisDeviceBtn').addEventListener('click', () => {
+      if (!activeModalSeat) return;
+      state.hostClaimedSeat = activeModalSeat;
+      if (!state.deliveredSeats.includes(activeModalSeat)) {
+        state.deliveredSeats.push(activeModalSeat);
+      }
+      state.gameStarted = true;
+      state.mobileTab = state.currentRound;
+      state.mobileUnlocked = false; // Åbner altid skjult
+      state.view = 'hostPlayer';
+      $('qrModal').classList.add('hidden');
+      saveState();
+      syncView();
+    });
+  }
+
+  if ($('copyRoleLinkBtn')) {
+    $('copyRoleLinkBtn').addEventListener('click', async () => {
+      if (activeModalSeat && !state.deliveredSeats.includes(activeModalSeat)) {
+        state.deliveredSeats.push(activeModalSeat);
+        saveState();
+        renderDistribute();
+      }
+      try {
+        await navigator.clipboard.writeText(activeModalUrl);
+        $('copyRoleLinkBtn').textContent = UI_TEXT[state.lang].copiedToast;
+        setTimeout(() => {
+          $('copyRoleLinkBtn').textContent = UI_TEXT[state.lang].copyLinkBtn;
+        }, 1500);
+      } catch {
+        prompt('Kopiér link:', activeModalUrl);
+      }
+    });
+  }
 
   window.addEventListener('hashchange', syncView);
   syncView();
