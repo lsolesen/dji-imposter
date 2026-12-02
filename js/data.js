@@ -27,7 +27,7 @@ export const UI_TEXT = {
     modePassTitle: 'Send én telefon rundt',
     modePassDesc: 'I deler én skærm ved bordet og låser den private mappe mellem hver spiller.',
     labelPlayerCount: 'Antal spillere (3–12)',
-    labelImposterCount: 'Aktive modstandsfolk i gruppen',
+    labelImposterCount: 'Aktive modstandsfolk',
     labelAssignmentMode: 'Rollefordeling',
     optHistorical: 'Historisk korrekt (Standard)',
     optRandom: 'Tilfældig blandt alle 63 personer',
