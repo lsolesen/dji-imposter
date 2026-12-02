@@ -1641,3 +1641,187 @@ textarea {
     margin: 0 auto 10px;
   }
 }
+/* =========================================================
+   V8 FORBEDRINGER: IKONER, ENSARTET AFSTEMNING, KOMPAKT MOBIL & INGEN YDRE MOBILRAMME
+   ========================================================= */
+.mode-card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.mode-icon {
+  width: 52px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--olive-deep);
+}
+
+.mode-icon svg {
+  width: 48px;
+  height: 36px;
+  display: block;
+}
+
+.distribute-footer-cta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.post-reveal-footer {
+  margin-top: 20px;
+}
+
+/* Kompakt spiller-topbar på én linje */
+.player-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1.5px solid var(--border-soft);
+  flex-wrap: nowrap;
+}
+
+.seat-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-ink);
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  max-width: 165px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-menu-btn span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-bar-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.compact-open-role-btn {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+/* Ensartet højde og placering på spillerens identitetskort ved Skjult vs. Åben */
+#playerIdentitySection {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #faf5e8;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.guess-bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* PÅ MOBIL: Fjern den yderste kort-ramme, så spillet fylder skærmen naturligt */
+@media (max-width: 640px) {
+  body {
+    background: var(--bg-card);
+  }
+
+  .app-shell {
+    padding: 0 0 28px;
+  }
+
+  .view > .comic-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hero-frame {
+    border-radius: 0;
+  }
+
+  .player-shell-card {
+    padding: 12px 14px 22px;
+  }
+
+  .player-top-bar {
+    gap: 6px;
+  }
+
+  .seat-menu-btn {
+    font-size: 0.76rem;
+    padding: 5px 9px;
+    max-width: 132px;
+  }
+
+  .narrow-lang .lang-btn {
+    padding: 4px 7px;
+    font-size: 0.7rem;
+  }
+
+  #toggleRoleVisibilityBtn {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .identity-row {
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+  }
+
+  .player-id-portrait {
+    width: 82px;
+    height: 106px;
+  }
+
+  .distribute-footer-cta button {
+    width: 100%;
+  }
+
+  .guess-bottom-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-caption-badge {
+    bottom: 48px;
+    font-size: 0.75rem;
+    padding: 4px 9px;
+  }
+
+  .hero-bottom-progress {
+    bottom: 8px;
+    right: 8px;
+    left: 8px;
+    justify-content: space-between;
+  }
+}
+
+/* Tydelig 'Gemt'-markering direkte på selve Gem mit gæt-knappen */
+#savePlayerGuessBtn.is-saved {
+  background: var(--olive-tint);
+  color: var(--olive-deep);
+  border: 2px solid var(--olive);
+  box-shadow: none;
+}
