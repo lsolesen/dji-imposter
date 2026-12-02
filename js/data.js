@@ -377,7 +377,7 @@ export const ROUNDS = [
     num: 5,
     tabDa: '5. Jomsborg',
     tabEn: '5. Jomsborg',
-    image: './images/mission-3.jpg',
+    image: './images/jomsborg.jpg',
     locDa: '3. maj 1945 – Kursushytten »Jomsborg«',
     locEn: '3 May 1945 – The “Jomsborg” Cabin',
     titleDa: 'R5: DET HEMMELIGE RUM & RAZZIAEN PÅ JOMSBORG',
