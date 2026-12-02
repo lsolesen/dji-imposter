@@ -1,0 +1,32 @@
+{
+  "name": "HVEM ER MED? — DJI 1944–1945",
+  "short_name": "Hvem er med?",
+  "description": "Socialt deduktionsspil baseret på Den Jyske Idrætsskoles modstandshistorie 1944–1945.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ece5d5",
+  "theme_color": "#2f4730",
+  "lang": "da",
+  "icons": [
+    {
+      "src": "./icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
