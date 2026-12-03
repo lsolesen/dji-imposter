@@ -1825,3 +1825,57 @@ textarea {
   border: 2px solid var(--olive);
   box-shadow: none;
 }
+
+/* =========================================================
+   ROLLE-EKSEMPLER (2 AVATARS TIL HØJRE PÅ FORDEL ROLLER-SIDEN)
+   ========================================================= */
+.distribute-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.distribute-copy {
+  flex: 1 1 360px;
+  max-width: 600px;
+}
+
+.role-legend-pair {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+  padding: 4px 6px 10px;
+}
+
+.legend-portrait-wrap {
+  width: 82px;
+  height: 106px;
+  margin-bottom: 0;
+}
+
+.legend-oval-civ {
+  border-color: var(--olive);
+}
+
+.legend-oval-res {
+  border-color: var(--crimson);
+}
+
+.legend-portrait-wrap .portrait-pill {
+  font-size: 0.62rem;
+  padding: 3px 8px;
+  bottom: -7px;
+}
+
+@media (max-width: 640px) {
+  .role-legend-pair {
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 2px;
+  }
+}
