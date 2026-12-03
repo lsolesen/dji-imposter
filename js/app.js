@@ -53,16 +53,17 @@ function seededShuffle(arr, rng) {
 
 export function buildRoster(seed, playerCount, imposterCount, assignmentMode) {
   const rng = mulberry32(hashSeed(`${seed.toUpperCase()}|${playerCount}|${imposterCount}|${assignmentMode}`));
+  const PLAYABLE_STUDENTS = PEOPLE_1944.filter((p) => p.category === 'elev');
   let seatRoles = [];
 
   if (assignmentMode === 'historical') {
-    const resPool = seededShuffle(PEOPLE_1944.filter((p) => p.isResistance), rng);
-    const civPool = seededShuffle(PEOPLE_1944.filter((p) => !p.isResistance), rng);
+    const resPool = seededShuffle(PLAYABLE_STUDENTS.filter((p) => p.isResistance), rng);
+    const civPool = seededShuffle(PLAYABLE_STUDENTS.filter((p) => !p.isResistance), rng);
     const pickedRes = resPool.slice(0, imposterCount).map((person) => ({ person, roleIsResistance: true }));
     const pickedCiv = civPool.slice(0, playerCount - imposterCount).map((person) => ({ person, roleIsResistance: false }));
     seatRoles = seededShuffle([...pickedRes, ...pickedCiv], rng);
   } else {
-    const chosenPeople = seededShuffle(PEOPLE_1944, rng).slice(0, playerCount);
+    const chosenPeople = seededShuffle(PLAYABLE_STUDENTS, rng).slice(0, playerCount);
     const impIndices = new Set(
       seededShuffle(
         Array.from({ length: playerCount }, (_, idx) => idx),
@@ -76,14 +77,10 @@ export function buildRoster(seed, playerCount, imposterCount, assignmentMode) {
   }
 
   const usedPortraits = new Set();
-  let fIdx = 0;
 
   return seatRoles.map((entry, idx) => {
     let avatarUrl = entry.person.portrait;
-    if (entry.person.isFemale) {
-      avatarUrl = FEMALE_PORTRAIT_POOL[fIdx % FEMALE_PORTRAIT_POOL.length];
-      fIdx++;
-    } else if (usedPortraits.has(avatarUrl)) {
+    if (usedPortraits.has(avatarUrl)) {
       const free = MALE_PORTRAIT_POOL.find((u) => !usedPortraits.has(u));
       if (free) avatarUrl = free;
     }
